@@ -5,6 +5,7 @@ import { Section } from "@/components/ui/Section";
 import { LocationCard } from "@/components/ui/LocationCard";
 import { MapSlot } from "@/components/ui/Slots";
 import { CityFilter } from "@/components/locations/CityFilter";
+import { areaMaps } from "@/components/locations/areaMaps";
 
 export const metadata: Metadata = {
   title: "Locations",
@@ -15,6 +16,8 @@ export const metadata: Metadata = {
 /** With one site, the overview map is that site's area; with more, the combined view waits on decision 8. */
 const overviewArea: Fact<string> =
   site.locations.length === 1 ? site.locations[0].mapArea : pending("approximate areas of all sites on one map", 8);
+/** With one site, its approximate-area drawing; a combined map is drawn when a second site opens. */
+const overviewMap = site.locations.length === 1 ? areaMaps[site.locations[0].slug] : undefined;
 
 export default function LocationsPage() {
   return (
@@ -30,7 +33,7 @@ export default function LocationsPage() {
           </p>
         }
       >
-        <CityFilter active="Manila" />
+        <CityFilter />
         <h2 className="mt-10 text-2xl sm:text-3xl">Sites from Manila</h2>
         <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {site.locations.map((l) => (
@@ -43,7 +46,7 @@ export default function LocationsPage() {
 
       <Section tone="tide" title="On the map">
         <div className="max-w-3xl">
-          <MapSlot area={overviewArea} />
+          <MapSlot area={overviewArea} map={overviewMap} />
         </div>
       </Section>
     </>

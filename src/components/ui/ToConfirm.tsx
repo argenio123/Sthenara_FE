@@ -1,9 +1,12 @@
 import type { ReactNode } from "react";
 import { isKnown, isSample, type Fact, type Pending } from "@/content/types";
 
+/** Owner decision numbers are for the owner's review only: hidden when NEXT_PUBLIC_HIDE_PENDING=1. */
+const showDecisions = process.env.NEXT_PUBLIC_HIDE_PENDING !== "1";
+
 /** Shows a fact the owner has not set yet. Hidden when NEXT_PUBLIC_HIDE_PENDING=1. */
 export function ToConfirm({ item }: { item: Pending }) {
-  if (process.env.NEXT_PUBLIC_HIDE_PENDING === "1") return null;
+  if (!showDecisions) return null;
   return (
     <span className="to-confirm" data-decision={item.decision}>
       To confirm: {item.confirm}
@@ -13,15 +16,18 @@ export function ToConfirm({ item }: { item: Pending }) {
   );
 }
 
-/** The visible "Sample" tag that follows every sample value. */
+/**
+ * The visible "Sample" tag that follows every sample value. Screen readers hear only
+ * "(sample value)"; the decision number stays out of the text (it would land in headings).
+ */
 export function SampleTag({ decision }: { decision: number }) {
   return (
     <>
       {" "}
-      <span className="sample-tag" data-decision={decision}>
+      <span className="sample-tag" data-decision={showDecisions ? decision : undefined}>
         Sample
       </span>
-      <span className="sr-only"> (sample value, owner decision {decision})</span>
+      <span className="sr-only"> (sample value)</span>
     </>
   );
 }

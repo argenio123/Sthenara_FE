@@ -1,7 +1,13 @@
 import type { Location } from "@/content/site";
 import { isKnown, isSample } from "@/content/types";
-import { nightsBetween, type Enquiry, type EnquiryErrors } from "@/lib/enquiry";
+import { MAX_STAY_GUESTS, STAY_GUESTS_ERROR, nightsBetween, type Enquiry, type EnquiryErrors } from "@/lib/enquiry";
 import { formatNights } from "@/lib/format";
+
+export { formatDay } from "@/lib/enquiry";
+
+/** Most guests in one cabin (see MAX_STAY_GUESTS). */
+export const MAX_GUESTS = MAX_STAY_GUESTS;
+export const MAX_GUESTS_ERROR = STAY_GUESTS_ERROR;
 
 /** What the Book form holds while the guest types (every input is a string). */
 export type FormValues = {
@@ -15,6 +21,7 @@ export type FormValues = {
 };
 
 export type FieldKey = keyof FormValues;
+
 
 /** Field order on the page; the first invalid one in this order gets focus. */
 export const FIELD_ORDER: FieldKey[] = ["site", "checkIn", "checkOut", "guests", "name", "contact", "message"];
@@ -79,16 +86,8 @@ export function addDays(iso: string, n: number): string {
   return new Date(t + n * 86_400_000).toISOString().slice(0, 10);
 }
 
-/** "2027-01-08" -> "Fri, Jan 8, 2027" (02-voice-rules date format). */
-export function formatDay(iso: string): string {
-  if (!ISO_DATE.test(iso)) return iso;
-  const d = new Date(`${iso}T00:00:00Z`);
-  if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleDateString("en-US", {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  });
+/** Earliest check-out: the day after check-in, and never before tomorrow. "" until known. */
+export function checkOutMin(checkIn: string, today: string): string {
+  const options = [addDays(checkIn, 1), addDays(today, 1)].filter(Boolean).sort();
+  return options[options.length - 1] ?? "";
 }

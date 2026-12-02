@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { conceptImages, type ImageKey } from "@/content/images";
 import { site } from "@/content/site";
-import { isKnown, type Fact } from "@/content/types";
+import type { Fact } from "@/content/types";
 import { FactText } from "./ToConfirm";
 
 type PhotoSlotProps = {
@@ -47,23 +47,49 @@ export function PhotoSlot({ label, ratio = "16/9", className = "", image, sizes 
   );
 }
 
-/** Approximate area before booking, exact spot after (05 §6 benchmark pattern). */
-export function MapSlot({ area, id = "map" }: { area: Fact<string>; id?: string }) {
+type MapDrawing = { src: string; alt: string; width: number; height: number };
+
+/**
+ * Approximate area before booking, exact spot after (05 §6 benchmark pattern).
+ * With `map`, a drawn approximate-area map (a shaded area, never a pin), labelled
+ * "Sample map" because it is a drawing of a sample area. Without one, a labelled
+ * "Map to come" box, so nothing claims a map that is not there.
+ */
+export function MapSlot({ area, id = "map", map }: { area: Fact<string>; id?: string; map?: MapDrawing }) {
   return (
     <div id={id} className="rounded-lg border border-slate/40 bg-white p-5">
       <p className="label-caps text-terrace">Approximate area</p>
       <p className="mt-2">
         <FactText fact={area} />
       </p>
-      <div aria-hidden="true" className="mt-4 h-40 rounded-md border border-dashed border-slate/40 bg-tide" />
-      <p className="mt-3 text-sm text-slate">
-        The map shows the general area.{" "}
-        {isKnown(site.policies.exactLocation) ? (
-          site.policies.exactLocation.value
-        ) : (
-          <FactText fact={site.policies.exactLocation} />
-        )}
-      </p>
+      {map ? (
+        <figure className="mt-4">
+          <div className="relative">
+            <Image
+              src={map.src}
+              alt={map.alt}
+              width={map.width}
+              height={map.height}
+              unoptimized
+              style={{ aspectRatio: `${map.width} / ${map.height}` }}
+              className="h-auto w-full rounded-md border border-slate/30 bg-shell"
+            />
+            <span className="absolute bottom-2 left-2 rounded bg-basalt/80 px-2 py-1 text-xs text-shell">Sample map</span>
+          </div>
+          <figcaption className="mt-3 text-sm text-slate">
+            Approximate area. <FactText fact={site.policies.exactLocation} />
+          </figcaption>
+        </figure>
+      ) : (
+        <>
+          <div className="mt-4 flex h-40 items-end rounded-md border border-dashed border-slate/40 bg-tide p-4">
+            <span className="text-sm text-slate">Map to come</span>
+          </div>
+          <p className="mt-3 text-sm text-slate">
+            <FactText fact={site.policies.exactLocation} />
+          </p>
+        </>
+      )}
     </div>
   );
 }

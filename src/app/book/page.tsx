@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { site } from "@/content/site";
 import { Section } from "@/components/ui/Section";
+import { FactText } from "@/components/ui/ToConfirm";
 import { EnquiryForm, EnquiryFormFromUrl } from "@/components/book/EnquiryForm";
 import { TermsBox } from "@/components/book/TermsBox";
 
 export const metadata: Metadata = {
   title: "Book",
-  description: "Send Sthenara your dates and how many guests to ask about a cabin stay in the Philippines.",
+  description:
+    "Send Sthenara your dates and how many guests to ask about a cabin stay in the Philippines. Sending does not book your dates; we confirm by message.",
 };
 
 export default function BookPage() {
@@ -18,8 +21,11 @@ export default function BookPage() {
       intro={
         <>
           <p>Send us your dates and how many guests, and we&apos;ll check.</p>
+          <p className="mt-2">
+            <FactText fact={site.contact.replyTime} />
+          </p>
           <p className="mt-2 text-base text-slate">
-            Your details stay on this page until you choose how to send them.
+            Sending this does not book or hold your dates; we confirm by message.
           </p>
         </>
       }

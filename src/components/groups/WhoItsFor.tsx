@@ -1,12 +1,18 @@
+import { orderByMainGuest } from "@/components/before/guestOrder";
+
 /**
- * Who group stays suit. PROPOSED: segments S2, S3 and S7 in 03-brand-dna.md §1.
- * The owner has not chosen a main guest yet (decision 1).
+ * Who group stays suit. PROPOSED: segments S2, S3, and S7 in 03-brand-dna.md §1.
+ * Ordered by the owner's main guest (site.guest.main, decision 1); written order while it is pending.
  */
-const groups = [
-  { title: "Barkada trips", text: "Friends who travel together and split the cost." },
-  { title: "Families", text: "Parents, kids and grandparents on one trip." },
-  { title: "Small teams", text: "A team that wants a few days together, away from the office." },
-];
+const groups = orderByMainGuest([
+  { title: "Barkada trips", text: "Friends who travel together and split the cost.", match: /barkada|friend|group/ },
+  { title: "Families", text: "Parents, kids, and grandparents on one trip.", match: /famil|kid|child/ },
+  {
+    title: "Small teams",
+    text: "A team that wants a few days together, away from the office.",
+    match: /team|office|compan|work/,
+  },
+]);
 
 export function WhoItsFor() {
   return (

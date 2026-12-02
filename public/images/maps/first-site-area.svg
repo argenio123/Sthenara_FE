@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" width="1000" height="720" role="img" aria-labelledby="map-title map-desc">
+  <title id="map-title">Approximate area (sample)</title>
+  <desc id="map-desc">A sample sketch map of eastern Rizal, not to scale. Manila is on the left, by Manila Bay. Two main roads run east from Manila: Marcos Highway through Antipolo into the hills, and Manila East Road down to the shore of Laguna de Bay and along it to Tanay. A shaded circle around the hills above Tanay is labelled "Approximate area". The Sierra Madre rises on the right. No pin and no exact spot are shown.</desc>
+
+  <style>
+    text { font-family: Figtree, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #1C2B30; }
+    .title { font-size: 38px; font-weight: 700; }
+    .place { font-size: 34px; font-weight: 600; }
+    .road { font-size: 26px; font-weight: 600; fill: #56636A; }
+    .water { font-size: 28px; font-style: italic; font-weight: 500; fill: #0A464C; }
+    .region { font-size: 30px; font-weight: 600; letter-spacing: 8px; fill: #56636A; }
+    .area { font-size: 32px; font-weight: 700; fill: #0A464C; }
+    .note { font-size: 24px; font-weight: 600; fill: #56636A; }
+    .halo { paint-order: stroke; stroke: #F7F6F2; stroke-width: 9px; stroke-linejoin: round; }
+  </style>
+
+  <!-- Land -->
+  <rect width="1000" height="720" fill="#F7F6F2"/>
+
+  <!-- Manila Bay -->
+  <path d="M0 0 H105 C90 120 135 220 112 330 C95 430 70 560 0 640 Z" fill="#CFE3E0" stroke="#9FC3BF" stroke-width="3"/>
+  <text class="water halo" x="18" y="560" transform="rotate(-72 18 560)">Manila Bay</text>
+
+  <!-- Laguna de Bay -->
+  <path d="M290 720 C292 650 340 598 420 590 C490 584 520 622 585 604 C645 588 700 566 760 572 C808 577 822 604 792 630 C760 656 706 668 692 720 Z" fill="#CFE3E0" stroke="#9FC3BF" stroke-width="3"/>
+  <text class="water halo" x="400" y="676">Laguna de Bay</text>
+
+  <!-- Sierra Madre ridges -->
+  <g fill="none" stroke="#4F6B2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" opacity="0.55">
+    <polyline points="880,170 905,135 930,170"/>
+    <polyline points="915,230 940,195 965,230"/>
+    <polyline points="885,300 910,265 935,300"/>
+    <polyline points="925,370 950,335 975,370"/>
+    <polyline points="890,445 915,410 940,445"/>
+    <polyline points="930,515 955,480 980,515"/>
+    <polyline points="895,590 920,555 945,590"/>
+  </g>
+  <text class="road halo" x="985" y="420" text-anchor="middle" transform="rotate(-90 985 420)">Sierra Madre</text>
+
+  <!-- Province label -->
+  <text class="region" x="560" y="190" text-anchor="middle">RIZAL</text>
+
+  <!-- Approximate area: a shaded circle, no pin, no exact point -->
+  <circle cx="760" cy="430" r="115" fill="#0F5C63" fill-opacity="0.16" stroke="#0F5C63" stroke-width="4" stroke-dasharray="14 10"/>
+
+  <!-- Roads (white casing over a slate edge) -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Marcos Highway: Manila, Antipolo, east into the hills -->
+    <path d="M175 330 C300 318 380 340 440 330 C520 316 600 296 680 326 C760 356 860 300 1000 270" stroke="#56636A" stroke-width="16"/>
+    <path d="M175 330 C300 318 380 340 440 330 C520 316 600 296 680 326 C760 356 860 300 1000 270" stroke="#FFFFFF" stroke-width="9"/>
+    <!-- Manila East Road: down to the lake shore and along it to Tanay -->
+    <path d="M175 330 C250 400 330 480 410 548 C500 560 600 572 690 556 C720 552 745 552 768 552" stroke="#56636A" stroke-width="16"/>
+    <path d="M175 330 C250 400 330 480 410 548 C500 560 600 572 690 556 C720 552 745 552 768 552" stroke="#FFFFFF" stroke-width="9"/>
+  </g>
+  <text class="road halo" x="470" y="290">Marcos Highway</text>
+  <text class="road halo" x="266" y="506" transform="rotate(43 266 506)" text-anchor="middle">Manila East Road</text>
+
+  <!-- Towns (town dots, not the site) -->
+  <g fill="#1C2B30">
+    <circle cx="175" cy="330" r="11"/>
+    <circle cx="440" cy="330" r="7"/>
+    <circle cx="768" cy="552" r="7"/>
+  </g>
+  <text class="place halo" x="175" y="292" text-anchor="middle">Manila</text>
+  <text class="road halo" x="440" y="376" text-anchor="middle">Antipolo</text>
+  <text class="place halo" x="790" y="600">Tanay</text>
+
+  <!-- Area label -->
+  <text class="area halo" x="760" y="420" text-anchor="middle">Approximate</text>
+  <text class="area halo" x="760" y="456" text-anchor="middle">area</text>
+
+  <!-- Title -->
+  <text class="title halo" x="32" y="60" transform="translate(110 0)">Approximate area (sample)</text>
+
+  <!-- North arrow -->
+  <g transform="translate(830 40)">
+    <path d="M20 0 L34 40 L20 32 L6 40 Z" fill="#1C2B30"/>
+    <text class="note" x="20" y="70" text-anchor="middle">N</text>
+  </g>
+
+  <!-- Note -->
+  <text class="note halo" x="985" y="700" text-anchor="end">Sample map · not to scale</text>
+</svg>

@@ -4,10 +4,14 @@ import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "r
 import { useSearchParams } from "next/navigation";
 import { flushSync } from "react-dom";
 import { site } from "@/content/site";
+import { formatPeso } from "@/lib/format";
 import { Field, inputClass } from "@/components/ui/Field";
-import { buildEnquiryMessage, validateEnquiry, type EnquiryErrors } from "@/lib/enquiry";
+import { FactText } from "@/components/ui/ToConfirm";
+import { FIELD_LIMITS, buildEnquiryMessage, validateEnquiry, type EnquiryErrors } from "@/lib/enquiry";
 import {
-  addDays,
+  MAX_GUESTS,
+  MAX_GUESTS_ERROR,
+  checkOutMin,
   datesLabel,
   emptyValues,
   fieldId,
@@ -20,13 +24,14 @@ import {
 } from "./bookForm";
 import { Handoff } from "./Handoff";
 import { Summary, primaryClass } from "./Summary";
+import { useToday } from "./useToday";
 
 type Step = "form" | "summary" | "send";
 
 const steps: { key: Step; title: string }[] = [
   { key: "form", title: "Your stay" },
   { key: "summary", title: "Check your details" },
-  { key: "send", title: "Send your message" },
+  { key: "send", title: "Send your inquiry" },
 ];
 
 const slugs = site.locations.map((l) => l.slug);
@@ -37,13 +42,14 @@ export function EnquiryFormFromUrl() {
   return <EnquiryForm initialSite={pickSite(param, slugs)} />;
 }
 
-/** The Book flow: form, then summary, then hand-off. Nothing leaves the page until the guest sends it. */
+/** The Book flow: form, then summary, then send. Nothing leaves the page until the guest presses "Send inquiry". */
 export function EnquiryForm({ initialSite = pickSite(null, slugs) }: { initialSite?: string }) {
   const [step, setStep] = useState<Step>("form");
   const [values, setValues] = useState<FormValues>(() => emptyValues(initialSite));
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const headingRef = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
+  const today = useToday();
 
   useEffect(() => {
     if (moved.current) {
@@ -73,7 +79,10 @@ export function EnquiryForm({ initialSite = pickSite(null, slugs) }: { initialSi
 
   function submit(ev: FormEvent<HTMLFormElement>) {
     ev.preventDefault();
-    const found = validateEnquiry(toEnquiry(values));
+    const found = validateEnquiry(toEnquiry(values), {
+      today: today || undefined,
+      maxGuests: { n: MAX_GUESTS, error: MAX_GUESTS_ERROR },
+    });
     // Apply aria-invalid and aria-describedby before focus lands, so the field is read out with its error.
     flushSync(() => setErrors(found));
     const first = firstInvalid(found);
@@ -128,13 +137,19 @@ export function EnquiryForm({ initialSite = pickSite(null, slugs) }: { initialSi
               <legend className="label-caps mb-3 text-basalt">{datesLabel(values.checkIn, values.checkOut)}</legend>
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field id={fieldId("checkIn")} label="Check-in" error={errors.checkIn}>
-                  <input type="date" value={values.checkIn} onChange={update("checkIn")} className={inputClass} />
+                  <input
+                    type="date"
+                    value={values.checkIn}
+                    min={today || undefined}
+                    onChange={update("checkIn")}
+                    className={inputClass}
+                  />
                 </Field>
                 <Field id={fieldId("checkOut")} label="Check-out" error={errors.checkOut}>
                   <input
                     type="date"
                     value={values.checkOut}
-                    min={addDays(values.checkIn, 1) || undefined}
+                    min={checkOutMin(values.checkIn, today) || undefined}
                     onChange={update("checkOut")}
                     className={inputClass}
                   />
@@ -142,20 +157,44 @@ export function EnquiryForm({ initialSite = pickSite(null, slugs) }: { initialSi
               </div>
             </fieldset>
 
-            <Field id={fieldId("guests")} label="Guests" error={errors.guests}>
+            {/* Built by hand, not with <Field>, because the hint carries a Sample tag. */}
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor={fieldId("guests")} className="label-caps text-basalt">
+                Guests
+              </label>
               <input
+                id={fieldId("guests")}
                 type="number"
                 inputMode="numeric"
                 min={1}
+                max={MAX_GUESTS}
                 step={1}
                 value={values.guests}
                 onChange={update("guests")}
+                aria-describedby={`${fieldId("guests")}-hint${errors.guests ? ` ${fieldId("guests")}-error` : ""}`}
+                aria-invalid={errors.guests ? true : undefined}
                 className={`${inputClass} sm:max-w-40`}
               />
-            </Field>
+              <p id={`${fieldId("guests")}-hint`} className="text-sm text-slate">
+                The rate covers 2 guests. Up to 2 more on floor mattresses,{" "}
+                <FactText fact={site.rates.extraGuest} format={formatPeso} /> each per night.
+              </p>
+              {errors.guests && (
+                <p id={`${fieldId("guests")}-error`} role="alert" className="text-sm font-medium text-red-800">
+                  {errors.guests}
+                </p>
+              )}
+            </div>
 
             <Field id={fieldId("name")} label="Your name" error={errors.name}>
-              <input type="text" autoComplete="name" value={values.name} onChange={update("name")} className={inputClass} />
+              <input
+                type="text"
+                autoComplete="name"
+                maxLength={FIELD_LIMITS.name}
+                value={values.name}
+                onChange={update("name")}
+                className={inputClass}
+              />
             </Field>
 
             <Field
@@ -167,6 +206,7 @@ export function EnquiryForm({ initialSite = pickSite(null, slugs) }: { initialSi
               <input
                 type="text"
                 autoComplete="on"
+                maxLength={FIELD_LIMITS.contact}
                 placeholder="e.g. +63 917 000 0000"
                 value={values.contact}
                 onChange={update("contact")}
@@ -174,9 +214,10 @@ export function EnquiryForm({ initialSite = pickSite(null, slugs) }: { initialSi
               />
             </Field>
 
-            <Field id={fieldId("message")} label="Message (optional)">
+            <Field id={fieldId("message")} label="Message (optional)" error={errors.message}>
               <textarea
                 rows={4}
+                maxLength={FIELD_LIMITS.message}
                 placeholder="e.g. We'll arrive after dark."
                 value={values.message}
                 onChange={update("message")}
@@ -197,7 +238,11 @@ export function EnquiryForm({ initialSite = pickSite(null, slugs) }: { initialSi
         )}
 
         {step === "send" && (
-          <Handoff message={buildEnquiryMessage(enquiry, siteName)} onEdit={() => go("form")} />
+          <Handoff
+            payload={{ ...enquiry, type: "stay" }}
+            message={buildEnquiryMessage(enquiry, siteName)}
+            onEdit={() => go("form")}
+          />
         )}
       </div>
     </div>

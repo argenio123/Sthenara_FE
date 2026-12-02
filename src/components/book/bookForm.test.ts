@@ -3,7 +3,9 @@ import { site } from "@/content/site";
 import { known, pending } from "@/content/types";
 import { validateEnquiry } from "@/lib/enquiry";
 import {
+  MAX_GUESTS,
   addDays,
+  checkOutMin,
   datesLabel,
   emptyValues,
   firstInvalid,
@@ -45,9 +47,10 @@ describe("pickSite", () => {
 });
 
 describe("toEnquiry", () => {
-  it("passes validation when filled in", () => expect(validateEnquiry(toEnquiry(filled))).toEqual({}));
+  const today = { today: "2026-12-02" };
+  it("passes validation when filled in", () => expect(validateEnquiry(toEnquiry(filled), today)).toEqual({}));
   it("turns an empty guest count into an error", () =>
-    expect(validateEnquiry(toEnquiry({ ...filled, guests: "" })).guests).toBe("Add at least 1 guest."));
+    expect(validateEnquiry(toEnquiry({ ...filled, guests: "" }), today).guests).toBe("Add at least 1 guest."));
   it("drops a blank message", () => expect(toEnquiry({ ...filled, message: "  " })).not.toHaveProperty("message"));
 });
 
@@ -61,4 +64,10 @@ describe("dates", () => {
   it("adds a day across a month end", () => expect(addDays("2027-01-31", 1)).toBe("2027-02-01"));
   it("returns empty for a bad date", () => expect(addDays("", 1)).toBe(""));
   it("formats a day for the summary", () => expect(formatDay("2027-01-08")).toBe("Fri, Jan 8, 2027"));
+  it("sets check-out at least a day after check-in", () =>
+    expect(checkOutMin("2027-01-08", "2026-12-02")).toBe("2027-01-09"));
+  it("never lets check-out be before tomorrow", () => expect(checkOutMin("2020-01-01", "2026-12-02")).toBe("2026-12-03"));
+  it("uses tomorrow before a check-in is picked", () => expect(checkOutMin("", "2026-12-02")).toBe("2026-12-03"));
+  it("is empty before today is known", () => expect(checkOutMin("", "")).toBe(""));
+  it("caps a cabin at 4 guests", () => expect(MAX_GUESTS).toBe(4));
 });

@@ -7,7 +7,7 @@ export function BeforeYouGoLink() {
     <Section
       id="before-you-go"
       title="Before you go"
-      intro="Check-in and check-out times, the deposit, rebooking, bad weather and what to pack, all on one page."
+      intro="Check-in and check-out times, the deposit, rebooking, bad weather, and what to pack, all on one page."
     >
       <Button href="/before-you-go" variant="secondary">
         See the details

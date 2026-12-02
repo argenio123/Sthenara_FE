@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# guest inquiries saved by /api/inquiries (personal data; never commit)
+/data/

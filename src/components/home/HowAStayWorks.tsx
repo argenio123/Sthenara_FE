@@ -33,7 +33,7 @@ export function HowAStayWorks() {
           {
             title: "Send us your dates",
             text: (
-              <StepText lead="Pick a site, your dates and how many guests on the Book page. We reply to check the dates with you.">
+              <StepText lead="Pick a site, your dates, and how many guests on the Book page. We reply to check the dates with you.">
                 <FactLine label="How to pay" fact={p.payment} />
               </StepText>
             ),
@@ -50,7 +50,7 @@ export function HowAStayWorks() {
           {
             title: "Arrive and stay",
             text: (
-              <StepText lead="Come to the site, settle into the cabin and stay the night.">
+              <StepText lead="Come to the site, settle into the cabin, and stay the night.">
                 <FactLine label="Check-in" fact={p.checkIn} />
                 <FactLine label="Check-out" fact={p.checkOut} />
               </StepText>

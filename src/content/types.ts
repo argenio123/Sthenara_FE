@@ -33,3 +33,10 @@ export function isSample<T>(f: Fact<T>): f is Sample<T> {
 export function isPending<T>(f: Fact<T>): f is Pending {
   return !isKnown(f) && !isSample(f);
 }
+
+/** The value a visitor sees (known or sample), or undefined while pending. */
+export function shownValue<T>(f: Fact<T>): T | undefined {
+  if (isKnown(f)) return f.value;
+  if (isSample(f)) return f.sample;
+  return undefined;
+}

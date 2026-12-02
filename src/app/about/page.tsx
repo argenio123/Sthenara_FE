@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
+import { OwnerNote } from "@/components/about/OwnerNote";
+import { Reviews } from "@/components/about/Reviews";
 import { WhatWeDo } from "@/components/about/WhatWeDo";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
@@ -8,7 +10,7 @@ import { FactText } from "@/components/ui/ToConfirm";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Who runs Sthenara, what we do ourselves, and what the name means.",
+  description: "Who runs Sthenara and why, what sets it apart, what we do ourselves, and what the name means.",
 };
 
 /** Copy is PROPOSED (02-voice-rules; 04-the-sthenara-system §2-§3). Facts come from site.ts only. */
@@ -19,7 +21,7 @@ export default function AboutPage() {
         as="h1"
         eyebrow="About"
         title="About Sthenara"
-        intro={<p>Sthenara offers stays in cabins in the Philippines. We choose the sites, place the cabins and look after you while you stay.</p>}
+        intro={<p>Sthenara offers stays in cabins in the Philippines. We choose the sites, place the cabins, and look after you while you stay.</p>}
       >
         <div className="max-w-3xl">
           <PhotoSlot
@@ -31,20 +33,21 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section tone="tide" title="Who runs Sthenara">
-        <div className="grid items-start gap-6 md:grid-cols-2">
-          <PhotoSlot label="who runs Sthenara" ratio="4/3" />
-          <p className="text-lg">
-            <FactText fact={site.brand.whoRunsIt} />
-          </p>
-        </div>
+      <Section tone="tide" title="Why we started Sthenara">
+        <OwnerNote />
       </Section>
 
-      <Section title="What we do ourselves">
+      <Section title="What sets Sthenara apart">
+        <p className="max-w-2xl text-lg">
+          <FactText fact={site.guest.difference} />.
+        </p>
+      </Section>
+
+      <Section tone="tide" title="What we do ourselves">
         <WhatWeDo />
       </Section>
 
-      <Section tone="tide" title="Our cabins are on wheels">
+      <Section title="Our cabins are on wheels">
         <div className="grid items-center gap-8 md:grid-cols-2">
           <div className="flex min-w-0 flex-col gap-4 text-lg">
             <p>
@@ -62,6 +65,10 @@ export default function AboutPage() {
             sizes="(min-width: 1152px) 536px, (min-width: 768px) 50vw, 100vw"
           />
         </div>
+      </Section>
+
+      <Section tone="tide" id="reviews" title="Reviews">
+        <Reviews />
       </Section>
 
       <Section title="What the name means">

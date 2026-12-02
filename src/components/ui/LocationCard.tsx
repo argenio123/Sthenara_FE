@@ -8,15 +8,29 @@ import { capitalize } from "@/lib/format";
 import { SiteName } from "@/components/locations/SiteName";
 
 /**
- * Card order: area label → name → drive time → stat line → sentence → action (01-brand-kit U4).
- * `image` defaults to the highland concept image (the sample first site is a highland ridge);
- * pass another where the page already shows that one.
+ * Neutral captions per concept image: they say what the picture shows and never call it
+ * this site or a Sthenara site (02-voice-rules §6 rule 9).
+ */
+const captions: Record<ImageKey, string> = {
+  hero: "a cabin on a highland ridge",
+  interior: "a bed by a window in the rain",
+  coast: "a cabin among palms by a beach",
+  exterior: "a timber cabin with a small deck",
+  towable: "a cabin on a trailer",
+  kitchenette: "a small cabin kitchenette",
+};
+
+/**
+ * Card order: area label → name → drive time → stat line → season dates → sentence → action
+ * (01-brand-kit U4). The sentence starts with the drive time and two things nearby
+ * (benchmark card "Place cards"). `image` defaults to the highland concept image (the
+ * sample first site is a highland ridge); pass another where the page already shows that one.
  */
 export function LocationCard({ location, image = "hero" }: { location: Location; image?: ImageKey }) {
   return (
     <article className="flex flex-col overflow-hidden rounded-lg border border-slate/30 bg-white">
       <PhotoSlot
-        label="the cabin at this site"
+        label={captions[image]}
         ratio="4/3"
         className="rounded-none border-0"
         image={image}
@@ -33,6 +47,9 @@ export function LocationCard({ location, image = "hero" }: { location: Location;
           <FactText fact={location.driveFromManila} format={capitalize} />
         </p>
         <StatLine cabins={location.cabins} from={location.fromRate} sleeps={location.sleeps} />
+        <p className="text-sm text-slate">
+          <FactText fact={location.seasonDates} />
+        </p>
         <p className="text-basalt">
           <FactText fact={location.sentence} />
         </p>

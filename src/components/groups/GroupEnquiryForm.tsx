@@ -6,12 +6,23 @@ import { site, type Location } from "@/content/site";
 import { isKnown, isSample } from "@/content/types";
 import { Field, inputClass } from "@/components/ui/Field";
 import { FactText } from "@/components/ui/ToConfirm";
-import { buildEnquiryMessage, handoffs, nightsBetween, validateEnquiry, type Enquiry, type EnquiryErrors } from "@/lib/enquiry";
+import {
+  FIELD_LIMITS,
+  buildEnquiryMessage,
+  formatDay,
+  handoffs,
+  nightsBetween,
+  validateEnquiry,
+  type Enquiry,
+  type EnquiryErrors,
+} from "@/lib/enquiry";
 import { formatNights } from "@/lib/format";
-import { formatDay } from "@/components/book/bookForm";
+import { checkOutMin } from "@/components/book/bookForm";
+import { SendInquiry } from "@/components/book/SendInquiry";
+import { useToday } from "@/components/book/useToday";
 
 const OPENING = "Hi Sthenara, I'd like to ask about a group stay.";
-const ORDER = ["site", "checkIn", "checkOut", "guests", "name", "contact"] as const;
+const ORDER = ["site", "checkIn", "checkOut", "guests", "name", "contact", "message"] as const;
 const fieldId = (key: keyof Enquiry) => `group-${key}`;
 
 /** A site's name for the plain-text message; sample and pending names stay marked as such. */
@@ -23,6 +34,9 @@ function siteLabel(l: Location): string {
 
 type Values = { site: string; checkIn: string; checkOut: string; guests: string; name: string; contact: string; message: string };
 
+/** Not the primary colour: only "Book" (and the Book page's own buttons) may use it. */
+const mainBtn =
+  "inline-flex min-h-11 items-center justify-center rounded-md bg-basalt px-5 py-2 font-semibold text-shell transition-colors hover:bg-lagoon-deep";
 const secondaryBtn =
   "inline-flex min-h-11 items-center justify-center rounded-md border border-lagoon px-5 py-2 font-semibold text-lagoon transition-colors hover:bg-tide";
 
@@ -40,6 +54,8 @@ export function GroupEnquiryForm() {
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [sent, setSent] = useState<string | null>(null);
   const [copied, setCopied] = useState("");
+  const [delivered, setDelivered] = useState(false);
+  const today = useToday();
   const sendHeading = useRef<HTMLHeadingElement>(null);
   const editing = useRef(false);
 
@@ -79,7 +95,7 @@ export function GroupEnquiryForm() {
   function onSubmit(ev: FormEvent<HTMLFormElement>) {
     ev.preventDefault();
     const e = toEnquiry();
-    const err = validateEnquiry(e);
+    const err = validateEnquiry(e, { today: today || undefined });
     const max = site.groups.maxGuests;
     if (!err.guests && isKnown(max) && (e.guests ?? 0) > max.value) err.guests = `A site holds up to ${max.value} guests.`;
     flushSync(() => setErrors(err));
@@ -89,6 +105,7 @@ export function GroupEnquiryForm() {
       return;
     }
     setCopied("");
+    setDelivered(false);
     setSent(buildEnquiryMessage(e as Enquiry, chosen ? siteLabel(chosen) : values.site, OPENING));
   }
 
@@ -105,7 +122,7 @@ export function GroupEnquiryForm() {
     return (
       <div className="flex flex-col gap-5">
         <h3 ref={sendHeading} tabIndex={-1} className="text-2xl">
-          Send your message
+          Send your inquiry
         </h3>
         <dl className="grid grid-cols-1 gap-3 rounded-lg bg-tide p-5 sm:grid-cols-2">
           <div>
@@ -130,13 +147,19 @@ export function GroupEnquiryForm() {
           </div>
         </dl>
 
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="group-message-out" className="label-caps text-basalt">
-            Your message
-          </label>
-          <textarea id="group-message-out" readOnly rows={8} value={sent} className={`${inputClass} font-mono text-sm`} />
-        </div>
+        {!delivered && (
+          <p>
+            This sends your details to Sthenara. <FactText fact={site.contact.replyTime} />
+          </p>
+        )}
+        <SendInquiry
+          payload={{ ...(toEnquiry() as Enquiry), type: "group" }}
+          buttonClass={mainBtn}
+          headingAs="h4"
+          onSent={() => setDelivered(true)}
+        />
 
+        <h4 className="mt-4 text-xl">Or send it yourself</h4>
         <ul className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           {handoffs(sent).map((h) => (
             <li key={h.channel}>
@@ -152,7 +175,7 @@ export function GroupEnquiryForm() {
                   className="flex min-h-11 w-full cursor-not-allowed flex-col items-start rounded-md border border-dashed border-slate/60 bg-white px-5 py-2 text-left text-slate sm:w-auto"
                 >
                   <span className="font-semibold">{h.label}</span>
-                  <span className="text-sm">Not set up yet{process.env.NEXT_PUBLIC_HIDE_PENDING === "1" ? "" : ` (decision ${h.pendingDecision})`}</span>
+                  <span className="text-sm">Not set up yet</span>
                 </button>
               )}
             </li>
@@ -167,11 +190,27 @@ export function GroupEnquiryForm() {
           {copied}
         </p>
 
-        <div>
-          <button type="button" onClick={() => { editing.current = true; setSent(null); }} className="min-h-11 font-semibold text-lagoon underline underline-offset-4">
-            Edit your details
-          </button>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="group-message-out" className="label-caps text-basalt">
+            Your message
+          </label>
+          <textarea id="group-message-out" readOnly rows={8} value={sent} className={`${inputClass} font-mono text-sm`} />
         </div>
+
+        {!delivered && (
+          <div>
+            <button
+              type="button"
+              onClick={() => {
+                editing.current = true;
+                setSent(null);
+              }}
+              className="min-h-11 font-semibold text-lagoon underline underline-offset-4"
+            >
+              Edit your details
+            </button>
+          </div>
+        )}
       </div>
     );
   }
@@ -201,7 +240,13 @@ export function GroupEnquiryForm() {
 
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id={fieldId("checkIn")} label="Check-in" error={errors.checkIn}>
-          <input type="date" value={values.checkIn} onChange={set("checkIn")} className={inputClass} />
+          <input
+            type="date"
+            value={values.checkIn}
+            min={today || undefined}
+            onChange={set("checkIn")}
+            className={inputClass}
+          />
         </Field>
         <Field
           id={fieldId("checkOut")}
@@ -209,7 +254,13 @@ export function GroupEnquiryForm() {
           hint={nights > 0 ? formatNights(nights) : undefined}
           error={errors.checkOut}
         >
-          <input type="date" value={values.checkOut} onChange={set("checkOut")} className={inputClass} />
+          <input
+            type="date"
+            value={values.checkOut}
+            min={checkOutMin(values.checkIn, today) || undefined}
+            onChange={set("checkOut")}
+            className={inputClass}
+          />
         </Field>
       </div>
 
@@ -226,13 +277,21 @@ export function GroupEnquiryForm() {
       </Field>
 
       <Field id={fieldId("name")} label="Your name" error={errors.name}>
-        <input type="text" autoComplete="name" value={values.name} onChange={set("name")} className={inputClass} />
+        <input
+          type="text"
+          autoComplete="name"
+          maxLength={FIELD_LIMITS.name}
+          value={values.name}
+          onChange={set("name")}
+          className={inputClass}
+        />
       </Field>
 
       <Field id={fieldId("contact")} label="Mobile or email" hint="So we can reply." error={errors.contact}>
         <input
           type="text"
           autoComplete="tel"
+          maxLength={FIELD_LIMITS.contact}
           placeholder="e.g. +63 917 000 0000"
           value={values.contact}
           onChange={set("contact")}
@@ -240,9 +299,10 @@ export function GroupEnquiryForm() {
         />
       </Field>
 
-      <Field id={fieldId("message")} label="Anything else (optional)">
+      <Field id={fieldId("message")} label="Anything else (optional)" error={errors.message}>
         <textarea
           rows={3}
+          maxLength={FIELD_LIMITS.message}
           placeholder="e.g. A birthday. 4 of us are kids."
           value={values.message}
           onChange={set("message")}
@@ -251,11 +311,8 @@ export function GroupEnquiryForm() {
       </Field>
 
       <div>
-        <button
-          type="submit"
-          className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-basalt px-5 py-2 font-semibold text-shell transition-colors hover:bg-lagoon-deep sm:w-auto"
-        >
-          See my message
+        <button type="submit" className={`${mainBtn} w-full sm:w-auto`}>
+          Continue
         </button>
       </div>
     </form>

@@ -2,14 +2,21 @@
 
 import { useState } from "react";
 import { Field } from "@/components/ui/Field";
-import { handoffs } from "@/lib/enquiry";
+import { handoffs, type InquiryPayload } from "@/lib/enquiry";
+import { SendInquiry } from "./SendInquiry";
 import { primaryClass, secondaryClass } from "./Summary";
 
-const hidePending = process.env.NEXT_PUBLIC_HIDE_PENDING === "1";
+type Props = {
+  /** With a payload, "Send inquiry" posts it to /api/inquiries; without one, only copy and chat links show. */
+  payload?: InquiryPayload;
+  message: string;
+  onEdit: () => void;
+};
 
-/** Step 3: send the message on a channel, or copy it. */
-export function Handoff({ message, onEdit }: { message: string; onEdit: () => void }) {
+/** Step 3: send the inquiry here, or copy the message and send it another way. */
+export function Handoff({ payload, message, onEdit }: Props) {
   const [status, setStatus] = useState("");
+  const [sent, setSent] = useState(false);
 
   async function copy() {
     try {
@@ -22,12 +29,23 @@ export function Handoff({ message, onEdit }: { message: string; onEdit: () => vo
 
   return (
     <div>
-      <p>Send it on one of these, or copy it and paste it into a chat.</p>
-      <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+      {payload ? (
+        <>
+          {!sent && (
+            <p className="mb-4">This sends your details to Sthenara. We reply to the mobile or email you gave.</p>
+          )}
+          <SendInquiry payload={payload} buttonClass={primaryClass} onSent={() => setSent(true)} />
+          <h3 className="mt-10 text-xl">Or send it yourself</h3>
+          <p className="mt-2 text-slate">Copy the message and paste it into a chat with us.</p>
+        </>
+      ) : (
+        <p>Send it on one of these, or copy it and paste it into a chat.</p>
+      )}
+      <ul className="mt-4 grid gap-3 sm:grid-cols-3">
         {handoffs(message).map((h) => (
           <li key={h.channel}>
             {h.href ? (
-              <a href={h.href} className={`${primaryClass} w-full`}>
+              <a href={h.href} className={`${secondaryClass} w-full`}>
                 {h.label}
               </a>
             ) : (
@@ -37,17 +55,14 @@ export function Handoff({ message, onEdit }: { message: string; onEdit: () => vo
                 className="flex min-h-11 w-full cursor-not-allowed flex-col items-center justify-center rounded-md border border-dashed border-slate px-4 py-2 text-center text-slate"
               >
                 <span className="font-semibold">{h.label}</span>
-                <span className="text-sm">
-                  Not set up yet
-                  {!hidePending && h.pendingDecision !== null && ` (decision ${h.pendingDecision})`}
-                </span>
+                <span className="text-sm">Not set up yet</span>
               </button>
             )}
           </li>
         ))}
       </ul>
 
-      <div className="mt-6 flex flex-wrap items-center gap-3">
+      <div className="mt-4 flex flex-wrap items-center gap-3">
         <button type="button" onClick={copy} className={secondaryClass}>
           Copy message
         </button>
@@ -68,11 +83,13 @@ export function Handoff({ message, onEdit }: { message: string; onEdit: () => vo
         </Field>
       </div>
 
-      <div className="mt-8">
-        <button type="button" onClick={onEdit} className={secondaryClass}>
-          Edit
-        </button>
-      </div>
+      {!sent && (
+        <div className="mt-8">
+          <button type="button" onClick={onEdit} className={secondaryClass}>
+            Edit
+          </button>
+        </div>
+      )}
     </div>
   );
 }

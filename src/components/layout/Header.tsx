@@ -5,11 +5,17 @@ import type { KeyboardEvent, MouseEvent } from "react";
 import { site } from "@/content/site";
 import { isKnown } from "@/content/types";
 import { Button } from "@/components/ui/Button";
+import { Logo } from "@/components/brand/Logo";
 import { nav } from "./nav";
 
 const cell = "flex min-h-14 items-center justify-center text-sm font-semibold";
 
-function CallCell() {
+/**
+ * Second phone cell: "Call" with tel: once the owner confirms the number (decision 6).
+ * A link is never built from the sample number, so until then the cell is "Ask",
+ * which opens the Book page's enquiry form: a real action, not a dead button.
+ */
+function ContactCell() {
   const phone = site.contact.phone;
   if (isKnown(phone)) {
     return (
@@ -19,14 +25,10 @@ function CallCell() {
     );
   }
   return (
-    <span
-      aria-disabled="true"
-      title={`Phone to confirm (decision ${phone.decision})`}
-      className={`${cell} cursor-not-allowed border-r border-slate/25 text-slate`}
-    >
-      Call
-      <span className="sr-only"> (phone number to confirm, owner decision {phone.decision})</span>
-    </span>
+    <Link href="/book" className={`${cell} border-r border-slate/25`}>
+      Ask
+      <span className="sr-only"> about a stay</span>
+    </Link>
   );
 }
 
@@ -42,7 +44,7 @@ function closeOnEscape(ev: KeyboardEvent<HTMLDetailsElement>) {
 
 /**
  * Desktop: wordmark, five plain menu words, one "Book" button; sticky.
- * Phone: four equal cells [Menu] [Call] [Sthenara] [Book]; sticky (01-brand-kit U1).
+ * Phone: four equal cells [Menu] [Ask or Call] [Sthenara] [Book]; sticky (01-brand-kit U1).
  */
 export function Header() {
   return (
@@ -53,8 +55,8 @@ export function Header() {
 
       {/* Desktop */}
       <div className="mx-auto hidden h-16 max-w-6xl items-center justify-between px-6 md:flex">
-        <Link href="/" className="font-serif text-2xl">
-          Sthenara
+        <Link href="/" className="flex items-center" aria-label="Sthenara, home">
+          <Logo variant="horizontal" height={30} />
         </Link>
         <nav aria-label="Main">
           <ul className="flex items-center gap-6">
@@ -86,9 +88,9 @@ export function Header() {
             </ul>
           </nav>
         </details>
-        <CallCell />
-        <Link href="/" className={`${cell} border-r border-slate/25 font-serif text-lg font-normal`}>
-          Sthenara
+        <ContactCell />
+        <Link href="/" className={`${cell} border-r border-slate/25`} aria-label="Sthenara, home">
+          <Logo variant="mark" height={30} />
         </Link>
         <Link href="/book" className={`${cell} bg-lagoon text-white`}>
           Book

@@ -3,9 +3,13 @@ import { Button } from "@/components/ui/Button";
 import { PhotoSlot } from "@/components/ui/Slots";
 import { FactText } from "@/components/ui/ToConfirm";
 
+/** "Couples and small groups…" -> "couples and small groups…", for a fact read mid-sentence. */
+const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+
 /**
  * First screen (benchmark card "First screen", d=0): one photo, a headline that
- * names the stay, one line with the drive time from Manila, one Book button.
+ * names the stay, one line with the drive time from Manila, who the stay is for and
+ * why Sthenara (decisions 1 and 10, samples), and one Book button.
  * Nothing else above the fold: the section fills the screen under the sticky header
  * (56 px on phone, 64 px on desktop).
  */
@@ -27,12 +31,16 @@ export function Hero() {
           preload
         />
       </div>
-      <div className="flex flex-col items-start gap-5">
+      <div className="flex flex-col items-start gap-4">
         <h1 id="home-title" className="text-4xl sm:text-5xl md:text-6xl">
           A night in the Sthenara cabin
         </h1>
         <p className="max-w-md text-lg">
           Set on a chosen site in the Philippines, <FactText fact={first.driveFromManila} />.
+        </p>
+        <p className="max-w-md">
+          For <FactText fact={site.guest.main} format={lowerFirst} />.{" "}
+          <span className="font-semibold">Why Sthenara:</span> <FactText fact={site.guest.difference} />.
         </p>
         <Button href="/book">Book</Button>
       </div>
