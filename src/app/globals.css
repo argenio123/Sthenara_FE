@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/* Sthenara brand kit (PROPOSED): soldoc/brand/brand-brain/01-brand-kit.md */
+@theme {
+  --color-basalt: #1c2b30;
+  --color-lagoon: #0f5c63;
+  --color-lagoon-deep: #0a464c;
+  --color-mango: #f0a93b; /* accent on Basalt only: fails contrast on light backgrounds */
+  --color-shell: #f7f6f2;
+  --color-tide: #dcebe8;
+  --color-terrace: #4f6b2e;
+  --color-slate: #56636a;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-shell);
+  color: var(--color-basalt);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-lagoon);
+  outline-offset: 2px;
+}
+
+/* A fact the owner has not set yet (src/content/site.ts). */
+.to-confirm {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35em;
+  border: 1.5px dashed var(--color-slate);
+  border-radius: 6px;
+  padding: 0.05em 0.45em;
+  font-family: var(--font-sans);
+  font-size: 0.85em;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-slate);
+  background: #fff;
+}
+
+/* Small-caps field and area labels */
+.label-caps {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
