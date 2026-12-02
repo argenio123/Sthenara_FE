@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/content/site";
 import { IncludedRow, SpecTable } from "@/components/ui/Facts";
 import { Section } from "@/components/ui/Section";
 import { PhotoSlot } from "@/components/ui/Slots";
-import { FactText } from "@/components/ui/ToConfirm";
+import { FactText, SampleTag } from "@/components/ui/ToConfirm";
 import { CabinHero } from "@/components/cabin/CabinHero";
 import { CabinPhotos } from "@/components/cabin/CabinPhotos";
 import { RateCard } from "@/components/cabin/RateCard";
@@ -59,9 +60,21 @@ export default function CabinPage() {
           />
           <div>
             <h3 className="text-2xl">Floor plan</h3>
-            <div className="mt-4">
-              <PhotoSlot label="floor plan" ratio="4/3" />
-            </div>
+            <figure className="mt-4">
+              <Image
+                src="/images/concept/floor-plan-sample.svg"
+                alt="Sample floor plan of a cabin about 6.5 m by 3 m: a queen bed under a wide window at one end, an aircon unit on the wall, a kitchenette with a two-burner stove and small fridge along the back wall, the entry door onto a small deck in the middle, and a toilet and shower at the other end."
+                width={1300}
+                height={640}
+                unoptimized
+                style={{ aspectRatio: "1300 / 640" }}
+                className="h-auto w-full rounded-lg border border-slate/30 bg-white"
+              />
+              <figcaption className="mt-2 text-sm text-slate">
+                Sample floor plan. The real layout depends on the cabin model.
+                <SampleTag decision={4} />
+              </figcaption>
+            </figure>
           </div>
         </div>
       </Section>
@@ -85,7 +98,12 @@ export default function CabinPage() {
           <p>
             <FactText fact={c.towable} />
           </p>
-          
+          <PhotoSlot
+            label="a cabin on its trailer, hitched for the move"
+            ratio="3/2"
+            image="towable"
+            sizes="(min-width: 768px) 672px, calc(100vw - 2rem)"
+          />
           <div>
             <p className="label-caps text-terrace">How often cabins move, and how we tell you</p>
             <p className="mt-1">

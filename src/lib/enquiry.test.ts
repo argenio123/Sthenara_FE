@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { site } from "@/content/site";
+import { isSample } from "@/content/types";
 import { buildEnquiryMessage, handoffs, nightsBetween, validateEnquiry } from "./enquiry";
 
 const ok = {
@@ -42,9 +44,13 @@ describe("buildEnquiryMessage", () => {
 });
 
 describe("handoffs", () => {
-  it("returns three channels, disabled while contact details are pending", () => {
+  it("returns three channels, disabled while contact details are only samples", () => {
     const h = handoffs("hello");
     expect(h.map((x) => x.channel)).toEqual(["messenger", "viber", "email"]);
     expect(h.every((x) => x.href === null && x.pendingDecision === 6)).toBe(true);
+  });
+  it("never builds a link from a sample Messenger page", () => {
+    expect(isSample(site.contact.messengerPage)).toBe(true);
+    expect(handoffs("hello").find((x) => x.channel === "messenger")?.href).toBeNull();
   });
 });

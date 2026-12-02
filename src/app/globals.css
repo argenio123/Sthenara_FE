@@ -69,6 +69,25 @@ h3 {
   background: #fff;
 }
 
+/* Tag after a sample value (src/content/site.ts): an example, not the owner's fact.
+   Slate on white is 6.20:1. The white fill keeps that ratio on Basalt, Tide or photos. */
+.sample-tag {
+  display: inline-block;
+  border: 1px solid var(--color-slate);
+  border-radius: 4px;
+  padding: 0 0.4em;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  vertical-align: middle;
+  white-space: nowrap;
+  color: var(--color-slate);
+  background: #fff;
+}
+
 /* Small-caps field and area labels */
 .label-caps {
   font-size: 0.75rem;

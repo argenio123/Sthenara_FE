@@ -10,7 +10,12 @@ export function CabinTeaser() {
   return (
     <Section id="the-cabin" title="The cabin">
       <div className="grid gap-8 md:grid-cols-2 md:items-center">
-        <PhotoSlot label="inside the Sthenara cabin, bed and window" ratio="4/3" />
+        <PhotoSlot
+          label="inside the cabin, bed and window"
+          ratio="4/3"
+          image="interior"
+          sizes="(min-width: 1152px) 552px, (min-width: 768px) 50vw, 100vw"
+        />
         <div className="flex flex-col items-start gap-5">
           <dl className="w-full divide-y divide-slate/25 border-y border-slate/25">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">

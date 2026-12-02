@@ -1,5 +1,5 @@
 import { site } from "@/content/site";
-import { isKnown, type Fact } from "@/content/types";
+import { isPending, isSample, type Fact } from "@/content/types";
 import { FactText } from "@/components/ui/ToConfirm";
 
 type Answer = { label?: string; fact: Fact<string> };
@@ -7,7 +7,7 @@ type Question = { q: string; answers: Answer[] };
 
 /**
  * Honest-limits FAQ (05 §6 rule 9). Answers are site facts only; while a fact is
- * pending, the answer says so plainly instead of guessing.
+ * pending, the answer says so plainly instead of guessing, and a sample answer says it is an example.
  */
 const questions: Question[] = [
   { q: "Is there aircon?", answers: [{ fact: site.cabin.cooling }] },
@@ -29,7 +29,8 @@ const questions: Question[] = [
 ];
 
 function AnswerBody({ answers }: { answers: Answer[] }) {
-  const open = answers.some((a) => !isKnown(a.fact));
+  const open = answers.some((a) => isPending(a.fact));
+  const example = !open && answers.some((a) => isSample(a.fact));
   return (
     <div className="space-y-2 px-4 pb-4 sm:px-5">
       {answers.map((a, i) => (
@@ -39,6 +40,7 @@ function AnswerBody({ answers }: { answers: Answer[] }) {
         </p>
       ))}
       {open && <p className="text-slate">This is not set yet. We will answer it here once it is.</p>}
+      {example && <p className="text-slate">This is a sample answer, not a set term yet.</p>}
     </div>
   );
 }

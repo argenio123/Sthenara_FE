@@ -1,5 +1,6 @@
 import type { Location } from "@/content/site";
 import { site } from "@/content/site";
+import { isKnown } from "@/content/types";
 import { Button } from "@/components/ui/Button";
 import { FactText } from "@/components/ui/ToConfirm";
 import { SiteName } from "./SiteName";
@@ -12,6 +13,7 @@ const link = "inline-flex min-h-11 items-center font-semibold text-lagoon underl
  * Phones get the BottomBookBar instead.
  */
 export function SiteBar({ location }: { location: Location }) {
+  const phone = site.contact.phone;
   return (
     <nav
       aria-label="This site"
@@ -29,14 +31,14 @@ export function SiteBar({ location }: { location: Location }) {
           </li>
           <li className="flex items-center gap-2">
             <span className="font-semibold">Call</span>
-            <FactText
-              fact={site.contact.phone}
-              format={(n) => (
-                <a href={`tel:${n.replace(/\s+/g, "")}`} className={link}>
-                  {n}
-                </a>
-              )}
-            />
+            {/* Only a known number becomes a tel: link; a sample number is shown as text with its tag. */}
+            {isKnown(phone) ? (
+              <a href={`tel:${phone.value.replace(/\s+/g, "")}`} className={link}>
+                {phone.value}
+              </a>
+            ) : (
+              <FactText fact={phone} />
+            )}
           </li>
           <li>
             <Button href={`/book?site=${location.slug}`}>Book</Button>

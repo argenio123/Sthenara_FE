@@ -1,5 +1,5 @@
 import type { Location } from "@/content/site";
-import { isKnown } from "@/content/types";
+import { isKnown, isSample } from "@/content/types";
 import { nightsBetween, type Enquiry, type EnquiryErrors } from "@/lib/enquiry";
 import { formatNights } from "@/lib/format";
 
@@ -56,9 +56,11 @@ function humanize(slug: string): string {
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
-/** The site's name, or a plain stand-in while the name is pending. */
+/** The site's name, a sample name marked as a sample, or a plain stand-in while the name is pending. */
 export function siteLabel(loc: Location): string {
-  return isKnown(loc.name) ? loc.name.value : `${humanize(loc.slug)} (name to confirm)`;
+  if (isKnown(loc.name)) return loc.name.value;
+  if (isSample(loc.name)) return `${loc.name.sample} (sample name)`;
+  return `${humanize(loc.slug)} (name to confirm)`;
 }
 
 /** Pre-select ?site= when it names a real site; with only one site, choose it. */

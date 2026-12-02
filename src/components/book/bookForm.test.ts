@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { site } from "@/content/site";
-import { known } from "@/content/types";
+import { known, pending } from "@/content/types";
 import { validateEnquiry } from "@/lib/enquiry";
 import {
   addDays,
@@ -29,7 +29,11 @@ describe("datesLabel", () => {
 });
 
 describe("siteLabel", () => {
-  it("names a pending site plainly", () => expect(siteLabel(site.locations[0])).toBe("First site (name to confirm)"));
+  it("marks a sample name as a sample", () => expect(siteLabel(site.locations[0])).toBe("Tanay Ridge (sample name)"));
+  it("names a pending site plainly", () =>
+    expect(siteLabel({ ...site.locations[0], name: pending("name of the first site", 2) })).toBe(
+      "First site (name to confirm)",
+    ));
   it("uses the known name", () =>
     expect(siteLabel({ ...site.locations[0], name: known("Example site") })).toBe("Example site"));
 });

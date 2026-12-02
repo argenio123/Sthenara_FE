@@ -30,7 +30,10 @@ export default function BeforeYouGoPage() {
         intro={
           <>
             <p>Times, terms, getting there and what to bring, on one page.</p>
-            {!pendingHidden && <p className="mt-2">Anything marked To confirm is not set yet.</p>}
+            <p className="mt-2">
+              Anything marked Sample is an example, not a set term yet.
+              {!pendingHidden && " Anything marked To confirm is not set yet."}
+            </p>
           </>
         }
       >
@@ -82,7 +85,7 @@ export default function BeforeYouGoPage() {
       <Section
         id="questions"
         title="Questions"
-        intro={<p>Plain answers about the cabin and the stay. If an answer is not set yet, it says so.</p>}
+        intro={<p>Plain answers about the cabin and the stay. If an answer is not set yet, or is only a sample, it says so.</p>}
       >
         <div className="max-w-3xl">
           <Faq />

@@ -20,7 +20,16 @@ export default function AboutPage() {
         eyebrow="About"
         title="About Sthenara"
         intro={<p>Sthenara offers stays in cabins in the Philippines. We choose the sites, place the cabins and look after you while you stay.</p>}
-      />
+      >
+        <div className="max-w-3xl">
+          <PhotoSlot
+            label="a cabin behind a Philippine beach"
+            ratio="3/2"
+            image="coast"
+            sizes="(min-width: 800px) 768px, 100vw"
+          />
+        </div>
+      </Section>
 
       <Section tone="tide" title="Who runs Sthenara">
         <div className="grid items-start gap-6 md:grid-cols-2">
@@ -36,14 +45,22 @@ export default function AboutPage() {
       </Section>
 
       <Section tone="tide" title="Our cabins are on wheels">
-        <div className="flex max-w-2xl flex-col gap-4 text-lg">
-          <p>
-            <FactText fact={site.cabin.towable} />
-          </p>
-          
-          <p className="text-base">
-            How often cabins move, and how we tell you: <FactText fact={site.policies.moves} />
-          </p>
+        <div className="grid items-center gap-8 md:grid-cols-2">
+          <div className="flex min-w-0 flex-col gap-4 text-lg">
+            <p>
+              <FactText fact={site.cabin.towable} />
+            </p>
+            <p className="text-base">
+              How often cabins move, and how we tell you: <FactText fact={site.policies.moves} />
+            </p>
+          </div>
+          <PhotoSlot
+            label="a cabin on its trailer, hitched for the move"
+            ratio="3/2"
+            image="towable"
+            className="min-w-0"
+            sizes="(min-width: 1152px) 536px, (min-width: 768px) 50vw, 100vw"
+          />
         </div>
       </Section>
 

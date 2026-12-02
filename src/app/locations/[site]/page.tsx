@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { capitalize } from "@/lib/format";
 import { notFound } from "next/navigation";
 import { getLocation, site } from "@/content/site";
 import { isKnown } from "@/content/types";
@@ -57,13 +58,13 @@ export default async function LocationPage({ params }: Props) {
             items={[
               { label: "Area", fact: location.area },
               { label: "Cabins", fact: location.cabins },
-              { label: "Drive time", fact: location.driveFromManila },
+              { label: "Drive time", fact: location.driveFromManila, format: (v) => capitalize(String(v)) },
               { label: "Weather", fact: location.weather },
             ]}
           />
         </div>
         <div className="mt-8">
-          <PhotoSlot label="the cabin on this site" />
+          <PhotoSlot label="the cabin on this site" image="hero" sizes="(min-width: 1152px) 1104px, 100vw" />
         </div>
         <p className="mt-6 max-w-2xl text-lg">
           <FactText fact={location.sentence} />
@@ -87,7 +88,7 @@ export default async function LocationPage({ params }: Props) {
           <SpecTable
             caption="Getting there"
             rows={[
-              { label: "Drive time", fact: location.driveFromManila },
+              { label: "Drive time", fact: location.driveFromManila, format: (v) => capitalize(String(v)) },
               { label: "Last stretch of road", fact: location.lastMile },
               { label: "Walk from parking", fact: location.parking },
               { label: "Public transport", fact: location.publicTransport },
@@ -97,13 +98,22 @@ export default async function LocationPage({ params }: Props) {
       </Section>
 
       <Section title="This cabin can move">
-        <div className="max-w-2xl space-y-3 text-lg">
-          <p>
-            <FactText fact={site.cabin.towable} />
-          </p>
-          <p>
-            How often cabins move, and how we tell you: <FactText fact={site.policies.moves} />
-          </p>
+        <div className="grid items-center gap-8 md:grid-cols-2">
+          <div className="min-w-0 space-y-3 text-lg">
+            <p>
+              <FactText fact={site.cabin.towable} />
+            </p>
+            <p>
+              How often cabins move, and how we tell you: <FactText fact={site.policies.moves} />
+            </p>
+          </div>
+          <PhotoSlot
+            label="a cabin on its trailer, hitched for the move"
+            ratio="3/2"
+            image="towable"
+            className="min-w-0"
+            sizes="(min-width: 1152px) 536px, (min-width: 768px) 50vw, 100vw"
+          />
         </div>
       </Section>
 

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { flushSync } from "react-dom";
 import { site, type Location } from "@/content/site";
-import { isKnown } from "@/content/types";
+import { isKnown, isSample } from "@/content/types";
 import { Field, inputClass } from "@/components/ui/Field";
 import { FactText } from "@/components/ui/ToConfirm";
 import { buildEnquiryMessage, handoffs, nightsBetween, validateEnquiry, type Enquiry, type EnquiryErrors } from "@/lib/enquiry";
@@ -14,9 +14,11 @@ const OPENING = "Hi Sthenara, I'd like to ask about a group stay.";
 const ORDER = ["site", "checkIn", "checkOut", "guests", "name", "contact"] as const;
 const fieldId = (key: keyof Enquiry) => `group-${key}`;
 
-/** A site's name for the plain-text message; pending names stay marked as pending. */
+/** A site's name for the plain-text message; sample and pending names stay marked as such. */
 function siteLabel(l: Location): string {
-  return isKnown(l.name) ? l.name.value : `${l.slug.replace(/-/g, " ")} (name to confirm)`;
+  if (isKnown(l.name)) return l.name.value;
+  if (isSample(l.name)) return `${l.name.sample} (sample name)`;
+  return `${l.slug.replace(/-/g, " ")} (name to confirm)`;
 }
 
 type Values = { site: string; checkIn: string; checkOut: string; guests: string; name: string; contact: string; message: string };

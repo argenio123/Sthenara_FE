@@ -19,7 +19,13 @@ export function Hero() {
       {/* Place first: the photo leads on phone (4:3, so photo, headline and Book fit one
           screen), and sits right on desktop. */}
       <div className="md:order-last">
-        <PhotoSlot label="the Sthenara cabin on its site, first light" ratio="4/3" />
+        <PhotoSlot
+          label="the cabin on its site, first light"
+          ratio="4/3"
+          image="hero"
+          sizes="(min-width: 1152px) 552px, (min-width: 768px) 50vw, 100vw"
+          preload
+        />
       </div>
       <div className="flex flex-col items-start gap-5">
         <h1 id="home-title" className="text-4xl sm:text-5xl md:text-6xl">

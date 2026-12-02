@@ -6,3 +6,8 @@ export function formatPeso(n: number): string {
 export function formatNights(n: number): string {
   return `${n} ${n === 1 ? "night" : "nights"}`;
 }
+
+/** "about 2 hours from Manila" -> "About 2 hours from Manila", for a fact that starts a line. */
+export function capitalize(s: string): string {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}

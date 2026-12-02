@@ -13,7 +13,8 @@ Sthenara rents stays in towable cabins (on wheels, bought from a supplier) in th
 | Topic | Decision |
 |---|---|
 | Stack | Next.js 16 App Router + React 19 + Tailwind 4 + TypeScript (same as the owner's other sites) |
-| Unknown facts | Visible "To confirm" slots, all from one content file |
+| Unknown facts | ~~Visible "To confirm" slots~~ superseded later on 2 Dec: realistic **sample values, each tagged "Sample"**, all from `src/content/site.ts` (drawn from the Philippine market research). Samples are never treated as known: no links, calls or hand-offs are built from them |
+| Images | Concept images generated in Canva from the brand-kit briefs (not Higgsfield), saved in `public/images/concept/`, each captioned "Concept image"; a hand-drawn sample floor plan matching the sample spec |
 | Book flow | Enquiry form → summary → hand-off to Messenger / Viber / email |
 | Scope | Benchmark tiers 1 and 2 |
 | Git | Commit on `dev`; no push unless asked |

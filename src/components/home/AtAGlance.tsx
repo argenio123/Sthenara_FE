@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { site } from "@/content/site";
 import { FactText } from "@/components/ui/ToConfirm";
-import { formatPeso } from "@/lib/format";
+import { capitalize, formatPeso } from "@/lib/format";
 
 function Item({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -23,7 +23,7 @@ export function AtAGlance() {
             <FactText fact={first.area} />
           </span>
           <span>
-            <FactText fact={first.driveFromManila} />
+            <FactText fact={first.driveFromManila} format={capitalize} />
           </span>
         </Item>
         <Item label="What">

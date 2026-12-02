@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import { isPending } from "@/content/types";
 import { FactText } from "@/components/ui/ToConfirm";
 import { pendingHidden } from "./FactLine";
 
@@ -30,7 +31,7 @@ export function PackingList() {
           </li>
         ))}
       </ul>
-      {!pendingHidden && (
+      {!(pendingHidden && (isPending(siteItems) || isPending(provided))) && (
         <dl className="mt-5 space-y-3 border-t border-slate/25 pt-4">
           <div>
             <dt className="font-semibold">For your site</dt>
