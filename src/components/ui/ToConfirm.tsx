@@ -17,10 +17,19 @@ export function ToConfirm({ item }: { item: Pending }) {
 }
 
 /**
- * The visible "Sample" tag that follows every sample value. Screen readers hear only
- * "(sample value)"; the decision number stays out of the text (it would land in headings).
+ * Owner decision, 2 Dec 2026: the "Sample" chips and sample notes are hidden on the pages.
+ * Set NEXT_PUBLIC_SHOW_SAMPLE_TAGS=1 to show them again for a review. Hidden or not, a sample
+ * is never treated as known (no link, call or hand-off is built from it), robots.txt keeps
+ * the site out of search engines, and every sample must be replaced before launch.
+ */
+export const showSampleMarks = process.env.NEXT_PUBLIC_SHOW_SAMPLE_TAGS === "1";
+
+/**
+ * The "Sample" tag that follows a sample value, shown only when showSampleMarks is on.
+ * Screen readers then hear "(sample value)"; the decision number stays out of the text.
  */
 export function SampleTag({ decision }: { decision: number }) {
+  if (!showSampleMarks) return null;
   return (
     <>
       {" "}

@@ -31,7 +31,7 @@ describe("datesLabel", () => {
 });
 
 describe("siteLabel", () => {
-  it("marks a sample name as a sample", () => expect(siteLabel(site.locations[0])).toBe("Tanay Ridge (sample name)"));
+  it("shows a sample name plainly while sample marks are hidden", () => expect(siteLabel(site.locations[0])).toBe("Tanay Ridge"));
   it("names a pending site plainly", () =>
     expect(siteLabel({ ...site.locations[0], name: pending("name of the first site", 2) })).toBe(
       "First site (name to confirm)",

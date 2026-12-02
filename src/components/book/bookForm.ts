@@ -1,5 +1,6 @@
 import type { Location } from "@/content/site";
 import { isKnown, isSample } from "@/content/types";
+import { showSampleMarks } from "@/components/ui/ToConfirm";
 import { MAX_STAY_GUESTS, STAY_GUESTS_ERROR, nightsBetween, type Enquiry, type EnquiryErrors } from "@/lib/enquiry";
 import { formatNights } from "@/lib/format";
 
@@ -66,7 +67,7 @@ function humanize(slug: string): string {
 /** The site's name, a sample name marked as a sample, or a plain stand-in while the name is pending. */
 export function siteLabel(loc: Location): string {
   if (isKnown(loc.name)) return loc.name.value;
-  if (isSample(loc.name)) return `${loc.name.sample} (sample name)`;
+  if (isSample(loc.name)) return showSampleMarks ? `${loc.name.sample} (sample name)` : loc.name.sample;
   return `${humanize(loc.slug)} (name to confirm)`;
 }
 

@@ -158,7 +158,7 @@ export default function CabinPage() {
         <figure className="max-w-3xl">
           <Image
             src="/images/concept/floor-plan-sample.svg"
-            alt="Sample floor plan of a cabin about 6.5 m by 3 m: a queen bed under a wide window at one end, an aircon unit on the wall, a kitchenette with a two-burner stove and small fridge along the back wall, the entry door onto a small deck in the middle, and a toilet and shower at the other end."
+            alt="Floor plan of a cabin about 6.5 m by 3 m: a queen bed under a wide window at one end, an aircon unit on the wall, a kitchenette with a two-burner stove and small fridge along the back wall, the entry door onto a small deck in the middle, and a toilet and shower at the other end."
             width={1300}
             height={640}
             unoptimized
@@ -166,7 +166,7 @@ export default function CabinPage() {
             className="h-auto w-full rounded-lg border border-slate/30 bg-white"
           />
           <figcaption className="mt-2 text-sm text-slate">
-            Sample floor plan. The real layout depends on the cabin model.
+            Floor plan. The real layout depends on the cabin model.
             <SampleTag decision={4} />
           </figcaption>
         </figure>

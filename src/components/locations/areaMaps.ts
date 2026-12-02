@@ -16,7 +16,7 @@ export type AreaMap = {
 export const areaMaps: Record<string, AreaMap> = {
   "first-site": {
     src: "/images/maps/first-site-area.svg",
-    alt: "Sample sketch map, not to scale: Manila on the left by Manila Bay, Marcos Highway and Manila East Road running east into Rizal, Laguna de Bay to the south, and a shaded circle over the hills above Tanay marking the approximate area. No pin or exact spot is shown.",
+    alt: "Sketch map, not to scale: Manila on the left by Manila Bay, Marcos Highway and Manila East Road running east into Rizal, Laguna de Bay to the south, and a shaded circle over the hills above Tanay marking the approximate area. No pin or exact spot is shown.",
     width: 1000,
     height: 720,
   },

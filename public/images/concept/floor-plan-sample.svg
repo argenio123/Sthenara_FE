@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 640" width="1300" height="640" role="img" aria-labelledby="fp-title fp-desc">
-  <title id="fp-title">Sample floor plan of a towable cabin</title>
-  <desc id="fp-desc">A sample plan, drawn to scale, of a long, narrow cabin about 6.5 m by 3 m outside. A queen bed (1.5 by 1.9 m) sits at one end with its head under a wide window, and an aircon unit is on the wall beside it. A kitchenette counter with a two-burner stove and a small fridge runs along the back wall. The entry door is in the middle of the front wall and opens onto a small deck. A wet room with a toilet and a shower fills the other end. A trailer hitch is shown dashed beyond that end. A scale bar shows 1 m.</desc>
+  <title id="fp-title">Floor plan of a towable cabin</title>
+  <desc id="fp-desc">A plan, drawn to scale, of a long, narrow cabin about 6.5 m by 3 m outside. A queen bed (1.5 by 1.9 m) sits at one end with its head under a wide window, and an aircon unit is on the wall beside it. A kitchenette counter with a two-burner stove and a small fridge runs along the back wall. The entry door is in the middle of the front wall and opens onto a small deck. A wet room with a toilet and a shower fills the other end. A trailer hitch is shown dashed beyond that end. A scale bar shows 1 m.</desc>
 
   <style>
     text { font-family: Figtree, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #1C2B30; }

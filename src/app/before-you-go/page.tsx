@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { showSampleMarks } from "@/components/ui/ToConfirm";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { PolicyTable } from "@/components/before/PolicyTable";
@@ -42,10 +43,12 @@ export default function BeforeYouGoPage() {
         intro={
           <>
             <p>Times, terms, house rules, getting there, and what to bring, on one page.</p>
-            <p className="mt-2">
-              Anything marked Sample is an example, not a set term yet.
-              {showPendingNote && " Anything marked To confirm is not set yet."}
-            </p>
+            {(showSampleMarks || showPendingNote) && (
+              <p className="mt-2">
+                {showSampleMarks && "Anything marked Sample is an example, not a set term yet."}
+                {showPendingNote && " Anything marked To confirm is not set yet."}
+              </p>
+            )}
           </>
         }
       >
@@ -102,7 +105,7 @@ export default function BeforeYouGoPage() {
       <Section
         id="questions"
         title="Questions"
-        intro={<p>Plain answers about the cabin and the stay. If an answer is not set yet, or is only a sample, it says so.</p>}
+        intro={<p>Plain answers about the cabin and the stay.</p>}
       >
         <div className="max-w-3xl">
           <Faq />

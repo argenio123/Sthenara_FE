@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { FactStrip, SpecTable } from "@/components/ui/Facts";
 import { Section } from "@/components/ui/Section";
 import { MapSlot, PhotoSlot } from "@/components/ui/Slots";
-import { FactText, SampleTag, ToConfirm } from "@/components/ui/ToConfirm";
+import { FactText, SampleTag, ToConfirm, showSampleMarks } from "@/components/ui/ToConfirm";
 import { BottomBookBar } from "@/components/layout/BottomBookBar";
 import { areaMaps } from "@/components/locations/areaMaps";
 import { SiteBar } from "@/components/locations/SiteBar";
@@ -29,7 +29,7 @@ export function generateStaticParams() {
  */
 function pageTitle(location: Location): string {
   if (isKnown(location.area)) return `Location: ${location.area.value}`;
-  if (isSample(location.area)) return `Location: ${location.area.sample} (sample)`;
+  if (isSample(location.area)) return showSampleMarks ? `Location: ${location.area.sample} (sample)` : `Location: ${location.area.sample}`;
   return "Location";
 }
 

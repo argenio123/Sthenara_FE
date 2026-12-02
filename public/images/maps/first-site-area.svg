@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" width="1000" height="720" role="img" aria-labelledby="map-title map-desc">
-  <title id="map-title">Approximate area (sample)</title>
-  <desc id="map-desc">A sample sketch map of eastern Rizal, not to scale. Manila is on the left, by Manila Bay. Two main roads run east from Manila: Marcos Highway through Antipolo into the hills, and Manila East Road down to the shore of Laguna de Bay and along it to Tanay. A shaded circle around the hills above Tanay is labelled "Approximate area". The Sierra Madre rises on the right. No pin and no exact spot are shown.</desc>
+  <title id="map-title">Approximate area</title>
+  <desc id="map-desc">A sketch map of eastern Rizal, not to scale. Manila is on the left, by Manila Bay. Two main roads run east from Manila: Marcos Highway through Antipolo into the hills, and Manila East Road down to the shore of Laguna de Bay and along it to Tanay. A shaded circle around the hills above Tanay is labelled "Approximate area". The Sierra Madre rises on the right. No pin and no exact spot are shown.</desc>
 
   <style>
     text { font-family: Figtree, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #1C2B30; }
@@ -70,7 +70,7 @@
   <text class="area halo" x="760" y="456" text-anchor="middle">area</text>
 
   <!-- Title -->
-  <text class="title halo" x="32" y="60" transform="translate(110 0)">Approximate area (sample)</text>
+  <text class="title halo" x="32" y="60" transform="translate(110 0)">Approximate area</text>
 
   <!-- North arrow -->
   <g transform="translate(830 40)">
@@ -79,5 +79,5 @@
   </g>
 
   <!-- Note -->
-  <text class="note halo" x="985" y="700" text-anchor="end">Sample map · not to scale</text>
+  <text class="note halo" x="985" y="700" text-anchor="end">Not to scale</text>
 </svg>

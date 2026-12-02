@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { site } from "@/content/site";
 import { isPending, isSample, type Fact } from "@/content/types";
-import { FactText } from "@/components/ui/ToConfirm";
+import { FactText, showSampleMarks } from "@/components/ui/ToConfirm";
 
 /** One line of an answer: a site fact (optionally worded as a sentence) or a fixed line of copy. */
 type Answer =
@@ -75,8 +75,8 @@ function AnswerBody({ answers }: { answers: Answer[] }) {
           {allOpen ? "This is not set yet." : "Part of this answer is not set yet."} We will answer it here once it is.
         </p>
       )}
-      {!open && allSample && <p className="text-slate">This is a sample answer, not a set term yet.</p>}
-      {!open && samples > 0 && !allSample && (
+      {!open && showSampleMarks && allSample && <p className="text-slate">This is a sample answer, not a set term yet.</p>}
+      {!open && showSampleMarks && samples > 0 && !allSample && (
         <p className="text-slate">Part of this answer is a sample, not a set term yet.</p>
       )}
     </div>

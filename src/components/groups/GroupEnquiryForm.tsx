@@ -5,7 +5,7 @@ import { flushSync } from "react-dom";
 import { site, type Location } from "@/content/site";
 import { isKnown, isSample } from "@/content/types";
 import { Field, inputClass } from "@/components/ui/Field";
-import { FactText } from "@/components/ui/ToConfirm";
+import { FactText, showSampleMarks } from "@/components/ui/ToConfirm";
 import {
   FIELD_LIMITS,
   buildEnquiryMessage,
@@ -28,7 +28,7 @@ const fieldId = (key: keyof Enquiry) => `group-${key}`;
 /** A site's name for the plain-text message; sample and pending names stay marked as such. */
 function siteLabel(l: Location): string {
   if (isKnown(l.name)) return l.name.value;
-  if (isSample(l.name)) return `${l.name.sample} (sample name)`;
+  if (isSample(l.name)) return showSampleMarks ? `${l.name.sample} (sample name)` : l.name.sample;
   return `${l.slug.replace(/-/g, " ")} (name to confirm)`;
 }
 

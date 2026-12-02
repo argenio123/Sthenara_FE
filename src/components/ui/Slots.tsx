@@ -74,7 +74,7 @@ export function MapSlot({ area, id = "map", map }: { area: Fact<string>; id?: st
               style={{ aspectRatio: `${map.width} / ${map.height}` }}
               className="h-auto w-full rounded-md border border-slate/30 bg-shell"
             />
-            <span className="absolute bottom-2 left-2 rounded bg-basalt/80 px-2 py-1 text-xs text-shell">Sample map</span>
+            <span className="absolute bottom-2 left-2 rounded bg-basalt/80 px-2 py-1 text-xs text-shell">Not to scale</span>
           </div>
           <figcaption className="mt-3 text-sm text-slate">
             Approximate area. <FactText fact={site.policies.exactLocation} />

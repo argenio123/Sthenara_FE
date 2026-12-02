@@ -1,7 +1,7 @@
 import { site } from "@/content/site";
 import { isPending, isSample, shownValue } from "@/content/types";
 import { Section } from "@/components/ui/Section";
-import { SampleTag, ToConfirm } from "@/components/ui/ToConfirm";
+import { SampleTag, ToConfirm, showSampleMarks } from "@/components/ui/ToConfirm";
 
 /**
  * Three short benefit labels with one line each (benchmark card "Labels and microcopy",
@@ -24,7 +24,7 @@ export function Benefits() {
               </li>
             ))}
           </ul>
-          {isSample(fact) && (
+          {isSample(fact) && showSampleMarks && (
             <p className="mt-3 text-sm text-slate">
               These three lines are examples until the cabin spec is final.
               <SampleTag decision={fact.decision} />
