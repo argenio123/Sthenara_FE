@@ -1,4 +1,5 @@
-import type { Fact } from "@/content/types";
+import { site } from "@/content/site";
+import { isKnown, type Fact } from "@/content/types";
 import { FactText } from "./ToConfirm";
 
 /** No real photographs exist yet (01-brand-kit §5): a labelled slot instead of an image. */
@@ -24,7 +25,14 @@ export function MapSlot({ area, id = "map" }: { area: Fact<string>; id?: string 
         <FactText fact={area} />
       </p>
       <div aria-hidden="true" className="mt-4 h-40 rounded-md border border-dashed border-slate/40 bg-tide" />
-      <p className="mt-3 text-sm text-slate">The map shows the general area. We send the exact spot after you book.</p>
+      <p className="mt-3 text-sm text-slate">
+        The map shows the general area.{" "}
+        {isKnown(site.policies.exactLocation) ? (
+          site.policies.exactLocation.value
+        ) : (
+          <FactText fact={site.policies.exactLocation} />
+        )}
+      </p>
     </div>
   );
 }

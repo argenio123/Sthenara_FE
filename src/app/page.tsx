@@ -1,6 +1,24 @@
-import { Section } from "@/components/ui/Section";
+import type { Metadata } from "next";
+import { AtAGlance } from "@/components/home/AtAGlance";
+import { BeforeYouGoLink } from "@/components/home/BeforeYouGoLink";
+import { CabinTeaser } from "@/components/home/CabinTeaser";
+import { FirstSite } from "@/components/home/FirstSite";
+import { Hero } from "@/components/home/Hero";
+import { HowAStayWorks } from "@/components/home/HowAStayWorks";
 
-/** Placeholder; replaced by the home page task. */
+export const metadata: Metadata = {
+  title: "Cabin stays in the Philippines",
+};
+
 export default function Home() {
-  return <Section as="h1" title="Sthenara" />;
+  return (
+    <>
+      <Hero />
+      <AtAGlance />
+      <HowAStayWorks />
+      <CabinTeaser />
+      <FirstSite />
+      <BeforeYouGoLink />
+    </>
+  );
 }

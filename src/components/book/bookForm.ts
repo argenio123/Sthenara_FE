@@ -1,0 +1,92 @@
+import type { Location } from "@/content/site";
+import { isKnown } from "@/content/types";
+import { nightsBetween, type Enquiry, type EnquiryErrors } from "@/lib/enquiry";
+import { formatNights } from "@/lib/format";
+
+/** What the Book form holds while the guest types (every input is a string). */
+export type FormValues = {
+  site: string;
+  checkIn: string;
+  checkOut: string;
+  guests: string;
+  name: string;
+  contact: string;
+  message: string;
+};
+
+export type FieldKey = keyof FormValues;
+
+/** Field order on the page; the first invalid one in this order gets focus. */
+export const FIELD_ORDER: FieldKey[] = ["site", "checkIn", "checkOut", "guests", "name", "contact", "message"];
+
+/** DOM id of each field's control. */
+export const fieldId = (key: FieldKey) => `book-${key}`;
+
+export function emptyValues(site: string): FormValues {
+  return { site, checkIn: "", checkOut: "", guests: "2", name: "", contact: "", message: "" };
+}
+
+export function toEnquiry(v: FormValues): Enquiry {
+  const guests = Number.parseInt(v.guests, 10);
+  const message = v.message.trim();
+  return {
+    site: v.site,
+    checkIn: v.checkIn,
+    checkOut: v.checkOut,
+    guests: Number.isNaN(guests) ? 0 : guests,
+    name: v.name,
+    contact: v.contact,
+    ...(message ? { message } : {}),
+  };
+}
+
+export function firstInvalid(errors: EnquiryErrors): FieldKey | undefined {
+  return FIELD_ORDER.find((k) => Boolean(errors[k]));
+}
+
+/** "Dates", or "Dates (2 nights)" once both dates are valid. Shown in small caps. */
+export function datesLabel(checkIn: string, checkOut: string): string {
+  const n = nightsBetween(checkIn, checkOut);
+  return n > 0 ? `Dates (${formatNights(n)})` : "Dates";
+}
+
+/** "first-site" -> "First site" */
+function humanize(slug: string): string {
+  const words = slug.replace(/-+/g, " ").trim();
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+/** The site's name, or a plain stand-in while the name is pending. */
+export function siteLabel(loc: Location): string {
+  return isKnown(loc.name) ? loc.name.value : `${humanize(loc.slug)} (name to confirm)`;
+}
+
+/** Pre-select ?site= when it names a real site; with only one site, choose it. */
+export function pickSite(param: string | null, slugs: string[]): string {
+  if (param && slugs.includes(param)) return param;
+  return slugs.length === 1 ? slugs[0] : "";
+}
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** "2027-01-08" -> "2027-01-09" (UTC, so time zones never shift the day). */
+export function addDays(iso: string, n: number): string {
+  if (!ISO_DATE.test(iso)) return "";
+  const t = Date.parse(`${iso}T00:00:00Z`);
+  if (Number.isNaN(t)) return "";
+  return new Date(t + n * 86_400_000).toISOString().slice(0, 10);
+}
+
+/** "2027-01-08" -> "Fri, Jan 8, 2027" (02-voice-rules date format). */
+export function formatDay(iso: string): string {
+  if (!ISO_DATE.test(iso)) return iso;
+  const d = new Date(`${iso}T00:00:00Z`);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}

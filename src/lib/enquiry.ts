@@ -75,6 +75,6 @@ export function handoffs(message: string): Handoff[] {
   return [
     channel("messenger", "Send on Messenger", c.messengerPage, (v) => `https://m.me/${encodeURIComponent(v)}`),
     channel("viber", "Send on Viber", c.viberNumber, (v) => `viber://chat?number=${encodeURIComponent(v)}&draft=${text}`),
-    channel("email", "Send by email", c.email, (v) => `mailto:${v}?subject=${encodeURIComponent("Stay enquiry")}&body=${text}`),
+    channel("email", "Send by email", c.email, (v) => `mailto:${v}?subject=${encodeURIComponent("Stay inquiry")}&body=${text}`),
   ];
 }

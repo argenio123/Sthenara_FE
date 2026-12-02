@@ -18,6 +18,7 @@ export type Location = {
   slug: string;
   name: Fact<string>;
   area: Fact<string>;
+  /** Lower case, used mid-sentence: "about 3 hours from Manila". */
   driveFromManila: Fact<string>;
   cabins: Fact<number>;
   sleeps: Fact<string>;
@@ -93,9 +94,16 @@ export const site = {
     payment: pending("payment methods", 6) as Fact<string>,
     exactLocation: pending("whether the exact location is shown before booking", 8) as Fact<string>,
     moves: pending("how often cabins move and how guests are told", 9) as Fact<string>,
+    arrival: pending("how arrival works: self check-in or a host on site", 7) as Fact<string>,
+  },
+  packing: {
+    siteItems: pending("items to bring for this site", 2) as Fact<string>,
+    provided: pending("linen, towels and toiletries in the cabin", 4) as Fact<string>,
   },
   groups: {
     maxGuests: pending("most guests per site", 4) as Fact<number>,
+    minNights: pending("minimum nights for groups", 7) as Fact<number>,
+    packages: pending("group packages by headcount", 5) as Fact<string>,
     buyout: pending("whole-site booking rules", 7) as Fact<string>,
   },
   locations: [firstSite] as Location[],
