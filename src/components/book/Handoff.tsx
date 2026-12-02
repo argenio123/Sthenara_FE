@@ -62,7 +62,7 @@ export function Handoff({ message, onEdit }: { message: string; onEdit: () => vo
             readOnly
             value={message}
             rows={8}
-            className="w-full rounded-md border border-slate/60 bg-white px-3 py-2 font-sans text-basalt"
+            className="w-full rounded-md border border-slate bg-white px-3 py-2 font-sans text-basalt"
             onFocus={(ev) => ev.currentTarget.select()}
           />
         </Field>

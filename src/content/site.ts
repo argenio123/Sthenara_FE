@@ -31,14 +31,19 @@ export type Location = {
   mapArea: Fact<string>;
 };
 
+// Shared facts: a location shows the cabin's guest count and the nightly rate, so both
+// come from one place and cannot drift apart.
+const cabinSleeps = pending("how many guests the cabin sleeps", 4) as Fact<string>;
+const nightlyFor2 = pending("nightly rate for 2 guests", 5) as Fact<number>;
+
 const firstSite: Location = {
   slug: "first-site",
   name: pending("name of the first site", 2),
   area: pending("province or area", 2),
   driveFromManila: pending("drive time from Manila", 2),
   cabins: pending("number of cabins at the site", 2),
-  sleeps: pending("guests per cabin", 4),
-  fromRate: pending("nightly rate for 2 guests", 5),
+  sleeps: cabinSleeps,
+  fromRate: nightlyFor2,
   weather: pending("typical weather", 2),
   sentence: pending("one line about the site", 2),
   lastMile: pending("last-mile road condition", 2),
@@ -66,7 +71,7 @@ export const site = {
   land: pending("whose land the cabins stand on", 3) as Fact<string>,
   cabin: {
     name: known("The Sthenara cabin") as Fact<string>,
-    sleeps: pending("how many guests the cabin sleeps", 4) as Fact<string>,
+    sleeps: cabinSleeps,
     areaSqm: pending("floor area in sqm", 4) as Fact<number>,
     beds: pending("bed sizes", 4) as Fact<string>,
     bathroom: pending("bathroom", 4) as Fact<string>,
@@ -79,7 +84,7 @@ export const site = {
     towable: known("The cabin sits on wheels and can be towed to a new site.") as Fact<string>,
   },
   rates: {
-    nightlyFor2: pending("nightly rate for 2 guests", 5) as Fact<number>,
+    nightlyFor2,
     extraGuest: pending("extra-guest fee per night", 5) as Fact<number>,
     weekend: pending("weekend and holiday rate", 5) as Fact<number>,
     breakfast: pending("whether breakfast is included", 5) as Fact<string>,

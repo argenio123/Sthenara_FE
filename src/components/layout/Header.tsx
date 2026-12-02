@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import type { KeyboardEvent, MouseEvent } from "react";
 import { site } from "@/content/site";
 import { isKnown } from "@/content/types";
 import { Button } from "@/components/ui/Button";
@@ -25,6 +28,16 @@ function CallCell() {
       <span className="sr-only"> (phone number to confirm, owner decision {phone.decision})</span>
     </span>
   );
+}
+
+/** Phone menu: the header stays mounted across page changes, so close the menu when a link is chosen, and on Escape. */
+function closeOnLink(ev: MouseEvent<HTMLDetailsElement>) {
+  if ((ev.target as Element).closest("a")) ev.currentTarget.open = false;
+}
+function closeOnEscape(ev: KeyboardEvent<HTMLDetailsElement>) {
+  if (ev.key !== "Escape" || !ev.currentTarget.open) return;
+  ev.currentTarget.open = false;
+  ev.currentTarget.querySelector("summary")?.focus();
 }
 
 /**
@@ -59,7 +72,7 @@ export function Header() {
 
       {/* Phone */}
       <div className="grid grid-cols-4 md:hidden">
-        <details className="group relative border-r border-slate/25">
+        <details onClick={closeOnLink} onKeyDown={closeOnEscape} className="group relative border-r border-slate/25">
           <summary className={`${cell} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>Menu</summary>
           <nav aria-label="Main" className="absolute left-0 top-full w-[100vw] border-b border-slate/25 bg-shell shadow-lg">
             <ul>

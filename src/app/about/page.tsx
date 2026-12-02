@@ -8,7 +8,7 @@ import { FactText } from "@/components/ui/ToConfirm";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Who runs Sthenara, what we do ourselves, and why our cabins are on wheels.",
+  description: "Who runs Sthenara, what we do ourselves, and what the name means.",
 };
 
 /** Copy is PROPOSED (02-voice-rules; 04-the-sthenara-system §2-§3). Facts come from site.ts only. */
@@ -24,7 +24,7 @@ export default function AboutPage() {
 
       <Section tone="tide" title="Who runs Sthenara">
         <div className="grid items-start gap-6 md:grid-cols-2">
-          <PhotoSlot label="the people who run Sthenara" ratio="4/3" />
+          <PhotoSlot label="who runs Sthenara" ratio="4/3" />
           <p className="text-lg">
             <FactText fact={site.brand.whoRunsIt} />
           </p>
@@ -35,16 +35,14 @@ export default function AboutPage() {
         <WhatWeDo />
       </Section>
 
-      <Section tone="tide" title="Why our cabins are on wheels">
+      <Section tone="tide" title="Our cabins are on wheels">
         <div className="flex max-w-2xl flex-col gap-4 text-lg">
           <p>
             <FactText fact={site.cabin.towable} />
           </p>
-          <p>
-            That lets us place a cabin where a building could not go, and move it when a better site appears.
-          </p>
+          
           <p className="text-base">
-            How often cabins move, and how you are told: <FactText fact={site.policies.moves} />
+            How often cabins move, and how we tell you: <FactText fact={site.policies.moves} />
           </p>
         </div>
       </Section>

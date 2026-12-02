@@ -7,7 +7,7 @@ export function TermsBox() {
   const p = site.policies;
   const rows = [
     { label: "Deposit", fact: p.deposit },
-    { label: "Rebooking", fact: p.cancellation },
+    { label: "Cancellation and rebooking", fact: p.cancellation },
     { label: "Bad weather", fact: p.weather },
   ];
   return (

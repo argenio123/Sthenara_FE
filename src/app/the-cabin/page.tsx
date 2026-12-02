@@ -85,7 +85,7 @@ export default function CabinPage() {
           <p>
             <FactText fact={c.towable} />
           </p>
-          <p>That lets us place a cabin where a building could not go, and move it when a better site comes up.</p>
+          
           <div>
             <p className="label-caps text-terrace">How often cabins move, and how we tell you</p>
             <p className="mt-1">

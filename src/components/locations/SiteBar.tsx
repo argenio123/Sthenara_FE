@@ -15,7 +15,7 @@ export function SiteBar({ location }: { location: Location }) {
   return (
     <nav
       aria-label="This site"
-      className="sticky top-16 z-30 hidden border-b border-slate/25 bg-shell/95 backdrop-blur md:block"
+      className="sticky top-[65px] z-30 hidden border-b border-slate/25 bg-shell/95 backdrop-blur md:block"
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-2">
         <p className="min-w-0 truncate font-serif text-xl">

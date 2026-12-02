@@ -34,4 +34,4 @@ export function Field({ id, label, hint, error, children }: Props) {
 
 /** Shared input styling for fields. */
 export const inputClass =
-  "min-h-11 w-full rounded-md border border-slate/60 bg-white px-3 py-2 text-basalt placeholder:text-slate/70 focus:border-lagoon";
+  "min-h-11 w-full rounded-md border border-slate bg-white px-3 py-2 text-basalt placeholder:text-slate focus:border-lagoon";

@@ -18,6 +18,15 @@ html {
   background: var(--color-shell);
   color: var(--color-basalt);
   -webkit-text-size-adjust: 100%;
+  /* Keep anchor targets and focused controls clear of the sticky header (57px phone, 65px desktop). */
+  scroll-padding-top: 4.5rem;
+}
+
+/* ...and of the 61px phone Book bar on location pages. */
+@media (width < 48rem) {
+  html:has([data-bottom-bar]) {
+    scroll-padding-bottom: 4.5rem;
+  }
 }
 
 body {
@@ -36,6 +45,11 @@ h3 {
 :focus-visible {
   outline: 3px solid var(--color-lagoon);
   outline-offset: 2px;
+}
+
+/* The Lagoon ring is 1.90:1 on Basalt (footer); Mango is 7.26:1. */
+.bg-basalt :focus-visible {
+  outline-color: var(--color-mango);
 }
 
 /* A fact the owner has not set yet (src/content/site.ts). */

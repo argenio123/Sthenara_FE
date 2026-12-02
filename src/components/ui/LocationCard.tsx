@@ -3,6 +3,7 @@ import { Button } from "./Button";
 import { StatLine } from "./Facts";
 import { PhotoSlot } from "./Slots";
 import { FactText } from "./ToConfirm";
+import { SiteName } from "@/components/locations/SiteName";
 
 /** Card order: area label → name → drive time → stat line → sentence → action (01-brand-kit U4). */
 export function LocationCard({ location }: { location: Location }) {
@@ -14,7 +15,7 @@ export function LocationCard({ location }: { location: Location }) {
           <FactText fact={location.area} />
         </p>
         <h3 className="text-2xl">
-          <FactText fact={location.name} />
+          <SiteName location={location} chipClassName="text-sm" />
         </h3>
         <p className="font-semibold">
           <FactText fact={location.driveFromManila} />

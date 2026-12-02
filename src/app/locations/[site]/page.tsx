@@ -57,7 +57,7 @@ export default async function LocationPage({ params }: Props) {
             items={[
               { label: "Area", fact: location.area },
               { label: "Cabins", fact: location.cabins },
-              { label: "From Manila", fact: location.driveFromManila },
+              { label: "Drive time", fact: location.driveFromManila },
               { label: "Weather", fact: location.weather },
             ]}
           />
@@ -87,7 +87,7 @@ export default async function LocationPage({ params }: Props) {
           <SpecTable
             caption="Getting there"
             rows={[
-              { label: "By car from Manila", fact: location.driveFromManila },
+              { label: "Drive time", fact: location.driveFromManila },
               { label: "Last stretch of road", fact: location.lastMile },
               { label: "Walk from parking", fact: location.parking },
               { label: "Public transport", fact: location.publicTransport },
@@ -102,7 +102,7 @@ export default async function LocationPage({ params }: Props) {
             <FactText fact={site.cabin.towable} />
           </p>
           <p>
-            How often cabins move, and how you hear about it: <FactText fact={site.policies.moves} />
+            How often cabins move, and how we tell you: <FactText fact={site.policies.moves} />
           </p>
         </div>
       </Section>

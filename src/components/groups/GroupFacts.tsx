@@ -18,7 +18,7 @@ export function GroupFacts() {
             fact: site.rates.extraGuest,
             format: (v) => `${formatPeso(Number(v))} per head per night`,
           },
-          { label: "Rebooking and cancelling", fact: site.policies.cancellation },
+          { label: "Cancellation and rebooking", fact: site.policies.cancellation },
         ]}
       />
       <div className="rounded-lg border border-slate/30 bg-white p-5">

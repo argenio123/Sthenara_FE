@@ -1,14 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { flushSync } from "react-dom";
 import { site, type Location } from "@/content/site";
 import { isKnown } from "@/content/types";
 import { Field, inputClass } from "@/components/ui/Field";
 import { FactText } from "@/components/ui/ToConfirm";
 import { buildEnquiryMessage, handoffs, nightsBetween, validateEnquiry, type Enquiry, type EnquiryErrors } from "@/lib/enquiry";
 import { formatNights } from "@/lib/format";
+import { formatDay } from "@/components/book/bookForm";
 
-const OPENING = "Group inquiry";
+const OPENING = "Hi Sthenara, I'd like to ask about a group stay.";
 const ORDER = ["site", "checkIn", "checkOut", "guests", "name", "contact"] as const;
 const fieldId = (key: keyof Enquiry) => `group-${key}`;
 
@@ -37,13 +39,25 @@ export function GroupEnquiryForm() {
   const [sent, setSent] = useState<string | null>(null);
   const [copied, setCopied] = useState("");
   const sendHeading = useRef<HTMLHeadingElement>(null);
+  const editing = useRef(false);
 
   useEffect(() => {
     if (sent) sendHeading.current?.focus();
+    else if (editing.current) {
+      editing.current = false;
+      document.getElementById(fieldId("checkIn"))?.focus();
+    }
   }, [sent]);
 
-  const set = (key: keyof Values) => (e: { target: { value: string } }) =>
+  const set = (key: keyof Values) => (e: { target: { value: string } }) => {
     setValues((v) => ({ ...v, [key]: e.target.value }));
+    setErrors((prev) => {
+      if (!(key in prev)) return prev;
+      const rest = { ...prev };
+      delete rest[key as keyof EnquiryErrors];
+      return rest;
+    });
+  };
 
   const nights = nightsBetween(values.checkIn, values.checkOut);
   const chosen = locations.find((l) => l.slug === values.site);
@@ -66,7 +80,7 @@ export function GroupEnquiryForm() {
     const err = validateEnquiry(e);
     const max = site.groups.maxGuests;
     if (!err.guests && isKnown(max) && (e.guests ?? 0) > max.value) err.guests = `A site holds up to ${max.value} guests.`;
-    setErrors(err);
+    flushSync(() => setErrors(err));
     const first = ORDER.find((k) => err[k]);
     if (first) {
       document.getElementById(fieldId(first))?.focus();
@@ -99,7 +113,7 @@ export function GroupEnquiryForm() {
           <div>
             <dt className="label-caps text-terrace">Dates</dt>
             <dd>
-              {values.checkIn} to {values.checkOut} ({formatNights(nights)})
+              {formatDay(values.checkIn)} to {formatDay(values.checkOut)} ({formatNights(nights)})
             </dd>
           </div>
           <div>
@@ -136,7 +150,7 @@ export function GroupEnquiryForm() {
                   className="flex min-h-11 w-full cursor-not-allowed flex-col items-start rounded-md border border-dashed border-slate/60 bg-white px-5 py-2 text-left text-slate sm:w-auto"
                 >
                   <span className="font-semibold">{h.label}</span>
-                  <span className="text-sm">Not set up yet (decision {h.pendingDecision})</span>
+                  <span className="text-sm">Not set up yet{process.env.NEXT_PUBLIC_HIDE_PENDING === "1" ? "" : ` (decision ${h.pendingDecision})`}</span>
                 </button>
               )}
             </li>
@@ -152,7 +166,7 @@ export function GroupEnquiryForm() {
         </p>
 
         <div>
-          <button type="button" onClick={() => setSent(null)} className="min-h-11 font-semibold text-lagoon underline underline-offset-4">
+          <button type="button" onClick={() => { editing.current = true; setSent(null); }} className="min-h-11 font-semibold text-lagoon underline underline-offset-4">
             Edit your details
           </button>
         </div>
@@ -203,7 +217,6 @@ export function GroupEnquiryForm() {
           inputMode="numeric"
           min={1}
           max={isKnown(site.groups.maxGuests) ? site.groups.maxGuests.value : undefined}
-          placeholder="e.g. 12"
           value={values.guests}
           onChange={set("guests")}
           className={inputClass}
@@ -214,7 +227,7 @@ export function GroupEnquiryForm() {
         <input type="text" autoComplete="name" value={values.name} onChange={set("name")} className={inputClass} />
       </Field>
 
-      <Field id={fieldId("contact")} label="Mobile or email" hint="We reply here." error={errors.contact}>
+      <Field id={fieldId("contact")} label="Mobile or email" hint="So we can reply." error={errors.contact}>
         <input
           type="text"
           autoComplete="tel"

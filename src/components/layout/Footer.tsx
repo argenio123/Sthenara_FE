@@ -32,17 +32,17 @@ export function Footer() {
           <p className="label-caps text-mango">Plan your stay</p>
           <ul className="mt-3 space-y-2">
             <li>
-              <Link href="/before-you-go" className="underline underline-offset-4">
+              <Link href="/before-you-go" className="inline-flex min-h-11 items-center underline underline-offset-4">
                 Before you go: policies and arrival
               </Link>
             </li>
             <li>
-              <Link href="/groups" className="underline underline-offset-4">
+              <Link href="/groups" className="inline-flex min-h-11 items-center underline underline-offset-4">
                 Groups
               </Link>
             </li>
             <li>
-              <Link href="/about" className="underline underline-offset-4">
+              <Link href="/about" className="inline-flex min-h-11 items-center underline underline-offset-4">
                 About Sthenara
               </Link>
             </li>

@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
  */
 export function BottomBookBar({ siteName, slug }: { siteName: ReactNode; slug: string }) {
   return (
-    <div className="sticky inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-slate/25 bg-shell px-4 py-2 md:hidden">
+    <div data-bottom-bar className="sticky inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-slate/25 bg-shell px-4 py-2 md:hidden">
       <span className="min-w-0 truncate text-sm font-semibold">{siteName}</span>
       <Link
         href={`/book?site=${slug}`}

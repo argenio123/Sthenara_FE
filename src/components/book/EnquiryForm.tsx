@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
+import { flushSync } from "react-dom";
 import { site } from "@/content/site";
 import { Field, inputClass } from "@/components/ui/Field";
 import { buildEnquiryMessage, validateEnquiry, type EnquiryErrors } from "@/lib/enquiry";
@@ -73,7 +74,8 @@ export function EnquiryForm({ initialSite = pickSite(null, slugs) }: { initialSi
   function submit(ev: FormEvent<HTMLFormElement>) {
     ev.preventDefault();
     const found = validateEnquiry(toEnquiry(values));
-    setErrors(found);
+    // Apply aria-invalid and aria-describedby before focus lands, so the field is read out with its error.
+    flushSync(() => setErrors(found));
     const first = firstInvalid(found);
     if (first) {
       document.getElementById(fieldId(first))?.focus();
@@ -111,7 +113,7 @@ export function EnquiryForm({ initialSite = pickSite(null, slugs) }: { initialSi
       <div className="mt-6">
         {step === "form" && (
           <form noValidate onSubmit={submit} className="flex flex-col gap-6">
-            <Field id={fieldId("site")} label="Location" error={errors.site}>
+            <Field id={fieldId("site")} label="Site" error={errors.site}>
               <select value={values.site} onChange={update("site")} className={inputClass}>
                 {site.locations.length !== 1 && <option value="">Choose a site</option>}
                 {site.locations.map((l) => (
@@ -165,7 +167,7 @@ export function EnquiryForm({ initialSite = pickSite(null, slugs) }: { initialSi
               <input
                 type="text"
                 autoComplete="on"
-                placeholder="e.g. +63 917 123 4567"
+                placeholder="e.g. +63 917 000 0000"
                 value={values.contact}
                 onChange={update("contact")}
                 className={inputClass}

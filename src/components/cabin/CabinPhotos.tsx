@@ -1,6 +1,6 @@
 import { PhotoSlot } from "@/components/ui/Slots";
 
-const shots = ["the bed", "the bathroom", "the kitchen", "the cabin from outside"];
+const shots = ["the bed", "inside the cabin", "the cabin from outside", "the cabin on its site"];
 
 /** Labelled interior and exterior slots (01-brand-kit §5 shot list): 2 across on phone, 4 on desktop. */
 export function CabinPhotos() {
