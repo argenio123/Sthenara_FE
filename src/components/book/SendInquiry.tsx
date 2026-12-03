@@ -44,7 +44,11 @@ export function SendInquiry({ payload, buttonClass, headingAs: H = "h3", onSent 
           Inquiry sent
         </H>
         <p className="mt-2">
-          Your reference is <strong className="font-mono tracking-wide">{state.reference}</strong>. Keep it in case you
+          Your reference is{" "}
+          <strong data-allow-copy className="font-mono tracking-wide">
+            {state.reference}
+          </strong>
+          . Keep it in case you
           message us.
         </p>
         <p className="mt-2">

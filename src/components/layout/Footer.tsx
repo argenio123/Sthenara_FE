@@ -29,10 +29,10 @@ export function Footer() {
   const c = site.contact;
   return (
     <footer className="bg-basalt text-shell">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3" data-reveal="stagger">
         <div>
-          <Logo variant="horizontal" tone="light" height={32} />
-          <p className="mt-2 text-shell/85">Sthenara offers stays in cabins in the Philippines.</p>
+          <Logo variant="stacked" tone="light" height={48} />
+          <p className="mt-4 text-shell/85">Sthenara offers stays in cabins in the Philippines.</p>
           <p className="mt-4 text-sm text-shell/85">
             Business name that receives your payment:{" "}
             <FactText fact={site.brand.businessName} />
@@ -40,7 +40,7 @@ export function Footer() {
         </div>
         <div>
           <p className="label-caps text-mango">Contact</p>
-          <ul className="mt-3 space-y-2">
+          <ul className="mt-3 space-y-2" data-allow-copy>
             <ContactItem label="Phone" fact={c.phone} href={(v) => `tel:${v.replace(/\s/g, "")}`} />
             <ContactItem label="Messenger" fact={c.messengerPage} href={(v) => `https://m.me/${encodeURIComponent(v)}`} />
             <ContactItem label="Viber" fact={c.viberNumber} href={(v) => `viber://chat?number=${encodeURIComponent(v)}`} />

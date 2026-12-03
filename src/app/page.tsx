@@ -6,6 +6,7 @@ import { CabinTeaser } from "@/components/home/CabinTeaser";
 import { FirstSite } from "@/components/home/FirstSite";
 import { Hero } from "@/components/home/Hero";
 import { HowAStayWorks } from "@/components/home/HowAStayWorks";
+import { SceneryStrip } from "@/components/home/SceneryStrip";
 
 export const metadata: Metadata = {
   // absolute: the layout's "%s · Sthenara" template does not apply to its own segment's page.
@@ -20,6 +21,7 @@ export default function Home() {
       <HowAStayWorks />
       <Benefits />
       <CabinTeaser />
+      <SceneryStrip />
       <FirstSite />
       <BeforeYouGoLink />
     </>

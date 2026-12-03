@@ -18,13 +18,33 @@ const tones = {
 
 export function Section({ id, eyebrow, title, intro, tone = "shell", as = "h2", children }: Props) {
   const H = as;
+  const opener = as === "h1";
+  /** Scroll-reveal attributes; the opening section animates on load instead. */
+  const reveal = (delay?: "short" | "medium") =>
+    opener ? {} : { "data-reveal": "", ...(delay ? { "data-reveal-delay": delay } : {}) };
   return (
     <section id={id} className={tones[tone]}>
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-        {eyebrow && <p className={`label-caps mb-2 ${tone === "basalt" ? "text-mango" : "text-terrace"}`}>{eyebrow}</p>}
-        {title && <H className={as === "h1" ? "text-4xl sm:text-5xl" : "text-3xl sm:text-4xl"}>{title}</H>}
-        {intro && <div className="mt-4 max-w-2xl text-lg">{intro}</div>}
-        {children && <div className={title || intro ? "mt-8" : ""}>{children}</div>}
+      {/* A page's opening section (h1) fades up on load. In every other section the eyebrow and
+          title, the intro and the content each reveal as they scroll into view, from below when
+          scrolling down and from above when scrolling back up (SiteReveal, as on the BaseCamp
+          site). Card grids inside mark themselves data-reveal="stagger". Without motion, all show. */}
+      <div className={`${opener ? "fade-up " : ""}mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16`}>
+        {(eyebrow || title) && (
+          <div {...reveal()}>
+            {eyebrow && <p className={`label-caps mb-2 ${tone === "basalt" ? "text-mango" : "text-terrace"}`}>{eyebrow}</p>}
+            {title && <H className={opener ? "text-4xl sm:text-5xl" : "text-3xl sm:text-4xl"}>{title}</H>}
+          </div>
+        )}
+        {intro && (
+          <div className="mt-4 max-w-2xl text-lg" {...reveal("short")}>
+            {intro}
+          </div>
+        )}
+        {children && (
+          <div className={title || intro ? "mt-8" : ""} {...reveal("medium")}>
+            {children}
+          </div>
+        )}
       </div>
     </section>
   );

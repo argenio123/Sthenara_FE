@@ -26,13 +26,6 @@ function hasPending(node: unknown): boolean {
 
 const showPendingNote = !pendingHidden && hasPending(site);
 
-const onThisPage = [
-  { href: "#terms", label: "Times, terms, and rules" },
-  { href: "#arriving", label: "Arriving" },
-  { href: "#bring", label: "What to bring" },
-  { href: "#questions", label: "Questions" },
-];
-
 export default function BeforeYouGoPage() {
   return (
     <div className="[&>section]:scroll-mt-16">
@@ -42,7 +35,10 @@ export default function BeforeYouGoPage() {
         title="What to know before your stay"
         intro={
           <>
-            <p>Times, terms, house rules, getting there, and what to bring, on one page.</p>
+            <p>
+              Read this before you pack: when to arrive and leave, what you agree to when you book, how to find your
+              cabin, and what to bring.
+            </p>
             {(showSampleMarks || showPendingNote) && (
               <p className="mt-2">
                 {showSampleMarks && "Anything marked Sample is an example, not a set term yet."}
@@ -51,22 +47,7 @@ export default function BeforeYouGoPage() {
             )}
           </>
         }
-      >
-        <nav aria-label="On this page">
-          <ul className="flex flex-wrap gap-2">
-            {onThisPage.map((l) => (
-              <li key={l.href}>
-                <a
-                  href={l.href}
-                  className="inline-flex min-h-11 items-center rounded-full border border-lagoon px-4 font-medium text-lagoon hover:bg-tide"
-                >
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </Section>
+      />
 
       <Section
         id="terms"

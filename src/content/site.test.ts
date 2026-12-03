@@ -31,4 +31,14 @@ describe("site content", () => {
   });
   it("counts samples among the facts still open", () =>
     expect(openFacts().filter((f) => f.sample).length).toBeGreaterThan(20));
+  it("keeps every group package consistent: 2 guests per cabin, never more cabins than the site has", () => {
+    const list = "sample" in site.groups.packageList ? site.groups.packageList.sample : [];
+    const siteCabins = "sample" in site.locations[0].cabins ? site.locations[0].cabins.sample : 0;
+    expect(list.length).toBeGreaterThan(1);
+    for (const p of list) {
+      expect(p.maxGuests).toBe(p.cabins * 2);
+      expect(p.cabins).toBeLessThanOrEqual(siteCabins);
+      expect(p.price).toBeGreaterThan(0);
+    }
+  });
 });

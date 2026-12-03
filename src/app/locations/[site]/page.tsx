@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { capitalize, formatPeso } from "@/lib/format";
 import { notFound } from "next/navigation";
-import { getLocation, site, type Location } from "@/content/site";
+import Image from "next/image";
+import Link from "next/link";
+import { getLocation, locationPages, site, type Location } from "@/content/site";
+import { towableConcepts } from "@/content/images";
 import { isKnown, isPending, isSample, shownValue } from "@/content/types";
 import { Button } from "@/components/ui/Button";
 import { FactStrip, SpecTable } from "@/components/ui/Facts";
@@ -10,17 +13,19 @@ import { MapSlot, PhotoSlot } from "@/components/ui/Slots";
 import { FactText, SampleTag, ToConfirm, showSampleMarks } from "@/components/ui/ToConfirm";
 import { BottomBookBar } from "@/components/layout/BottomBookBar";
 import { areaMaps } from "@/components/locations/areaMaps";
+import { areaBySlug, areaImage } from "@/content/areas";
 import { SiteBar } from "@/components/locations/SiteBar";
 import { SiteName } from "@/components/locations/SiteName";
+import { AreaMap } from "@/components/locations/AreaMap";
 
 type Props = { params: Promise<{ site: string }> };
 
 /** cacheComponents is on: this must return at least one slug (site.locations always holds one). */
-/** Only sites in src/content/site.ts exist; any other slug is a real 404. */
+/** Only sites and planned areas in src/content/site.ts exist; any other slug is a real 404. */
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return site.locations.map((l) => ({ site: l.slug }));
+  return locationPages.map((l) => ({ site: l.slug }));
 }
 
 /**
@@ -54,22 +59,41 @@ export default async function LocationPage({ params }: Props) {
   if (!location) notFound();
 
   const nearby = shownValue(location.nearby);
+  const planned = location.status === "planned";
+  const liveArea = areaBySlug(location.slug);
+  const concept = location.photo ? towableConcepts.find((c) => c.id === location.photo) : undefined;
 
   return (
     <div>
-      <SiteBar location={location} />
+      <SiteBar location={location} planned={planned} />
 
+      {/* Header elements fade up in turn on load; the photo settles with a slow zoom (globals.css, 3 Dec 2026). */}
       <header className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 sm:pt-12">
-        <p className="label-caps text-terrace">
+        <p className="fade-up label-caps text-terrace">
           <FactText fact={location.area} />
         </p>
-        <h1 className="mt-2 text-4xl sm:text-5xl">
+        <h1 className="fade-up mt-2 text-4xl sm:text-5xl" style={{ animationDelay: "80ms" }}>
           <SiteName location={location} chipClassName="text-base" />
         </h1>
-        <p className="mt-3 text-slate">
-          <FactText fact={location.seasonDates} />
-        </p>
-        <div className="mt-6">
+        {planned ? (
+          <div className="fade-up mt-4 flex max-w-3xl flex-col gap-2 rounded-lg border border-mango/60 bg-white p-4 sm:flex-row sm:items-center sm:justify-between" style={{ animationDelay: "120ms" }}>
+            <p>
+              <span className="mr-2 inline-block rounded-full border border-slate/50 px-2.5 py-0.5 text-xs font-semibold text-slate">
+                Planned area, not open yet
+              </span>
+              You can ask about this area now. Dates open once the site is ready; the details below are our plan for it
+              and may change.
+            </p>
+            <Link href="/locations" className="shrink-0 font-semibold text-lagoon underline-offset-4 hover:underline">
+              See the open site
+            </Link>
+          </div>
+        ) : (
+          <p className="mt-3 text-slate">
+            <FactText fact={location.seasonDates} />
+          </p>
+        )}
+        <div className="fade-up mt-6" style={{ animationDelay: "160ms" }}>
           <FactStrip
             items={[
               { label: "Drive time", fact: location.driveFromManila, format: (v) => capitalize(String(v)) },
@@ -80,7 +104,28 @@ export default async function LocationPage({ params }: Props) {
           />
         </div>
         <div className="mt-8">
-          <PhotoSlot label="a cabin on a highland ridge" image="hero" sizes="(min-width: 1152px) 1104px, 100vw" />
+          {location.photo ? (
+            <figure className="zoom-img slow-zoom relative m-0 aspect-video max-h-[85svh] w-full overflow-hidden rounded-lg bg-tide">
+              <Image
+                src={areaImage(location.photo)}
+                alt={concept?.alt ?? ""}
+                fill
+                preload
+                sizes="(min-width: 1152px) 1104px, 100vw"
+                className="object-cover"
+              />
+              <figcaption className="absolute bottom-2 left-2 right-2 w-fit rounded bg-basalt/80 px-2 py-1 text-xs text-shell">
+                Concept image: {concept ? concept.caption.charAt(0).toLowerCase() + concept.caption.slice(1) : "a cabin on a trailer"}
+              </figcaption>
+            </figure>
+          ) : (
+            <PhotoSlot
+              label="a cabin on a highland ridge"
+              image="hero"
+              className="slow-zoom"
+              sizes="(min-width: 1152px) 1104px, 100vw"
+            />
+          )}
         </div>
         <p className="mt-6 max-w-2xl text-lg">
           <FactText fact={location.sentence} />
@@ -88,17 +133,51 @@ export default async function LocationPage({ params }: Props) {
       </header>
 
       <div id="map" className="scroll-mt-36">
-        <Section title="Where it is">
-          <div className="max-w-3xl">
-            <MapSlot area={location.mapArea} id="map-area" map={areaMaps[location.slug]} />
-          </div>
-        </Section>
+        {liveArea ? (
+          <>
+            {/* Large map (3 Dec 2026): nearly edge to edge and most of the screen tall, like the cabin galleries. */}
+            <Section
+              title="Where it is"
+              intro={
+                <p>
+                  <span className="label-caps mr-2 text-terrace">Approximate area</span>
+                  <FactText fact={location.mapArea} />
+                </p>
+              }
+            />
+            <div className="-mt-6 px-2 pb-12 sm:-mt-8 sm:px-6 sm:pb-16" data-reveal>
+              <figure className="mx-auto m-0 max-w-[1600px]">
+                <div className="h-[28rem] sm:h-[36rem] lg:h-[min(78svh,52rem)]">
+                  <AreaMap
+                    areas={[liveArea]}
+                    mode="site"
+                    label={`Map of the approximate area of ${liveArea.name}. The exact spot is not shown.`}
+                  />
+                </div>
+                <figcaption className="mt-3 text-sm text-slate">
+                  Approximate area. <FactText fact={site.policies.exactLocation} />
+                </figcaption>
+              </figure>
+            </div>
+          </>
+        ) : (
+          <Section title="Where it is">
+            <div className="max-w-4xl">
+              <MapSlot area={location.mapArea} id="map-area" map={areaMaps[location.slug]} />
+            </div>
+          </Section>
+        )}
       </div>
 
       <Section
         tone="tide"
         title="Getting there"
-        intro={<p>The drive from Manila, the last stretch of road, the pick-up from the drop-off, and the last turn.</p>}
+        intro={
+          <p>
+            The drive from {planned ? "the nearest main city" : "Manila"}, the last stretch of road, the pick-up from the
+            drop-off, and the last turn.
+          </p>
+        }
       >
         <div className="max-w-3xl">
           <SpecTable
@@ -173,7 +252,7 @@ export default async function LocationPage({ params }: Props) {
         </div>
       </Section>
 
-      <BottomBookBar siteName={<SiteName location={location} />} slug={location.slug} fromRate={location.fromRate} />
+      <BottomBookBar siteName={<SiteName location={location} />} slug={location.slug} fromRate={location.fromRate} planned={planned} />
     </div>
   );
 }

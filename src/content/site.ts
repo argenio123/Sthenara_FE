@@ -22,9 +22,32 @@
  * Never present a sample as a fact.
  */
 import { known, sample, type Fact } from "./types";
+import { areas } from "./areas";
+
+/** One group package and its rules (sample values in site.groups.packageList). */
+export type GroupPackage = {
+  name: string;
+  guests: string;
+  /** Price per night for the package. */
+  price: number;
+  cabins: number;
+  maxGuests: number;
+  guestsPerCabin: string;
+  minStay: string;
+  wholeSite: string;
+  extraGuests: string;
+  rebooking: string;
+  leadTime: string;
+  /** Line for the "Cabins at each site" box. */
+  cabinNote: string;
+};
 
 export type Location = {
   slug: string;
+  /** "planned": an area shown with its own page but not open yet (src/content/areas.ts). Default: open. */
+  status?: "open" | "planned";
+  /** Towable concept image id for the page's photo (planned areas); the open site uses the "hero" image. */
+  photo?: string;
   name: Fact<string>;
   area: Fact<string>;
   /** Lower case, used mid-sentence: "about 3 hours from Manila". */
@@ -88,6 +111,180 @@ const firstSite: Location = {
   ),
   seasonDates: sample("Open all year; cabins stay at this site at least through May 2027", "dates a cabin is at this site", 9),
 };
+
+/**
+ * Planned areas as location pages (3 Dec 2026). Every field is a SAMPLE (owner, 3 Dec: "input all of the
+ * information for now"), the same rule as the first site: realistic, tagged as a sample in the code, never a
+ * fact. Nearby places are real, well-known places near each area; their travel times are estimates. Directions
+ * name no invented landmark: the exact spot and route go out before the stay (decision 8).
+ * Planned areas are not in `site.locations`, so no form or list offers them for booking.
+ */
+type PlannedDetails = {
+  cabins: number;
+  rate: number;
+  lastMile: string;
+  parking: string;
+  publicTransport: string;
+  pickup: string;
+  nearby: { name: string; time: string }[];
+  food: string;
+};
+
+const PLANNED: Record<string, PlannedDetails> = {
+  "itogon-pines": {
+    cabins: 5, rate: 5500,
+    lastMile: "Concrete road to the barangay, then 800 m of gravel through the pines; most cars pass, slowly after rain.",
+    parking: "A 150 m walk on a pine-needle path",
+    publicTransport: "Bus from Manila to Baguio, then a taxi to Itogon (about 40 minutes)",
+    pickup: "Taxi from Baguio City to the site, about ₱600 one way, booked through us",
+    nearby: [
+      { name: "Baguio City centre and Session Road", time: "40 minutes by car" },
+      { name: "Mines View Park", time: "35 minutes by car" },
+      { name: "Camp John Hay", time: "40 minutes by car" },
+      { name: "BenCab Museum", time: "1 hour by car" },
+    ],
+    food: "No restaurant on site. Buy groceries in Baguio on the way; the cabin has a kitchenette and the deck a grill.",
+  },
+  "nasugbu-cove": {
+    cabins: 6, rate: 6000,
+    lastMile: "Paved coastal road, then 500 m of packed dirt down to the cove; fine for any car in dry weather.",
+    parking: "A 100 m walk on a grassy path",
+    publicTransport: "Bus from Manila (Pasay) to Nasugbu town, then a tricycle",
+    pickup: "Tricycle from Nasugbu town to the site, ₱250 one way, booked through us",
+    nearby: [
+      { name: "Nasugbu public market", time: "20 minutes by car" },
+      { name: "Mount Batulao trailhead", time: "45 minutes by car" },
+      { name: "Boat trips to Fortune Island (book ahead)", time: "30 minutes to the jump-off" },
+      { name: "Swimming cove below the site", time: "5-minute walk" },
+    ],
+    food: "No restaurant on site. Buy fish and groceries at the Nasugbu market; the deck has a grill.",
+  },
+  "liwliwa-headland": {
+    cabins: 4, rate: 5000,
+    lastMile: "Paved road to Liwliwa, then 300 m of sand track; high cars are best when the sand is soft.",
+    parking: "A 150 m walk on a sandy path",
+    publicTransport: "Bus from Manila to San Felipe or San Narciso, then a tricycle to Liwliwa",
+    pickup: "Tricycle from San Felipe town to the site, ₱200 one way, booked through us",
+    nearby: [
+      { name: "Liwliwa beach and surf schools", time: "5-minute walk" },
+      { name: "Boats to Anawangin and Nagsasa coves (from Pundaquit)", time: "1 hour by car" },
+      { name: "San Felipe town market", time: "15 minutes by car" },
+    ],
+    food: "Beach cafés at Liwliwa are a short walk away; buy groceries in San Felipe. The deck has a grill.",
+  },
+  "baler-shore": {
+    cabins: 6, rate: 5000,
+    lastMile: "Paved road through Baler town, then 400 m of gravel behind the beach; any car passes.",
+    parking: "A 100 m walk under coconut palms",
+    publicTransport: "Bus from Manila (Cubao) to Baler, then a tricycle",
+    pickup: "Tricycle from the Baler bus stop to the site, ₱150 one way, booked through us",
+    nearby: [
+      { name: "Sabang Beach surf breaks", time: "10 minutes by car" },
+      { name: "Museo de Baler and the old church", time: "15 minutes by car" },
+      { name: "Ditumabo Mother Falls", time: "40 minutes by car" },
+      { name: "Dicasalarin Cove", time: "40 minutes by car, rough road" },
+    ],
+    food: "Restaurants in Baler town are 10 minutes away; buy groceries at the public market. The deck has a grill.",
+  },
+  "el-nido-lagoon": {
+    cabins: 5, rate: 7500,
+    lastMile: "Paved highway, then 1 km of gravel to the bluff; most cars pass in dry weather.",
+    parking: "A 200 m walk on a stone path",
+    publicTransport: "Van from Puerto Princesa to El Nido town (about 5 hours), then a tricycle",
+    pickup: "Tricycle from El Nido town to the site, ₱300 one way, booked through us",
+    nearby: [
+      { name: "El Nido town and the island-hopping boats", time: "15 minutes by car" },
+      { name: "Las Cabanas Beach at sunset", time: "20 minutes by car" },
+      { name: "Nacpan Beach", time: "40 minutes by car" },
+    ],
+    food: "Restaurants in El Nido town are 15 minutes away; buy groceries there too. The cabin has a kitchenette.",
+  },
+  "osmena-peak": {
+    cabins: 4, rate: 4500,
+    lastMile: "Paved mountain road to Mantalongon, then 600 m of steep concrete; small cars pass in first gear.",
+    parking: "A 100 m walk on a grassy ridge path",
+    publicTransport: "Bus from Cebu South Bus Terminal to Dalaguete, then a habal-habal up to Mantalongon",
+    pickup: "Habal-habal from Dalaguete to the site, ₱250 one way, booked through us",
+    nearby: [
+      { name: "Osmeña Peak trail (about a 30-minute walk up)", time: "15 minutes by car to the jump-off" },
+      { name: "Mantalongon vegetable market", time: "10 minutes by car" },
+      { name: "Dalaguete town and beach", time: "40 minutes by car" },
+    ],
+    food: "No restaurant on site. Buy fresh vegetables at the Mantalongon market; the deck has a grill.",
+  },
+  "bilar-forest": {
+    cabins: 5, rate: 4500,
+    lastMile: "Paved highway, then 400 m of gravel into the forest edge; any car passes.",
+    parking: "A 100 m walk under the trees",
+    publicTransport: "Bus or van from Tagbilaran (Dao terminal) toward Carmen; get off in Bilar",
+    pickup: "Tricycle from Bilar town to the site, ₱150 one way, booked through us",
+    nearby: [
+      { name: "Bilar Man-Made Forest", time: "10 minutes by car" },
+      { name: "Loboc River", time: "25 minutes by car" },
+      { name: "Chocolate Hills viewpoint, Carmen", time: "30 minutes by car" },
+      { name: "Philippine Tarsier Sanctuary, Corella", time: "45 minutes by car" },
+    ],
+    food: "Eateries in Bilar and Loboc are nearby; buy groceries in Tagbilaran on the way. The deck has a grill.",
+  },
+  "dahilayan-pasture": {
+    cabins: 6, rate: 5000,
+    lastMile: "Paved road up to Dahilayan, then 700 m of gravel across the pasture; most cars pass.",
+    parking: "A 150 m walk across the grass",
+    publicTransport: "Bus or jeepney from Cagayan de Oro (Agora terminal) to Manolo Fortich, then a habal-habal",
+    pickup: "Habal-habal from Manolo Fortich to the site, ₱250 one way, booked through us",
+    nearby: [
+      { name: "Dahilayan Adventure Park", time: "10 minutes by car" },
+      { name: "Pineapple plantation viewpoints", time: "30 minutes by car" },
+      { name: "Mount Kitanglad foothills", time: "20 minutes by car" },
+    ],
+    food: "Restaurants at the adventure park are 10 minutes away; buy groceries in Manolo Fortich. The deck has a grill.",
+  },
+  "marilog-highlands": {
+    cabins: 4, rate: 4500,
+    lastMile: "Paved highway, then 1 km of gravel through farms; high cars are best after rain.",
+    parking: "A 200 m walk on a forest path",
+    publicTransport: "Bus from Davao City (Ecoland terminal) toward Bukidnon; get off in Marilog",
+    pickup: "Habal-habal from the Marilog highway stop to the site, ₱200 one way, booked through us",
+    nearby: [
+      { name: "Highland vegetable and coffee farms", time: "10 minutes by car" },
+      { name: "Marilog district market", time: "15 minutes by car" },
+      { name: "Davao City centre", time: "2 hours by car" },
+    ],
+    food: "No restaurant on site. Buy groceries in Davao City or at the Marilog market; the deck has a grill.",
+  },
+};
+
+const plannedLocations: Location[] = areas
+  .filter((a) => a.status === "planned")
+  .map((a) => {
+    const d = PLANNED[a.slug];
+    return {
+      slug: a.slug,
+      status: "planned",
+      photo: a.image,
+      name: sample(a.name, "name of this planned site", 2),
+      area: sample(a.province, "province or area", 2),
+      driveFromManila: sample(`about ${a.drive} from ${a.from}`, "drive time from the nearest main city", 2),
+      cabins: sample(d.cabins, "number of cabins at this site", 2),
+      sleeps: cabinSleeps,
+      fromRate: sample(d.rate, "nightly rate for 2 at this site", 5),
+      weather: sample(a.weather, "typical weather", 2),
+      sentence: sample(a.sentence, "one line about the site", 2),
+      lastMile: sample(d.lastMile, "last-mile road condition", 2),
+      parking: sample(d.parking, "walk from parking to the cabin", 2),
+      publicTransport: sample(d.publicTransport, "nearest public transport drop-off", 2),
+      mapArea: sample(a.near, "approximate area shown on the map", 8),
+      nearby: sample(d.nearby, "things to do within 30 minutes", 2),
+      food: sample(d.food, "where food comes from", 2),
+      pickup: sample(d.pickup, "pick-up from the drop-off", 2),
+      directions: sample(
+        "We send the exact spot, a pinned map and the last turns 3 days before your stay.",
+        "last-mile directions",
+        8,
+      ),
+      seasonDates: sample("Planned area: not open yet. Opening date to follow.", "when this site opens", 2),
+    } satisfies Location;
+  });
 
 export const site = {
   brand: {
@@ -206,19 +403,55 @@ export const site = {
     minNights: sample(2, "minimum nights for groups", 7) as Fact<number>,
     packages: sample("Up to 6 guests (3 cabins) or up to 12 guests (the whole site)", "group packages by headcount", 5) as Fact<string>,
     buyout: sample("Book the whole site for up to 12 guests, 2-night minimum", "whole-site booking rules", 7) as Fact<string>,
+    /**
+     * Group packages (samples, decision 5). Each package carries its own rules, so choosing one on /groups shows
+     * its numbers (owner, 3 Dec 2026).
+     */
     packageList: sample(
       [
-        { name: "3 cabins", guests: "Up to 6 guests", price: 13500 },
-        { name: "The whole site (6 cabins)", guests: "Up to 12 guests", price: 27000 },
+        {
+          name: "3 cabins",
+          guests: "Up to 6 guests",
+          price: 13500,
+          cabins: 3,
+          maxGuests: 6,
+          guestsPerCabin: "2 guests per cabin, 6 in all",
+          minStay: "1 night (2 nights on weekends and holidays)",
+          wholeSite: "No: the other 3 cabins stay open to other guests",
+          extraGuests: "₱500 per head per night, 1 per cabin on a floor mattress (up to 9 guests in all)",
+          rebooking: "Rebook for free with 7 days' notice. Deposits are not refunded.",
+          leadTime: "Ask at least 4 weeks ahead",
+          cabinNote: "3 of the site's 6 cabins, placed side by side",
+        },
+        {
+          name: "The whole site (6 cabins)",
+          guests: "Up to 12 guests",
+          price: 27000,
+          cabins: 6,
+          maxGuests: 12,
+          guestsPerCabin: "2 guests per cabin, 12 in all",
+          minStay: "2 nights",
+          wholeSite: "Yes: all 6 cabins and the grounds are yours, with no other guests",
+          extraGuests: "Not available: 12 guests is the site's limit",
+          rebooking: "Rebook for free with 30 days' notice. Deposits are not refunded.",
+          leadTime: "Ask at least 3 months ahead",
+          cabinNote: "All 6 cabins at the site",
+        },
       ],
       "group packages by headcount, price per night",
       5,
-    ) as Fact<{ name: string; guests: string; price: number }[]>,
+    ) as Fact<GroupPackage[]>,
     leadTime: sample("Ask at least 4 weeks ahead; whole-site bookings 3 months ahead", "how far ahead groups should ask", 7) as Fact<string>,
   },
+  /** Bookable sites: forms, lists and Book buttons use only these. */
   locations: [firstSite] as Location[],
+  /** Planned areas: each has a page, none can be booked yet. */
+  plannedLocations,
 };
 
+/** Every location page: bookable sites first, then planned areas. */
+export const locationPages: Location[] = [...site.locations, ...site.plannedLocations];
+
 export function getLocation(slug: string): Location | undefined {
-  return site.locations.find((l) => l.slug === slug);
+  return locationPages.find((l) => l.slug === slug);
 }

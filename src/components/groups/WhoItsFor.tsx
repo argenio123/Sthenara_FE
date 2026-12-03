@@ -16,9 +16,9 @@ const groups = orderByMainGuest([
 
 export function WhoItsFor() {
   return (
-    <ul className="grid gap-4 sm:grid-cols-3">
+    <ul className="grid gap-4 sm:grid-cols-3" data-reveal="stagger">
       {groups.map((g) => (
-        <li key={g.title} className="rounded-lg border border-slate/30 bg-white p-5">
+        <li key={g.title} className="lift rounded-lg border border-slate/30 bg-white p-5">
           <h3 className="text-xl">{g.title}</h3>
           <p className="mt-2">{g.text}</p>
         </li>

@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Figtree, Newsreader } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { SiteReveal } from "@/components/layout/SiteReveal";
+import { CopyGuard } from "@/components/layout/CopyGuard";
+import { DEVICE_PROFILE_SCRIPT, REVEAL_BOOT_SCRIPT } from "@/components/layout/boot-scripts";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -32,7 +35,16 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${newsreader.variable} ${figtree.variable}`}>
+    <html
+      lang="en"
+      className={`${newsreader.variable} ${figtree.variable}`}
+      // data-device and the reveal class are set by the boot scripts before hydration, so the server HTML cannot match.
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: DEVICE_PROFILE_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: REVEAL_BOOT_SCRIPT }} />
+      </head>
       <body className="flex min-h-dvh flex-col antialiased">
         <script
           type="application/ld+json"
@@ -43,6 +55,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {children}
         </main>
         <Footer />
+        <SiteReveal />
+        <CopyGuard />
       </body>
     </html>
   );

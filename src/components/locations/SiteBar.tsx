@@ -9,12 +9,13 @@ import { SiteName } from "./SiteName";
 const link = "inline-flex min-h-11 items-center font-semibold text-lagoon underline-offset-4 hover:underline";
 
 /**
- * Desktop sticky bar under the header on a location page: site name, map, call, Book
+ * Desktop sticky bar under the header on a location page: site name, map, call (Book is in the header)
  * (01-brand-kit U1, U8; benchmark "Location page": "Sticky bar: name, map, call, Book"),
  * with the short terms (deposit, rebooking, weather) on a second row beside Book.
  * Phones get the BottomBookBar instead.
  */
-export function SiteBar({ location }: { location: Location }) {
+/** `planned`: an area that is not open yet; it gets "Ask about this area" (to /book, no site pre-selected). */
+export function SiteBar({ location, planned = false }: { location: Location; planned?: boolean }) {
   const phone = site.contact.phone;
   return (
     <nav
@@ -32,7 +33,7 @@ export function SiteBar({ location }: { location: Location }) {
                 View map
               </a>
             </li>
-            <li className="flex items-center gap-2">
+            <li className="flex items-center gap-2" data-allow-copy>
               <span className="font-semibold">Call</span>
               {/* Only a known number becomes a tel: link; a sample number is shown as text with its tag. */}
               {isKnown(phone) ? (
@@ -43,9 +44,15 @@ export function SiteBar({ location }: { location: Location }) {
                 <FactText fact={phone} />
               )}
             </li>
-            <li>
-              <Button href={`/book?site=${location.slug}`}>Book</Button>
-            </li>
+            {/* The header already has Book, and the form pre-selects the only bookable site, so an open site
+                shows no second Book here (owner, 3 Dec 2026). A planned area keeps its different action. */}
+            {planned && (
+              <li>
+                <Button href="/book" variant="secondary">
+                  Ask about this area
+                </Button>
+              </li>
+            )}
           </ul>
         </div>
         <div className="mt-1 border-t border-slate/15 pt-1.5">

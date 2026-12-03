@@ -1,77 +1,109 @@
-import { site } from "@/content/site";
+"use client";
+
+import { useState } from "react";
+import { site, type GroupPackage } from "@/content/site";
 import { isPending, isSample, shownValue } from "@/content/types";
-import { SpecTable } from "@/components/ui/Facts";
 import { FactText, SampleTag, ToConfirm } from "@/components/ui/ToConfirm";
-import { formatNights, formatPeso } from "@/lib/format";
+import { formatPeso } from "@/lib/format";
 
 const pendingHidden = process.env.NEXT_PUBLIC_HIDE_PENDING === "1";
 
-/** Group packages by headcount, each with its price per night (benchmark card d=12, decision 5). */
-function Packages() {
-  const fact = site.groups.packageList;
-  if (isPending(fact) && pendingHidden) return null;
-  const list = shownValue(fact);
-  return (
-    <div>
-      <h3 className="text-xl">
-        Packages
-        {isSample(fact) && <SampleTag decision={fact.decision} />}
-      </h3>
-      {list ? (
-        <ul className="mt-3 grid gap-4 sm:grid-cols-2">
-          {list.map((p) => (
-            <li key={p.name} className="rounded-lg border border-slate/30 bg-white p-5">
-              <p className="label-caps text-terrace">{p.guests}</p>
-              <p className="mt-1 text-xl font-semibold">{p.name}</p>
-              <p className="mt-2">{formatPeso(p.price)} per night</p>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        isPending(fact) && (
-          <p className="mt-3">
-            <ToConfirm item={fact} />
-          </p>
-        )
-      )}
-    </div>
-  );
-}
-
-/** Group rules in numbers (benchmark card "Groups and events"). Every value comes from site.ts. */
+/**
+ * Group packages and their rules (benchmark card "Groups and events", decision 5), 3 Dec 2026: choose a package
+ * and the table and the cabins box switch to its numbers (guests per cabin, minimum stay, whole-site use, extra
+ * guests, rebooking, lead time, cabins). The first package starts selected. Values are samples (site.ts).
+ */
 export function GroupFacts() {
+  const fact = site.groups.packageList;
+  const list = shownValue(fact) ?? [];
+  const [index, setIndex] = useState(0);
+  const chosen: GroupPackage | undefined = list[index];
+  const first = site.locations[0];
+
+  if (!chosen) {
+    if (isPending(fact) && !pendingHidden) return <ToConfirm item={fact} />;
+    return null;
+  }
+
+  const rows = [
+    { label: "Guests per cabin", value: chosen.guestsPerCabin },
+    { label: "Price per guest", value: `${formatPeso(Math.round(chosen.price / chosen.maxGuests))} per night` },
+    { label: "Minimum stay", value: chosen.minStay },
+    { label: "Site to yourselves", value: chosen.wholeSite },
+    { label: "Extra guests", value: chosen.extraGuests },
+    { label: "Cancellation and rebooking", value: chosen.rebooking },
+    { label: "How far ahead to ask", value: chosen.leadTime },
+  ];
+
   return (
     <div className="space-y-10">
-      <Packages />
-      <div className="grid gap-8 md:grid-cols-[3fr_2fr]">
-        <SpecTable
-          caption="Group stays in numbers"
-          rows={[
-            { label: "Guests per cabin", fact: site.cabin.sleeps },
-            { label: "Most guests per site", fact: site.groups.maxGuests, format: (v) => `${v} guests` },
-            { label: "Minimum stay for groups", fact: site.groups.minNights, format: (v) => formatNights(Number(v)) },
-            { label: "Whole-site booking", fact: site.groups.buyout },
-            {
-              label: "Extra guests",
-              fact: site.rates.extraGuest,
-              format: (v) => `${formatPeso(Number(v))} per head per night`,
-            },
-            { label: "Cancellation and rebooking", fact: site.policies.cancellation },
-          ]}
-        />
+      <div>
+        <h3 className="text-xl">
+          Packages
+          {isSample(fact) && <SampleTag decision={fact.decision} />}
+        </h3>
+        <p className="mt-1 text-sm text-slate">Choose a package to see its numbers.</p>
+        <ul role="radiogroup" aria-label="Group packages" className="mt-3 grid gap-4 sm:grid-cols-2" data-reveal="stagger">
+          {list.map((p, i) => {
+            const on = i === index;
+            return (
+              <li key={p.name}>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={on}
+                  onClick={() => setIndex(i)}
+                  className={`lift relative flex h-full w-full flex-col items-start rounded-lg border-2 p-5 text-left transition-colors ${
+                    on ? "border-lagoon bg-tide" : "border-slate/30 bg-white hover:border-lagoon/60"
+                  }`}
+                >
+                  <span className="label-caps text-terrace">{p.guests}</span>
+                  <span className="mt-1 text-xl font-semibold">{p.name}</span>
+                  <span className="mt-2">{formatPeso(p.price)} per night</span>
+                  <span
+                    aria-hidden="true"
+                    className={`absolute right-4 top-4 grid h-7 w-7 place-items-center rounded-full border-2 text-sm font-bold ${
+                      on ? "border-lagoon bg-lagoon text-white" : "border-slate/40 text-transparent"
+                    }`}
+                  >
+                    &#10003;
+                  </span>
+                  {on && <span className="mt-3 text-sm font-semibold text-lagoon">Selected</span>}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      {/* Keyed by the package, so the numbers fade in again each time the choice changes. */}
+      <div key={chosen.name} className="fade-up grid gap-8 md:grid-cols-[3fr_2fr]" aria-live="polite">
+        <table className="w-full border-collapse text-left">
+          <caption className="sr-only">{chosen.name}: group stay in numbers</caption>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.label} className="border-b border-slate/25">
+                <th scope="row" className="w-2/5 py-3 pr-4 align-top font-semibold">
+                  {r.label}
+                </th>
+                <td className="py-3 align-top">{r.value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
         <div className="rounded-lg border border-slate/30 bg-white p-5">
           <h3 className="text-xl">Cabins at each site</h3>
           <ul className="mt-3 space-y-3">
-            {site.locations.map((l) => (
-              <li key={l.slug} className="flex flex-col gap-1">
-                <span className="font-semibold">
-                  <FactText fact={l.name} />
-                </span>
-                <span>
-                  <FactText fact={l.cabins} format={(n) => `${n} ${n === 1 ? "cabin" : "cabins"}`} />
-                </span>
-              </li>
-            ))}
+            <li className="flex flex-col gap-1">
+              <span className="font-semibold">
+                <FactText fact={first.name} />
+              </span>
+              <span>{chosen.cabinNote}</span>
+              <span className="text-sm text-slate">
+                {chosen.cabins} {chosen.cabins === 1 ? "cabin" : "cabins"} &middot; up to {chosen.maxGuests} guests &middot;{" "}
+                {formatPeso(chosen.price)} per night
+              </span>
+            </li>
           </ul>
         </div>
       </div>

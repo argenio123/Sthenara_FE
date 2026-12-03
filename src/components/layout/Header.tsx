@@ -56,7 +56,7 @@ export function Header() {
       {/* Desktop */}
       <div className="mx-auto hidden h-16 max-w-6xl items-center justify-between px-6 md:flex">
         <Link href="/" className="flex items-center" aria-label="Sthenara, home">
-          <Logo variant="horizontal" height={30} />
+          <Logo variant="horizontal" height={20} />
         </Link>
         <nav aria-label="Main">
           <ul className="flex items-center gap-6">
@@ -73,7 +73,7 @@ export function Header() {
       </div>
 
       {/* Phone */}
-      <div className="grid grid-cols-4 md:hidden">
+      <div className="grid grid-cols-[1fr_1fr_1.7fr_1fr] md:hidden">
         <details onClick={closeOnLink} onKeyDown={closeOnEscape} className="group relative border-r border-slate/25">
           <summary className={`${cell} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>Menu</summary>
           <nav aria-label="Main" className="absolute left-0 top-full w-[100vw] border-b border-slate/25 bg-shell shadow-lg">
@@ -90,7 +90,7 @@ export function Header() {
         </details>
         <ContactCell />
         <Link href="/" className={`${cell} border-r border-slate/25`} aria-label="Sthenara, home">
-          <Logo variant="mark" height={30} />
+          <Logo variant="horizontal" height={13} />
         </Link>
         <Link href="/book" className={`${cell} bg-lagoon text-white`}>
           Book

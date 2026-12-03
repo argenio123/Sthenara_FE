@@ -3,6 +3,8 @@ import { conceptImages, type ImageKey } from "@/content/images";
 import { site } from "@/content/site";
 import type { Fact } from "@/content/types";
 import { FactText } from "./ToConfirm";
+import type { Area } from "@/content/areas";
+import { AreaMap } from "@/components/locations/AreaMap";
 
 type PhotoSlotProps = {
   label: string;
@@ -26,7 +28,7 @@ export function PhotoSlot({ label, ratio = "16/9", className = "", image, sizes 
     return (
       <figure
         style={{ aspectRatio: ratio }}
-        className={`relative max-h-[85svh] w-full overflow-hidden rounded-lg bg-tide ${className}`}
+        className={`zoom-img relative max-h-[85svh] w-full overflow-hidden rounded-lg bg-tide ${className}`}
       >
         <Image src={img.src} alt={img.alt} fill sizes={sizes} preload={preload} className="object-cover" />
         <figcaption className="absolute bottom-2 left-2 right-2 w-fit rounded bg-basalt/80 px-2 py-1 text-xs text-shell">
@@ -55,14 +57,24 @@ type MapDrawing = { src: string; alt: string; width: number; height: number };
  * "Sample map" because it is a drawing of a sample area. Without one, a labelled
  * "Map to come" box, so nothing claims a map that is not there.
  */
-export function MapSlot({ area, id = "map", map }: { area: Fact<string>; id?: string; map?: MapDrawing }) {
+export function MapSlot({ area, id = "map", map, live }: { area: Fact<string>; id?: string; map?: MapDrawing; live?: Area }) {
   return (
     <div id={id} className="rounded-lg border border-slate/40 bg-white p-5">
       <p className="label-caps text-terrace">Approximate area</p>
       <p className="mt-2">
         <FactText fact={area} />
       </p>
-      {map ? (
+      {live ? (
+        <figure className="mt-4">
+          {/* Real map (3 Dec 2026): the area as a shaded circle, never the exact spot. */}
+          <div className="h-80 sm:h-[26rem]">
+            <AreaMap areas={[live]} mode="site" label={`Map of the approximate area of ${live.name}. The exact spot is not shown.`} />
+          </div>
+          <figcaption className="mt-3 text-sm text-slate">
+            Approximate area. <FactText fact={site.policies.exactLocation} />
+          </figcaption>
+        </figure>
+      ) : map ? (
         <figure className="mt-4">
           <div className="relative">
             <Image

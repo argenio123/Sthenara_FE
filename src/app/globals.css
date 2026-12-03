@@ -95,3 +95,212 @@ h3 {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
+/* ---------------------------------------------------------------------------
+   Motion (3 Dec 2026). Everything here is off for visitors who ask for reduced
+   motion, and scroll reveals only run where the browser supports scroll-driven
+   animation; elsewhere the content simply shows. Nothing is hidden by default.
+   --------------------------------------------------------------------------- */
+@keyframes sth-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sth-slow-zoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Page-load entrance: stagger with style={{ "--d": "120ms" }}. */
+  .fade-up {
+    animation: sth-fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  /* The hero photo settles in slowly once, then stays still. */
+  .slow-zoom img {
+    animation: sth-slow-zoom 9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Cards lift on hover; photos inside zoom a little. */
+  .lift {
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s ease;
+  }
+  .lift:hover,
+  .lift:focus-within {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px -18px rgb(28 43 48 / 0.45);
+  }
+  /* Never map tiles: Leaflet places each tile with its own transform. */
+  .zoom-img img:not(.leaflet-tile) {
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .zoom-img:hover img:not(.leaflet-tile),
+  .zoom-img:focus-within img:not(.leaflet-tile) {
+    transform: scale(1.05);
+  }
+}
+
+/* Horizontal photo strip: snaps card by card, no visible scrollbar on touch. */
+.snap-strip {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-slate) transparent;
+}
+.snap-strip li {
+  scroll-snap-align: start;
+}
+
+/* Lightbox backdrop for the concept gallery dialog. */
+dialog.lightbox::backdrop {
+  background: rgb(28 43 48 / 0.85);
+}
+
+/* ---------- Site-wide scroll reveal (src/components/layout/SiteReveal.tsx) ----------
+   Ported from the BaseCamp site, 3 Dec 2026.
+   data-reveal                   element fades + rises 24px (from above when scrolling back up)
+   data-reveal-delay=short|medium|long|longer   .1/.2/.3/.4s
+   data-reveal="stagger"         container stays put; direct children rise in turn
+   The hidden pose only applies once .reveal-ready is on <html> (boot script + SiteReveal), never under reduced
+   motion. Visible state ends at transform: none, so revealed blocks never trap position: fixed children. */
+.reveal-ready [data-reveal]:not([data-reveal="stagger"]),
+.reveal-ready [data-reveal="stagger"] > * { opacity: 0; transform: translateY(24px); transition: opacity .72s ease, transform .9s cubic-bezier(.22, 1, .36, 1); }
+.reveal-ready [data-reveal][data-reveal-direction="up"]:not([data-reveal="stagger"]),
+.reveal-ready [data-reveal="stagger"][data-reveal-direction="up"] > * { transform: translateY(-24px); }
+.reveal-ready [data-reveal][data-reveal-visible="true"][data-reveal-delay="short"] { transition-delay: .1s; }
+.reveal-ready [data-reveal][data-reveal-visible="true"][data-reveal-delay="medium"] { transition-delay: .2s; }
+.reveal-ready [data-reveal][data-reveal-visible="true"][data-reveal-delay="long"] { transition-delay: .3s; }
+.reveal-ready [data-reveal][data-reveal-visible="true"][data-reveal-delay="longer"] { transition-delay: .4s; }
+.reveal-ready [data-reveal][data-reveal-visible="true"]:not([data-reveal="stagger"]),
+.reveal-ready [data-reveal="stagger"][data-reveal-visible="true"] > * { opacity: 1; transform: none; }
+.reveal-ready [data-reveal="stagger"][data-reveal-visible="true"] > :nth-child(2) { transition-delay: .08s; }
+.reveal-ready [data-reveal="stagger"][data-reveal-visible="true"] > :nth-child(3) { transition-delay: .16s; }
+.reveal-ready [data-reveal="stagger"][data-reveal-visible="true"] > :nth-child(4) { transition-delay: .24s; }
+.reveal-ready [data-reveal="stagger"][data-reveal-visible="true"] > :nth-child(5) { transition-delay: .32s; }
+.reveal-ready [data-reveal="stagger"][data-reveal-visible="true"] > :nth-child(n+6) { transition-delay: .4s; }
+
+/* Smaller moves on tablets and phones (device profile set by DEVICE_PROFILE_SCRIPT). */
+html[data-device="mobile"].reveal-ready [data-reveal]:not([data-reveal="stagger"]),
+html[data-device="mobile"].reveal-ready [data-reveal="stagger"] > * { transform: translateY(14px); transition-duration: .48s, .56s; }
+html[data-device="mobile"].reveal-ready [data-reveal][data-reveal-direction="up"]:not([data-reveal="stagger"]),
+html[data-device="mobile"].reveal-ready [data-reveal="stagger"][data-reveal-direction="up"] > * { transform: translateY(-14px); }
+html[data-device="tablet"].reveal-ready [data-reveal]:not([data-reveal="stagger"]),
+html[data-device="tablet"].reveal-ready [data-reveal="stagger"] > * { transform: translateY(26px) scale(.99); transition-duration: .62s, .78s; }
+html[data-device="tablet"].reveal-ready [data-reveal][data-reveal-direction="up"]:not([data-reveal="stagger"]),
+html[data-device="tablet"].reveal-ready [data-reveal="stagger"][data-reveal-direction="up"] > * { transform: translateY(-26px) scale(.99); }
+html[data-device].reveal-ready [data-reveal][data-reveal-visible="true"]:not([data-reveal="stagger"]),
+html[data-device].reveal-ready [data-reveal="stagger"][data-reveal-visible="true"] > * { transform: none; }
+
+/* Cards that reveal keep their hover lift once shown. */
+@media (prefers-reduced-motion: no-preference) {
+  html.reveal-ready [data-reveal="stagger"][data-reveal-visible="true"] > .lift:hover,
+  html.reveal-ready [data-reveal="stagger"][data-reveal-visible="true"] > .lift:focus-within { transform: translateY(-4px); transition-delay: 0s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.reveal-ready [data-reveal]:not([data-reveal="stagger"]),
+  html.reveal-ready [data-reveal="stagger"] > * { transition: none; opacity: 1; transform: none; }
+}
+
+/* ---------- Real map (src/components/locations/AreaMap.tsx), 3 Dec 2026 ---------- */
+.sth-map { font-family: var(--font-sans); }
+.sth-map .leaflet-control-attribution { font-size: 10px; }
+.sth-pin-wrap { background: none; border: 0; }
+.sth-pin {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 6px 16px -6px rgb(28 43 48 / 0.6);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+}
+.sth-pin.is-open { background: var(--color-lagoon); color: #fff; }
+.sth-pin.is-planned { background: var(--color-basalt); color: var(--color-shell); }
+.sth-pin:hover, .sth-pin.is-selected { transform: scale(1.22); }
+.sth-pin.is-selected { background: var(--color-mango); color: var(--color-basalt); }
+.sth-area-label {
+  background: rgb(28 43 48 / 0.85);
+  color: var(--color-shell);
+  border: 0;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font: 600 12px/1.4 var(--font-sans);
+  box-shadow: none;
+}
+.sth-area-label::before { display: none; }
+.sth-map .leaflet-popup-content-wrapper { border-radius: 10px; }
+.sth-map .leaflet-popup-content { margin: 12px 14px; font: 14px/1.45 var(--font-sans); color: var(--color-basalt); }
+.sth-pop p { margin: 0; }
+.sth-pop-kicker { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-terrace); }
+.sth-pop-name { font: 500 18px/1.25 var(--font-serif); margin: 2px 0 4px !important; }
+.sth-pop-link { display: inline-block; margin-top: 8px; font-weight: 600; color: var(--color-lagoon) !important; }
+.sth-pop-tag { display: inline-block; margin-top: 8px; border: 1px solid var(--color-slate); border-radius: 999px; padding: 0 8px; font-size: 12px; color: var(--color-slate); }
+
+@keyframes sth-drop {
+  from { opacity: 0; transform: translateY(-28px) scale(0.6); }
+  60% { opacity: 1; transform: translateY(4px) scale(1.05); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sth-pulse {
+  0%, 100% { fill-opacity: 0.14; stroke-opacity: 0.9; }
+  50% { fill-opacity: 0.34; stroke-opacity: 0.45; }
+}
+@keyframes sth-dash { to { stroke-dashoffset: -24; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Markers drop in one after another; the approximate areas breathe and their dashed edge drifts. */
+  .sth-pin { animation: sth-drop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 90ms + 300ms); }
+  .sth-pin.is-selected { animation: none; }
+  .sth-area { animation: sth-pulse 3.2s ease-in-out infinite, sth-dash 2.4s linear infinite; }
+  /* Card maps fade in once their tiles are set up. */
+  .sth-map-mini { opacity: 0; transform: scale(0.98); transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+  .sth-map-mini.is-ready { opacity: 1; transform: none; }
+}
+
+/* Layer switcher and controls in the site's type and colours. */
+.sth-map .leaflet-control-layers-expanded { font: 14px/1.6 var(--font-sans); color: var(--color-basalt); padding: 8px 12px; }
+.sth-map .leaflet-control-layers label { display: flex; align-items: center; gap: 6px; min-height: 32px; }
+.sth-map .leaflet-control-scale-line { font: 11px/1.2 var(--font-sans); }
+.sth-map-mini .leaflet-control-attribution { font-size: 9px; }
+
+/* ---------- Copy protection (src/components/layout/CopyGuard.tsx), owner, 3 Dec 2026 ----------
+   No selecting page text and no long-press copy or save-image menu on phones. Form fields and anything marked
+   data-allow-copy (inquiry reference, contact details) stay selectable and copyable. */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+:is(input, textarea, select, [contenteditable=""], [contenteditable="true"], [data-allow-copy], [data-allow-copy] *) {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+img {
+  -webkit-user-drag: none;
+}
+
+/* ---------- Drag-to-scroll strips (src/components/ui/DragScroll.tsx), 3 Dec 2026 ---------- */
+.drag-scroll { cursor: grab; scrollbar-width: none; overscroll-behavior-x: contain; }
+.drag-scroll::-webkit-scrollbar { display: none; }
+.drag-scroll.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.drag-scroll.is-dragging * { pointer-events: none; }
+.drag-scroll img { -webkit-user-drag: none; }

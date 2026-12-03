@@ -3,6 +3,7 @@ import { site } from "@/content/site";
 import { OwnerNote } from "@/components/about/OwnerNote";
 import { Reviews } from "@/components/about/Reviews";
 import { WhatWeDo } from "@/components/about/WhatWeDo";
+import { ConceptGallery } from "@/components/concepts/ConceptGallery";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
 import { PhotoSlot } from "@/components/ui/Slots";
@@ -67,11 +68,27 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section tone="tide" id="reviews" title="Reviews">
+      <Section
+        id="concepts"
+        tone="tide"
+        eyebrow="Concept images"
+        title="Where a cabin on wheels can go"
+        intro={
+          <p>
+            Thirty concept images, made to show the idea of a small cabin on a trailer in Philippine settings. The cabin
+            designs vary from picture to picture: none of them is the Sthenara cabin or a Sthenara site. Real photos replace
+            them once the first site opens.
+          </p>
+        }
+      >
+        <ConceptGallery />
+      </Section>
+
+      <Section id="reviews" title="Reviews">
         <Reviews />
       </Section>
 
-      <Section title="What the name means">
+      <Section tone="tide" title="What the name means">
         <p className="max-w-2xl text-lg">
           <FactText fact={site.brand.nameMeaning} />
         </p>

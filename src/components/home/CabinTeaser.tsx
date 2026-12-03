@@ -1,49 +1,39 @@
-import { site } from "@/content/site";
-import { Button } from "@/components/ui/Button";
+import Link from "next/link";
+import { cabinTypes } from "@/content/cabins";
+import { CabinTypeCard } from "@/components/cabin/CabinTypeCard";
 import { Section } from "@/components/ui/Section";
-import { PhotoSlot } from "@/components/ui/Slots";
-import { FactText } from "@/components/ui/ToConfirm";
 
-/** Short look at the cabin; the full spec lives on /the-cabin. */
+/**
+ * The cabins on the home page (3 Dec 2026): the five types as on /the-cabin, all built on road trailers and
+ * towed by truck, each card linking to its own page. Values are samples (src/content/cabins.ts).
+ */
 export function CabinTeaser() {
-  const c = site.cabin;
   return (
-    <Section id="the-cabin" title="The cabin">
-      <div className="grid gap-8 md:grid-cols-2 md:items-center">
-        <PhotoSlot
-          label="inside the cabin, bed and window"
-          ratio="4/3"
-          image="interior"
-          sizes="(min-width: 1152px) 552px, (min-width: 768px) 50vw, 100vw"
-        />
-        <div className="flex flex-col items-start gap-5">
-          <dl className="w-full divide-y divide-slate/25 border-y border-slate/25">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
-              <dt className="font-semibold">Sleeps</dt>
-              <dd>
-                <FactText fact={c.sleeps} />
-              </dd>
-            </div>
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
-              <dt className="font-semibold">Floor area</dt>
-              <dd>
-                <FactText fact={c.areaSqm} format={(n) => `${n} m²`} />
-              </dd>
-            </div>
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
-              <dt className="font-semibold">Beds</dt>
-              <dd>
-                <FactText fact={c.beds} />
-              </dd>
-            </div>
-          </dl>
-          <p>
-            <FactText fact={c.towable} />
-          </p>
-          <Button href="/the-cabin" variant="secondary">
-            See the cabin
-          </Button>
-        </div>
+    <Section
+      id="the-cabin"
+      eyebrow="Our cabins"
+      title="Five cabins, all on wheels"
+      intro={
+        <p>
+          Every Sthenara cabin is built on its own road trailer and towed to the site by a pickup or light truck. Pick
+          the one that fits your trip.
+        </p>
+      }
+    >
+      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal="stagger">
+        {cabinTypes.map((c) => (
+          <li key={c.slug}>
+            <CabinTypeCard cabin={c} />
+          </li>
+        ))}
+      </ul>
+      <div className="mt-8">
+        <Link
+          href="/the-cabin"
+          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-basalt px-5 font-semibold text-basalt transition-colors hover:bg-tide"
+        >
+          Compare all cabins <span aria-hidden="true">&rarr;</span>
+        </Link>
       </div>
     </Section>
   );

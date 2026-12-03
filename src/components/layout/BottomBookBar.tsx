@@ -12,7 +12,18 @@ import { ShortTerms } from "@/components/locations/ShortTerms";
  * the footer. Just above it (not sticky) sit the short terms: deposit, rebooking, weather.
  * Render it as the last child of the page content.
  */
-export function BottomBookBar({ siteName, slug, fromRate }: { siteName: ReactNode; slug: string; fromRate: Fact<number> }) {
+export function BottomBookBar({
+  siteName,
+  slug,
+  fromRate,
+  planned = false,
+}: {
+  siteName: ReactNode;
+  slug: string;
+  fromRate: Fact<number>;
+  /** A planned area: no booking yet, so the button asks about the area instead. */
+  planned?: boolean;
+}) {
   return (
     <>
       <ShortTerms variant="block" />
@@ -27,10 +38,12 @@ export function BottomBookBar({ siteName, slug, fromRate }: { siteName: ReactNod
           </p>
         </div>
         <Link
-          href={`/book?site=${slug}`}
-          className="inline-flex min-h-11 shrink-0 items-center rounded-md bg-lagoon px-5 font-semibold text-white"
+          href={planned ? "/book" : `/book?site=${slug}`}
+          className={`inline-flex min-h-11 shrink-0 items-center rounded-md px-5 font-semibold ${
+            planned ? "border border-lagoon text-lagoon" : "bg-lagoon text-white"
+          }`}
         >
-          Book
+          {planned ? "Ask about this area" : "Book"}
         </Link>
       </div>
     </>

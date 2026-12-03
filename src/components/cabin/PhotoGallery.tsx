@@ -2,18 +2,22 @@
 
 import { useState, type KeyboardEvent, type ReactNode } from "react";
 
-export type GallerySlide = { label: string; node: ReactNode };
+export type GallerySlide = {
+  label: string;
+  node: ReactNode;
+};
 
 const pad = (n: number) => String(n).padStart(2, "0");
-const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-const outlineButton =
-  "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-lagoon px-4 font-medium text-lagoon hover:bg-tide";
+const arrow =
+  "absolute top-1/2 z-10 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-shell/90 text-2xl text-basalt shadow-lg shadow-basalt/30 backdrop-blur transition-colors hover:bg-white";
 
 /**
- * One photo at a time with a position counter ("01 / 04"), Previous and Next buttons,
- * and a button per photo (benchmark "Visual design" slideshow). Arrow keys, Home and
- * End move between photos while focus is inside the gallery; the counter is announced.
+ * One large photo at a time (3 Dec 2026 layout): full width, with Previous and Next arrows
+ * on the photo, a "03 / 04" counter in one corner and a dot per photo in the other to jump
+ * straight to it. Everything sits on the one image; no thumbnail row, no duplicate buttons.
+ * Arrow keys, Home and End move between photos while focus is inside the gallery; the
+ * counter is announced.
  * Every slide stays in the page (hidden when not shown), so each keeps its own caption.
  */
 export function PhotoGallery({ slides, label }: { slides: GallerySlide[]; label: string }) {
@@ -39,14 +43,8 @@ export function PhotoGallery({ slides, label }: { slides: GallerySlide[]; label:
   };
 
   return (
-    <div
-      role="region"
-      aria-roledescription="carousel"
-      aria-label={label}
-      onKeyDown={onKeyDown}
-      className="grid min-w-0 gap-5 lg:grid-cols-[28rem_minmax(0,1fr)] lg:items-start lg:gap-8"
-    >
-      <div className="w-full min-w-0 max-w-md">
+    <div role="region" aria-roledescription="carousel" aria-label={label} onKeyDown={onKeyDown} className="min-w-0">
+      <div className="relative">
         {slides.map((slide, k) => (
           <div
             key={slide.label}
@@ -54,14 +52,17 @@ export function PhotoGallery({ slides, label }: { slides: GallerySlide[]; label:
             aria-roledescription="slide"
             aria-label={`${k + 1} of ${count}: ${slide.label}`}
             hidden={k !== index}
+            className="fade-up"
           >
             {slide.node}
           </div>
         ))}
-      </div>
 
-      <div className="flex min-w-0 flex-col gap-4">
-        <p aria-live="polite" aria-atomic="true" className="font-serif text-3xl tabular-nums">
+        <p
+          aria-live="polite"
+          aria-atomic="true"
+          className="absolute left-3 top-3 z-10 rounded-full bg-basalt/80 px-3 py-1 font-serif text-lg tabular-nums text-shell"
+        >
           <span aria-hidden="true">
             {pad(index + 1)} / {pad(count)}
           </span>
@@ -69,36 +70,36 @@ export function PhotoGallery({ slides, label }: { slides: GallerySlide[]; label:
             Photo {index + 1} of {count}: {slides[index].label}
           </span>
         </p>
-        <div className="flex flex-wrap gap-3">
-          <button type="button" onClick={() => step(-1)} aria-label="Previous photo" className={outlineButton}>
-            <span aria-hidden="true">&larr;</span> Previous
-          </button>
-          <button type="button" onClick={() => step(1)} aria-label="Next photo" className={outlineButton}>
-            Next <span aria-hidden="true">&rarr;</span>
-          </button>
-        </div>
-        <ul className="flex flex-wrap gap-2" aria-label="All photos">
+
+        <button type="button" onClick={() => step(-1)} aria-label="Previous photo" className={`${arrow} left-3`}>
+          <span aria-hidden="true">&larr;</span>
+        </button>
+        <button type="button" onClick={() => step(1)} aria-label="Next photo" className={`${arrow} right-3`}>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+        {/* Jump to a photo: one dot per photo, each a 44 px tap target. */}
+        <ul className="absolute right-2 top-2 z-10 flex rounded-full bg-basalt/70" aria-label="All photos">
           {slides.map((slide, k) => (
             <li key={slide.label}>
               <button
                 type="button"
                 onClick={() => go(k)}
                 aria-current={k === index ? "true" : undefined}
-                className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-left text-sm ${
-                  k === index
-                    ? "border-basalt bg-basalt text-shell"
-                    : "border-slate/40 bg-white text-basalt hover:bg-tide"
-                }`}
+                aria-label={`Show photo ${k + 1}: ${slide.label}`}
+                className="group inline-flex h-11 w-9 items-center justify-center"
               >
-                <span className="tabular-nums" aria-hidden="true">
-                  {pad(k + 1)}
-                </span>
-                {capitalize(slide.label)}
+                <span
+                  aria-hidden="true"
+                  className={`block h-2.5 rounded-full transition-all ${
+                    k === index ? "w-6 bg-shell" : "w-2.5 bg-shell/50 group-hover:bg-shell/80"
+                  }`}
+                />
               </button>
             </li>
           ))}
         </ul>
       </div>
+
     </div>
   );
 }

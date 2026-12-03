@@ -16,9 +16,9 @@ export function Benefits() {
         <ToConfirm item={fact} />
       ) : (
         <>
-          <ul className="grid gap-4 sm:grid-cols-3">
+          <ul className="grid gap-4 sm:grid-cols-3" data-reveal="stagger">
             {items.map((b) => (
-              <li key={b.title} className="rounded-lg border border-slate/30 bg-white p-5">
+              <li key={b.title} className="lift rounded-lg border border-slate/30 bg-white p-5">
                 <h3 className="text-xl">{b.title}</h3>
                 <p className="mt-2">{b.text}</p>
               </li>

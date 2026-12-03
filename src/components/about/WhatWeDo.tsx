@@ -9,19 +9,19 @@ import { FactText } from "@/components/ui/ToConfirm";
 export function WhatWeDo() {
   return (
     <div className="flex flex-col gap-6">
-      <ul className="grid gap-4 sm:grid-cols-3">
-        <li className="rounded-lg border border-slate/30 bg-white p-5">
+      <ul className="grid gap-4 sm:grid-cols-3" data-reveal="stagger">
+        <li className="lift rounded-lg border border-slate/30 bg-white p-5">
           <h3 className="text-xl">We choose the sites</h3>
           <p className="mt-2">Every site is one we picked ourselves.</p>
           <p className="mt-2 text-sm">
             Whose land the cabins stand on: <FactText fact={site.land} />
           </p>
         </li>
-        <li className="rounded-lg border border-slate/30 bg-white p-5">
+        <li className="lift rounded-lg border border-slate/30 bg-white p-5">
           <h3 className="text-xl">We place the cabins</h3>
           <p className="mt-2">We decide where each cabin stands on a site.</p>
         </li>
-        <li className="rounded-lg border border-slate/30 bg-white p-5">
+        <li className="lift rounded-lg border border-slate/30 bg-white p-5">
           <h3 className="text-xl">We look after you</h3>
           <p className="mt-2">
             Questions before and during your stay come to us. What to expect is on{" "}

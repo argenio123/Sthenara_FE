@@ -39,16 +39,16 @@ export default function HostPage() {
       </Section>
 
       <Section tone="tide" title="What we supply and handle">
-        <ul className="grid gap-4 sm:grid-cols-3">
-          <li className="rounded-lg border border-slate/30 bg-white p-5">
+        <ul className="grid gap-4 sm:grid-cols-3" data-reveal="stagger">
+          <li className="lift rounded-lg border border-slate/30 bg-white p-5">
             <h3 className="text-xl">The cabin</h3>
             <p className="mt-2">We bring a Sthenara cabin on its trailer and set it up on a spot we agree with you.</p>
           </li>
-          <li className="rounded-lg border border-slate/30 bg-white p-5">
+          <li className="lift rounded-lg border border-slate/30 bg-white p-5">
             <h3 className="text-xl">Bookings and guests</h3>
             <p className="mt-2">We answer inquiries, take bookings, and look after guests before and during their stay.</p>
           </li>
-          <li className="rounded-lg border border-slate/30 bg-white p-5">
+          <li className="lift rounded-lg border border-slate/30 bg-white p-5">
             <h3 className="text-xl">Moving it</h3>
             <p className="mt-2">
               <FactText fact={site.cabin.towable} />

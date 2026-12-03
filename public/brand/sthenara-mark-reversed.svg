@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="title desc" fill="#F7F6F2">
-<!-- PROPOSED, 2 Dec 2026. Hand-built geometry; wordmark outlined from Newsreader SemiBold (opsz 36, SIL Open Font License). No fonts or images needed. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44.00 56.00" role="img" aria-labelledby="title desc">
+<!-- PROPOSED, 3 Dec 2026 (hotel crest redesign, replaces the 2 Dec roofline mark; letter S removed from the crest 3 Dec). Hand-built geometry; letters outlined from Cormorant Garamond SemiBold and Figtree SemiBold (SIL Open Font License). No fonts or images needed. -->
 <title id="title">Sthenara</title>
-<desc id="desc">Proposed Sthenara logo (not yet approved by the owner): a roof outline over a sun on the horizon, which also reads as a wheel under a roof.</desc>
-<path d="M24 6L41.5 24H35.56L24 11.94L12.44 24H6.5Z"/><circle cx="24" cy="34.2" r="5.6"/><path d="M6.5 37.8H41.5V42H6.5Z"/>
+<desc id="desc">Proposed Sthenara logo (not yet approved by the owner): a gable-roofed crest, the cabin, with a rising sun and its rays on the horizon above three lines of water or rice terraces.</desc>
+<g fill="#F7F6F2"><path fill-rule="evenodd" d="M1.50 19.00L22.00 1.50L42.50 19.00L42.50 54.50L1.50 54.50ZM3.30 19.83L22.00 3.87L40.70 19.83L40.70 52.70L3.30 52.70Z"/><path fill-rule="evenodd" d="M4.70 20.47L22.00 5.71L39.30 20.47L39.30 51.30L4.70 51.30ZM5.30 20.75L22.00 6.50L38.70 20.75L38.70 50.70L5.30 50.70Z"/><path d="M5.40 20.60L38.60 20.60L38.60 21.20L5.40 21.20Z"/><path fill="#F0A93B" d="M14.80 39.50A7.20 7.20 0 0 1 29.20 39.50Z"/><path d="M6.50 39.50L37.50 39.50L37.50 40.80L6.50 40.80ZM10.50 42.90L33.50 42.90L33.50 43.70L10.50 43.70ZM14.50 46.30L29.50 46.30L29.50 47.10L14.50 47.10Z"/><path fill="#F0A93B" d="M31.00 37.52L33.89 36.75L33.68 35.94L30.78 36.71ZM29.32 33.91L31.62 31.98L31.08 31.34L28.78 33.26ZM26.27 31.34L27.54 28.62L26.78 28.27L25.51 30.98ZM22.42 30.30L22.42 26.10L21.58 26.10L21.58 30.30ZM18.49 30.98L17.22 28.27L16.46 28.62L17.73 31.34ZM15.22 33.26L12.92 31.34L12.38 31.98L14.68 33.91ZM13.22 36.71L10.32 35.94L10.11 36.75L13.00 37.52Z"/></g>
 </svg>

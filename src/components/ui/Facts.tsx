@@ -27,7 +27,7 @@ export function StatLine({ cabins, from, sleeps }: { cabins: Fact<number>; from:
 /** One band of short facts under a hero: 2 columns on phone, 4 on desktop. */
 export function FactStrip({ items }: { items: Row[] }) {
   return (
-    <dl className="grid grid-cols-2 gap-4 rounded-lg bg-tide p-5 md:grid-cols-4">
+    <dl className="grid grid-cols-2 gap-4 rounded-lg bg-tide p-5 md:grid-cols-4" data-reveal="stagger">
       {items.map((it) => (
         <div key={it.label}>
           <dt className="label-caps text-terrace">{it.label}</dt>
@@ -43,9 +43,9 @@ export function FactStrip({ items }: { items: Row[] }) {
 /** "What's included": short labels, no icon set. */
 export function IncludedRow({ items }: { items: { label: string; fact: Fact<string> }[] }) {
   return (
-    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4" data-reveal="stagger">
       {items.map((it) => (
-        <li key={it.label} className="rounded-lg border border-slate/30 bg-white p-4">
+        <li key={it.label} className="lift rounded-lg border border-slate/30 bg-white p-4">
           <p className="label-caps text-terrace">{it.label}</p>
           <p className="mt-1">
             <FactText fact={it.fact} />
@@ -80,9 +80,9 @@ export function SpecTable({ rows, caption }: { rows: Row[]; caption?: string }) 
 /** Numbered steps (how a stay works, arriving). */
 export function Steps({ steps }: { steps: { title: string; text: ReactNode }[] }) {
   return (
-    <ol className="grid gap-4 md:grid-cols-3">
+    <ol className="grid gap-4 md:grid-cols-3" data-reveal="stagger">
       {steps.map((s, i) => (
-        <li key={s.title} className="rounded-lg border border-slate/30 bg-white p-5">
+        <li key={s.title} className="lift rounded-lg border border-slate/30 bg-white p-5">
           <p className="font-serif text-3xl text-lagoon" aria-hidden="true">
             {i + 1}
           </p>
