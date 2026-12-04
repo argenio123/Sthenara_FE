@@ -6,6 +6,7 @@ export function BeforeYouGoLink() {
   return (
     <Section
       id="before-you-go"
+      tone="tide"
       title="Before you go"
       intro="Check-in and check-out times, the deposit, rebooking, bad weather, and what to pack, all on one page."
     >

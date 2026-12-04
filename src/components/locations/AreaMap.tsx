@@ -4,6 +4,8 @@ import "leaflet/dist/leaflet.css";
 import { useEffect, useRef, useState } from "react";
 import type { Circle, LeafletMap, Marker, TileLayer } from "leaflet";
 import type { Area } from "@/content/areas";
+import { mapProvider, type TileSpec } from "@/lib/mapProvider";
+import { attachModifierWheelZoom } from "./mapZoom";
 
 /**
  * A real map (Leaflet 2, 3 Dec 2026; written in the owner's snippet style: `new LeafletMap`, `new TileLayer`,
@@ -23,18 +25,20 @@ import type { Area } from "@/content/areas";
  *   view so ten cards do not load ten maps at once.
  * Motion is skipped for visitors who ask for reduced motion (the map jumps instead of flying).
  *
- * Tile terms: OpenStreetMap, Esri and OpenTopoMap tiles are fine for the draft but limit heavy commercial
- * traffic. Before launch, move to a provider with a key (e.g. MapTiler or Stadia Maps), keeping the credits
- * (decision 18). Leaflet 2 is a beta (2.0.0-beta.5).
+ * Tiles come from the provider chosen by NEXT_PUBLIC_MAP_PROVIDER and NEXT_PUBLIC_MAP_KEY (src/lib/mapProvider.ts,
+ * decision 18): OpenStreetMap, Esri and OpenTopoMap by default (free, fine for the draft, not for heavy commercial
+ * traffic), or Stadia Maps or MapTiler with a key. Leaflet 2 is a beta (2.0.0-beta.5).
  */
-const OSM_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
-const OSM_CREDIT = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
-const SAT_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
-const SAT_LABELS_URL =
-  "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}";
-const SAT_CREDIT = "Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community";
-const TOPO_URL = "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png";
-const TOPO_CREDIT = `${OSM_CREDIT}, SRTM | Style &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)`;
+if (mapProvider.warning && typeof window !== "undefined") console.warn(`[map] ${mapProvider.warning}`);
+
+/** One Leaflet tile layer from a provider spec ({r} becomes "@2x" on retina screens). */
+function tileLayer(L: typeof import("leaflet"), t: Omit<TileSpec, "overlay">): TileLayer {
+  return new L.TileLayer(t.url, {
+    attribution: t.attribution,
+    maxZoom: t.maxZoom,
+    ...(t.subdomains ? { subdomains: t.subdomains } : {}),
+  });
+}
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
@@ -106,6 +110,7 @@ export function AreaMap({ areas, mode = "overview", focus, selected, onSelect, l
   useEffect(() => {
     if (!visible) return;
     let cancelled = false;
+    let detachZoom: (() => void) | undefined;
     const store = layers.current;
     (async () => {
       const L = await import("leaflet");
@@ -120,24 +125,28 @@ export function AreaMap({ areas, mode = "overview", focus, selected, onSelect, l
         zoomSnap: 0.5,
         zoomControl: !mini,
         dragging: !mini,
-        touchZoom: !mini,
+        pinchZoom: !mini, // Leaflet 2 name for touchZoom (deprecated, removed in later versions)
         doubleClickZoom: !mini,
         boxZoom: !mini,
         keyboard: !mini,
       }).setView([12.3, 122.5], 5);
 
+      // Small card maps: the map credit stays, without the "Leaflet" prefix, so it fits the inset.
+      if (mini) map.attributionControl?.setPrefix(false);
+
       // Base maps: the street map stays the default.
-      const street: TileLayer = new L.TileLayer(OSM_URL, { attribution: OSM_CREDIT, maxZoom: 19 });
+      const tiles = mapProvider.provider;
+      const street = tileLayer(L, tiles.street);
       street.addTo(map);
       if (!mini) {
-        const satellite = new L.LayerGroup([
-          new L.TileLayer(SAT_URL, { attribution: SAT_CREDIT, maxZoom: 19 }),
-          new L.TileLayer(SAT_LABELS_URL, { maxZoom: 19 }),
-        ]);
-        const terrain = new L.TileLayer(TOPO_URL, { attribution: TOPO_CREDIT, subdomains: "abc", maxZoom: 17 });
+        const { overlay, ...sat } = tiles.satellite;
+        const satellite = new L.LayerGroup(overlay ? [tileLayer(L, sat), tileLayer(L, overlay)] : [tileLayer(L, sat)]);
+        const terrain = tileLayer(L, tiles.terrain);
         new L.LayersControl({ Map: street, Satellite: satellite, Terrain: terrain }, undefined, { position: "topright" }).addTo(map);
         new L.ScaleControl({ imperial: false, position: "bottomleft" }).addTo(map);
         new L.FullscreenControl({ position: "topleft" }).addTo(map);
+        // Mouse: Ctrl/⌘ + scroll zooms; a plain scroll still scrolls the page (mapZoom.ts). Keyboard: Leaflet's own.
+        detachZoom = attachModifierWheelZoom(map, el.current);
       }
 
       areas.forEach((a, i) => {
@@ -186,6 +195,7 @@ export function AreaMap({ areas, mode = "overview", focus, selected, onSelect, l
 
     return () => {
       cancelled = true;
+      detachZoom?.();
       mapRef.current?.remove();
       mapRef.current = null;
       store.clear();

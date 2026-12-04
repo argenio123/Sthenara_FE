@@ -42,3 +42,8 @@ next-env.d.ts
 
 # guest inquiries saved by /api/inquiries (personal data; never commit)
 /data/
+
+# end-to-end tests (Playwright): throwaway inquiries, results and reports
+/.e2e/
+/test-results/
+/playwright-report/

@@ -79,6 +79,17 @@ export function Summary({ enquiry: e, siteName, onEdit, onContinue }: Props) {
             <FactText fact={site.policies.deposit} />
           </dd>
         </div>
+        {/* The law (RA 9994, RA 10754), decision 16. The form does not ask who is a senior or PWD, so the total
+            above cannot include it; it comes off when the stay is confirmed. */}
+        <div>
+          <dt className="label-caps text-slate">Senior citizens and PWD</dt>
+          <dd className="mt-1">
+            <FactText fact={site.policies.seniorPwd} />
+            <span className="mt-1 block text-sm text-slate">
+              Not in the total above: tell us in your message, and we take it off when we confirm.
+            </span>
+          </dd>
+        </div>
       </dl>
       <p className="mt-4 text-slate">Sending this does not book or hold your dates; we confirm by message.</p>
 

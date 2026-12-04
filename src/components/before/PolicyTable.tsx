@@ -29,6 +29,7 @@ export function PolicyTable() {
             fact: site.rates.extraGuest,
             format: (v) => `${formatPeso(Number(v))} per head per night`,
           },
+          { label: "Senior citizens and PWD", fact: p.seniorPwd },
           { label: "Pets", fact: p.pets },
           { label: "Smoking", fact: p.smoking },
           { label: "Quiet hours", fact: p.quietHours },

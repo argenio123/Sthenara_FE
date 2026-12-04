@@ -17,7 +17,13 @@ import {
   type InquiryType,
 } from "./enquiry";
 
-export const DEFAULT_INQUIRIES_FILE = path.join(process.cwd(), "data", "inquiries.jsonl");
+/**
+ * Where inquiries are saved: data/inquiries.jsonl, or the file named by INQUIRIES_FILE (the end-to-end tests point it
+ * at a throwaway file, so test inquiries never land among real ones).
+ */
+export const DEFAULT_INQUIRIES_FILE = process.env.INQUIRIES_FILE
+  ? path.resolve(process.env.INQUIRIES_FILE)
+  : path.join(process.cwd(), "data", "inquiries.jsonl");
 
 /** Largest request body the API reads, in characters. */
 export const MAX_BODY_CHARS = 8_000;
@@ -30,11 +36,11 @@ export type InquiryRecord = InquiryPayload & { reference: string; receivedAt: st
 /** No 0/O, 1/I/L, so a guest can read the code out over the phone. */
 const REF_ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
 
-/** "STH-7K2Q" */
-export function makeReference(random: () => number = Math.random): string {
+/** "STH-7K2Q" (reviews use the prefix "REV") */
+export function makeReference(random: () => number = Math.random, prefix: string = "STH"): string {
   let s = "";
   for (let i = 0; i < 4; i++) s += REF_ALPHABET[Math.floor(random() * REF_ALPHABET.length) % REF_ALPHABET.length];
-  return `STH-${s}`;
+  return `${prefix}-${s}`;
 }
 
 type Parsed = { ok: true; inquiry: InquiryPayload } | { ok: false; errors: EnquiryErrors & { type?: string } };
@@ -78,10 +84,15 @@ export function parseInquiry(body: unknown, today: string = todayInManila()): Pa
   };
 }
 
-/** Appends one inquiry as one JSON line, creating the folder if needed. */
-export async function appendInquiry(record: InquiryRecord, file: string = DEFAULT_INQUIRIES_FILE): Promise<void> {
+/** Appends one record as one JSON line, creating the folder if needed. */
+export async function appendJsonLine(record: object, file: string): Promise<void> {
   await mkdir(path.dirname(file), { recursive: true });
   await appendFile(file, JSON.stringify(record) + "\n", "utf8");
+}
+
+/** Appends one inquiry as one JSON line, creating the folder if needed. */
+export async function appendInquiry(record: InquiryRecord, file: string = DEFAULT_INQUIRIES_FILE): Promise<void> {
+  await appendJsonLine(record, file);
 }
 
 /** Naive in-memory limiter: at most `limit` hits per key in any `windowMs`. Resets when the server restarts. */

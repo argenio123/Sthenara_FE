@@ -7,7 +7,7 @@
  *
  * SAMPLES, NOT FACTS (decision 4, cabin spec): names, sizes, weights, beds and rates are planned designs drafted
  * from the concept images, to be replaced by the supplier's figures. The supplier is never named. Images are
- * concept images from the towable gallery and are always captioned as concepts.
+ * model-consistent generated concepts and are always captioned as concepts.
  */
 export type CabinType = {
   slug: string;
@@ -33,7 +33,7 @@ export type CabinType = {
   highlights: string[];
   /** Nightly rate for 2 (sample, decision 5). */
   rate: number;
-  /** Towable concept image ids; the first is the hero. */
+  /** Cabin concept image ids; the first is the hero. */
   images: string[];
   /** Location page slugs (src/content/areas.ts) where this type stands. */
   sites: string[];
@@ -68,6 +68,12 @@ export type FloorPlan = {
   axles: number[];
 };
 
+/**
+ * False while the cabin types above are planned designs (decision 4). Code that must never pass a sample on as a
+ * fact (structured data for search engines) checks this. Set it to true when the supplier's figures replace them.
+ */
+export const cabinTypesConfirmed = false;
+
 /** Hitched-to-a-pickup concept images, used in every "On wheels" section. */
 export const towImages = ["17", "24"] as const;
 
@@ -90,7 +96,7 @@ export const cabinTypes: CabinType[] = [
     cooling: "Aircon",
     highlights: ["Window beside the bed", "Covered deck with a charcoal grill", "Room for 2 floor mattresses", "Our most-placed cabin"],
     rate: 5000,
-    images: ["02", "10", "07", "17"],
+    images: ["gable-01", "gable-02", "gable-03", "gable-04"],
     sites: ["first-site", "itogon-pines", "dahilayan-pasture"],
     plan: {
       zones: [
@@ -122,7 +128,7 @@ export const cabinTypes: CabinType[] = [
     cooling: "Aircon",
     highlights: ["Floor-to-ceiling glass on the view side", "Blackout curtains", "Bench seat at the window", "Best for sunrise and sunset sites"],
     rate: 6000,
-    images: ["11", "01", "16", "26"],
+    images: ["panorama-right-01", "panorama-right-02", "panorama-right-03", "panorama-right-04"],
     sites: ["first-site", "nasugbu-cove", "baler-shore", "el-nido-lagoon"],
     plan: {
       zones: [
@@ -156,7 +162,7 @@ export const cabinTypes: CabinType[] = [
     cooling: "Ceiling fan (cool sites only)",
     highlights: ["Curved roof, round porthole window", "Smallest and lightest: reaches forest and river sites", "Fan instead of aircon, for cool upland sites"],
     rate: 4500,
-    images: ["14", "23", "28"],
+    images: ["barrel-01", "barrel-02", "barrel-03", "barrel-04"],
     sites: ["itogon-pines", "osmena-peak", "bilar-forest", "marilog-highlands"],
     plan: {
       zones: [
@@ -189,7 +195,7 @@ export const cabinTypes: CabinType[] = [
     cooling: "Aircon",
     highlights: ["Glass gable end with a view from the loft", "Ladder to the loft (not for small children alone)", "Dining table for 4", "Our longest frame, on heavy-duty axles"],
     rate: 7000,
-    images: ["05", "24", "27", "29"],
+    images: ["loft-01", "loft-02", "loft-03", "loft-04"],
     sites: ["nasugbu-cove", "el-nido-lagoon", "dahilayan-pasture"],
     plan: {
       zones: [
@@ -224,7 +230,7 @@ export const cabinTypes: CabinType[] = [
     cooling: "Aircon",
     highlights: ["Charred-black timber outside, pale wood inside", "Daybed for a third guest", "Long window at eye level", "Made for exposed coast and headland sites"],
     rate: 5500,
-    images: ["09", "22", "25", "30"],
+    images: ["basalt-01", "basalt-02", "basalt-03", "basalt-04"],
     sites: ["liwliwa-headland", "osmena-peak", "marilog-highlands"],
     plan: {
       zones: [
@@ -242,4 +248,29 @@ export const cabinTypes: CabinType[] = [
 ];
 
 export const getCabinType = (slug: string) => cabinTypes.find((c) => c.slug === slug);
-export const cabinImage = (id: string) => `/images/concept/towable-gallery/towable-${id}.webp`;
+
+export const cabinImageDetails: Record<string, { caption: string; alt: string }> = {
+  "gable-01": { caption: "beside misty rice terraces", alt: "The timber Gable cabin on a two-axle trailer beside misty rice terraces." },
+  "gable-02": { caption: "at sunset in a pineapple field", alt: "The timber Gable cabin on a two-axle trailer in a pineapple field at sunset." },
+  "gable-03": { caption: "among coffee slopes at sunrise", alt: "The timber Gable cabin on a two-axle trailer among misty coffee slopes at sunrise." },
+  "gable-04": { caption: "towed beside rice fields", alt: "The timber Gable cabin on a two-axle trailer hitched to a pickup beside rice fields." },
+  "panorama-right-01": { caption: "facing green highland hills", alt: "The glass-corner Panorama cabin with its tow bar on the solid-wall end, facing green highland hills." },
+  "panorama-right-02": { caption: "above clouds at sunset", alt: "The glass-corner Panorama cabin with its tow bar on the solid-wall end, above clouds at sunset." },
+  "panorama-right-03": { caption: "by a palm-lined beach", alt: "The glass-corner Panorama cabin with its tow bar on the solid-wall end, by a palm-lined tropical beach." },
+  "panorama-right-04": { caption: "in a highland pasture", alt: "The glass-corner Panorama cabin with its tow bar on the solid-wall end, in a green highland pasture." },
+  "barrel-01": { caption: "beside a rocky river", alt: "The curved-roof Barrel cabin with a round porthole on a two-axle trailer beside a rocky river." },
+  "barrel-02": { caption: "at a misty rainforest edge", alt: "The curved-roof Barrel cabin with a round porthole on a two-axle trailer at a misty rainforest edge." },
+  "barrel-03": { caption: "on a calm lakeshore", alt: "The curved-roof Barrel cabin with a round porthole on a two-axle trailer on a calm lakeshore." },
+  "barrel-04": { caption: "in a bamboo grove", alt: "The curved-roof Barrel cabin with a round porthole on a two-axle trailer in a bamboo grove." },
+  "loft-01": { caption: "on a tropical clifftop at dusk", alt: "The tall Loft cabin with a glazed gable and upper loft window on a tropical clifftop at dusk." },
+  "loft-02": { caption: "towed along a farm road", alt: "The tall Loft cabin with a glazed gable hitched to a pickup on a farm road." },
+  "loft-03": { caption: "under a spreading tree", alt: "The tall Loft cabin with a glazed gable and upper loft window under a spreading tree." },
+  "loft-04": { caption: "above a turquoise lagoon", alt: "The tall Loft cabin with a glazed gable and upper loft window above a turquoise lagoon." },
+  "basalt-01": { caption: "beside a sugarcane field", alt: "The black Basalt cabin with a long picture window on a two-axle trailer beside sugarcane." },
+  "basalt-02": { caption: "on a coastal headland at sunset", alt: "The black Basalt cabin with a long picture window on a coastal headland at sunset." },
+  "basalt-03": { caption: "beside rice paddies", alt: "The black Basalt cabin with a long picture window on a two-axle trailer beside rice paddies." },
+  "basalt-04": { caption: "in a misty rainforest clearing", alt: "The black Basalt cabin with a long picture window on a two-axle trailer in a misty rainforest clearing." },
+};
+
+export const cabinImage = (id: string) =>
+  /^\d{2}$/.test(id) ? `/images/concept/towable-gallery/towable-${id}.webp` : `/images/concept/cabins/${id}.webp`;

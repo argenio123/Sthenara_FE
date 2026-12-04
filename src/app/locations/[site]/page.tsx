@@ -1,14 +1,19 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { capitalize, formatPeso } from "@/lib/format";
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import { getLocation, locationPages, site, type Location } from "@/content/site";
 import { towableConcepts } from "@/content/images";
 import { isKnown, isPending, isSample, shownValue } from "@/content/types";
-import { Button } from "@/components/ui/Button";
 import { FactStrip, SpecTable } from "@/components/ui/Facts";
+import { locationDescription } from "@/lib/pageMeta";
 import { Section } from "@/components/ui/Section";
+import { Reviews } from "@/components/reviews/Reviews";
+import { Pager } from "@/components/ui/Pager";
+import { locationNav } from "@/lib/cabinNav";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { locationJsonLd } from "@/lib/structuredData";
 import { MapSlot, PhotoSlot } from "@/components/ui/Slots";
 import { FactText, SampleTag, ToConfirm, showSampleMarks } from "@/components/ui/ToConfirm";
 import { BottomBookBar } from "@/components/layout/BottomBookBar";
@@ -41,16 +46,11 @@ function pageTitle(location: Location): string {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { site: slug } = await params;
   const location = getLocation(slug);
-  if (location && isKnown(location.name)) {
-    return {
-      title: location.name.value,
-      description: `${location.name.value}: the area, how to get there and how to book a Sthenara stay.`,
-    };
-  }
-  return {
-    title: location ? pageTitle(location) : "Location",
-    description: "A Sthenara site in the Philippines: the area, how to get there, what is nearby and how to book a stay.",
-  };
+  if (!location) return { title: "Location" };
+  // Its own description (lib/pageMeta.ts); the share image is opengraph-image.tsx beside this page.
+  const description = locationDescription(location);
+  if (isKnown(location.name)) return { title: location.name.value, description };
+  return { title: pageTitle(location), description };
 }
 
 export default async function LocationPage({ params }: Props) {
@@ -65,6 +65,7 @@ export default async function LocationPage({ params }: Props) {
 
   return (
     <div>
+      <JsonLd data={locationJsonLd(location)} />
       <SiteBar location={location} planned={planned} />
 
       {/* Header elements fade up in turn on load; the photo settles with a slow zoom (globals.css, 3 Dec 2026). */}
@@ -156,6 +157,10 @@ export default async function LocationPage({ params }: Props) {
                 </div>
                 <figcaption className="mt-3 text-sm text-slate">
                   Approximate area. <FactText fact={site.policies.exactLocation} />
+                  <span className="mt-1 block">
+                    To zoom: Ctrl + scroll (⌘ + scroll on a Mac), double-click, or the + and − buttons. With the
+                    keyboard, select the map and press + or −; the arrow keys move it.
+                  </span>
                 </figcaption>
               </figure>
             </div>
@@ -243,14 +248,15 @@ export default async function LocationPage({ params }: Props) {
         </div>
       </Section>
 
-      <Section title="The cabin">
-        <p className="max-w-2xl text-lg">What is inside, how many it sleeps, and what it does not have.</p>
-        <div className="mt-6">
-          <Button href="/the-cabin" variant="secondary">
-            See the cabin
-          </Button>
+
+      <Reviews scope={{ site: location.slug }} />
+
+      {/* Previous and next location, in the order of /locations (owner, 4 Dec 2026: in place of "The cabin"). */}
+      <div className="bg-tide">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16" data-reveal>
+          <Pager {...locationNav(location.slug)} label="Previous and next locations" />
         </div>
-      </Section>
+      </div>
 
       <BottomBookBar siteName={<SiteName location={location} />} slug={location.slug} fromRate={location.fromRate} planned={planned} />
     </div>

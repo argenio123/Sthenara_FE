@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { areas, areaBySlug } from "./areas";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { areas, areaBySlug, departureCities, describeRoute, routeFrom, routes } from "./areas";
 import { getLocation, site } from "./site";
 
 describe("areas across the Philippines", () => {
@@ -38,5 +40,50 @@ describe("areas across the Philippines", () => {
         expect("sample" in l[key] && !("value" in l[key])).toBe(true);
       }
     }
+  });
+});
+
+describe("departure cities (From Manila, From Cebu, ...)", () => {
+  it("gives every area at least one route, from a listed city, with no unknown areas", () => {
+    for (const a of areas) expect(routes[a.id]?.length ?? 0).toBeGreaterThan(0);
+    expect(Object.keys(routes).every((id) => areas.some((a) => a.id === id))).toBe(true);
+    for (const list of Object.values(routes)) {
+      expect(new Set(list.map((r) => r.from)).size).toBe(list.length);
+      for (const r of list) {
+        expect(departureCities).toContain(r.from);
+        expect(r.minutes).toBeGreaterThan(0);
+        // A trip ends on the road: at most one flight or ferry, always first.
+        expect(r.legs.slice(1).every((l) => l.by === "car" || l.by === "van")).toBe(true);
+      }
+    }
+  });
+
+  it("lets every city reach at least two areas, and Manila all of them", () => {
+    for (const c of departureCities) expect(areas.filter((a) => routeFrom(a, c)).length).toBeGreaterThanOrEqual(2);
+    expect(areas.every((a) => routeFrom(a, "Manila"))).toBe(true);
+  });
+
+  it("keeps each card's default drive time the same as that city's trip", () => {
+    const city = { Manila: "Manila", "Cebu City": "Cebu", "Davao City": "Davao", "Cagayan de Oro": "Cagayan de Oro" } as const;
+    for (const a of areas) {
+      const c = city[a.from as keyof typeof city];
+      if (!c) continue;
+      const r = routeFrom(a, c);
+      expect(r?.legs).toEqual([{ by: "car", time: a.drive }]);
+    }
+  });
+
+  it("describes a trip in plain words", () => {
+    const osmena = areas.find((a) => a.id === "osmena")!;
+    expect(describeRoute(routeFrom(osmena, "Cebu")!)).toBe("About 3 to 4 hours by car");
+    expect(describeRoute(routeFrom(osmena, "Manila")!)).toBe("Fly to Cebu (about 1.5 hours), then about 3 to 4 hours by car");
+    const bilar = areas.find((a) => a.id === "bilar")!;
+    expect(describeRoute(routeFrom(bilar, "Cebu")!)).toBe("Take the fast ferry to Tagbilaran (about 2 hours), then about 1 to 1.5 hours by car");
+  });
+
+  it("offers the filter on /locations and the home page (one shared explorer)", () => {
+    const ui = readFileSync(path.join(process.cwd(), "src/components/locations/LocationsExplorer.tsx"), "utf8");
+    expect(ui).toContain("Travelling from");
+    expect(ui).toContain(`label="Region"`);
   });
 });

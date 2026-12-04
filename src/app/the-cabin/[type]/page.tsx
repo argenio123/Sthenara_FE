@@ -1,13 +1,19 @@
-import type { Metadata } from "next";
 import Image from "next/image";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { cabinNav } from "@/lib/cabinNav";
+import { Pager } from "@/components/ui/Pager";
 import { notFound } from "next/navigation";
 import { areas } from "@/content/areas";
-import { cabinImage, cabinTypes, getCabinType, towImages } from "@/content/cabins";
+import { cabinImage, cabinImageDetails, cabinTypes, getCabinType, towImages } from "@/content/cabins";
 import { towableConcepts } from "@/content/images";
 import { formatPeso } from "@/lib/format";
 import { Button } from "@/components/ui/Button";
+import { cabinDescription } from "@/lib/pageMeta";
 import { Section } from "@/components/ui/Section";
+import { Reviews } from "@/components/reviews/Reviews";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { cabinJsonLd } from "@/lib/structuredData";
 import { PhotoGallery } from "@/components/cabin/PhotoGallery";
 import { CabinTypeCard } from "@/components/cabin/CabinTypeCard";
 import { FloorPlan } from "@/components/cabin/FloorPlan";
@@ -27,15 +33,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!c) return { title: "Cabin" };
   return {
     title: `${c.name} cabin`,
-    description: `The ${c.name}: a Sthenara cabin on wheels for ${c.guests}, ${c.areaSqm} m², towed to the site by truck. ${c.tagline}`,
+    // Its own description (lib/pageMeta.ts); the share image is opengraph-image.tsx beside this page.
+    description: cabinDescription(c),
   };
 }
 
 const captionFor = (id: string) => {
+  if (cabinImageDetails[id]) return cabinImageDetails[id].caption;
   const c = towableConcepts.find((t) => t.id === id);
   return c ? c.caption.charAt(0).toLowerCase() + c.caption.slice(1) : "a cabin on a trailer";
 };
-const altFor = (id: string) => towableConcepts.find((t) => t.id === id)?.alt ?? "";
+const altFor = (id: string) => cabinImageDetails[id]?.alt ?? towableConcepts.find((t) => t.id === id)?.alt ?? "";
 
 /**
  * One cabin type (3 Dec 2026), as the top benchmark sites give each unit type its own page: name and the facts
@@ -72,6 +80,7 @@ export default async function CabinTypePage({ params }: Props) {
 
   return (
     <>
+      <JsonLd data={cabinJsonLd(cabin)} />
       {/* Opening: name and the facts guests compare first, then Book. */}
       <section className="bg-shell">
         <div className="fade-up mx-auto max-w-6xl px-4 pt-12 pb-8 sm:px-6 sm:pt-16">
@@ -220,7 +229,9 @@ export default async function CabinTypePage({ params }: Props) {
         </ul>
       </Section>
 
-      <Section title="Other cabins">
+      <Reviews scope={{ cabin: cabin.slug }} />
+
+      <Section tone="tide" title="Other cabins">
         <ul className="grid gap-6 sm:grid-cols-2" data-reveal="stagger">
           {others.map((c) => (
             <li key={c.slug}>
@@ -232,6 +243,7 @@ export default async function CabinTypePage({ params }: Props) {
           Cabin types are planned designs. Sizes, weights, beds and rates are our plan for now and may change once the
           maker&rsquo;s specifications are final.
         </p>
+        <Pager {...cabinNav(cabin.slug)} label="Previous and next cabin types" className="mt-10 border-t border-slate/30 pt-8" />
       </Section>
     </>
   );

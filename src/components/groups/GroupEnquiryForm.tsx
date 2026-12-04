@@ -20,6 +20,7 @@ import { formatNights } from "@/lib/format";
 import { checkOutMin } from "@/components/book/bookForm";
 import { SendInquiry } from "@/components/book/SendInquiry";
 import { useToday } from "@/components/book/useToday";
+import { PrivacyNote } from "@/components/ui/PrivacyNote";
 
 const OPENING = "Hi Sthenara, I'd like to ask about a group stay.";
 const ORDER = ["site", "checkIn", "checkOut", "guests", "name", "contact", "message"] as const;
@@ -314,6 +315,7 @@ export function GroupEnquiryForm() {
         <button type="submit" className={`${mainBtn} w-full sm:w-auto`}>
           Continue
         </button>
+        <PrivacyNote />
       </div>
     </form>
   );

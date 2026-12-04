@@ -29,7 +29,7 @@ export default function LocationsPage() {
         </p>
       }
     >
-      <LocationsExplorer />
+      <LocationsExplorer headingLevel={2} />
     </Section>
   );
 }

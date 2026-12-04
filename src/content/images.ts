@@ -20,7 +20,7 @@ export const conceptImages = {
     height: 1086,
   },
   interior: {
-    src: "/images/concept/interior-window-rain.jpg",
+    src: "/images/concept/interior-window-rain.webp",
     alt: "A made bed in front of a wide window looking out on rice terraces in the rain.",
     width: 1280,
     height: 1600,
@@ -39,13 +39,13 @@ export const conceptImages = {
   },
   /** Regenerated 2 Dec 2026 in Philippine scenery (owner request). A concept image: never caption it as a Sthenara site. */
   towable: {
-    src: "/images/concept/cabin-towable-ph.jpg",
+    src: "/images/concept/cabin-towable-ph.webp",
     alt: "A small timber cabin on a two-axle trailer, hitched to an SUV on a provincial road beside rice fields and coconut palms.",
     width: 1600,
     height: 1600,
   },
   kitchenette: {
-    src: "/images/concept/interior-kitchenette.jpg",
+    src: "/images/concept/interior-kitchenette.webp",
     alt: "A compact kitchenette with a two-burner stove, small fridge and kettle under a window.",
     width: 1280,
     height: 1600,

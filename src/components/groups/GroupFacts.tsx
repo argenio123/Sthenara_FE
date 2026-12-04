@@ -5,6 +5,7 @@ import { site, type GroupPackage } from "@/content/site";
 import { isPending, isSample, shownValue } from "@/content/types";
 import { FactText, SampleTag, ToConfirm } from "@/components/ui/ToConfirm";
 import { formatPeso } from "@/lib/format";
+import { radioKeyDown, radioTabIndex } from "@/lib/radioKeys";
 
 const pendingHidden = process.env.NEXT_PUBLIC_HIDE_PENDING === "1";
 
@@ -43,15 +44,22 @@ export function GroupFacts() {
           {isSample(fact) && <SampleTag decision={fact.decision} />}
         </h3>
         <p className="mt-1 text-sm text-slate">Choose a package to see its numbers.</p>
-        <ul role="radiogroup" aria-label="Group packages" className="mt-3 grid gap-4 sm:grid-cols-2" data-reveal="stagger">
+        <ul
+          role="radiogroup"
+          aria-label="Group packages"
+          onKeyDown={(e) => radioKeyDown(e, index, list.length, setIndex)}
+          className="mt-3 grid gap-4 sm:grid-cols-2"
+          data-reveal="stagger"
+        >
           {list.map((p, i) => {
             const on = i === index;
             return (
-              <li key={p.name}>
+              <li key={p.name} role="none">
                 <button
                   type="button"
                   role="radio"
                   aria-checked={on}
+                  tabIndex={radioTabIndex(i, index)}
                   onClick={() => setIndex(i)}
                   className={`lift relative flex h-full w-full flex-col items-start rounded-lg border-2 p-5 text-left transition-colors ${
                     on ? "border-lagoon bg-tide" : "border-slate/30 bg-white hover:border-lagoon/60"

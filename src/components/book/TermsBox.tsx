@@ -9,6 +9,7 @@ export function TermsBox() {
     { label: "Deposit", fact: p.deposit },
     { label: "Cancellation and rebooking", fact: p.cancellation },
     { label: "Bad weather", fact: p.weather },
+    { label: "Senior citizens and PWD", fact: p.seniorPwd },
   ];
   return (
     <aside aria-labelledby="book-terms" className="rounded-xl border border-slate/25 bg-white p-6">

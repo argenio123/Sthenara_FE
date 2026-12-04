@@ -21,9 +21,9 @@ export function DragScroll({ label, className = "", children }: { label: string;
     const el = ref.current;
     if (!el || e.pointerType !== "mouse" || e.button !== 0) return;
     cancelAnimationFrame(glide.current);
+    // Only note where the press started. Capturing the pointer or switching off clicks here would swallow a plain
+    // click on a card's link (bug fixed 4 Dec 2026): dragging starts in onPointerMove, after a few pixels.
     drag.current = { active: true, startX: e.clientX, startLeft: el.scrollLeft, lastX: e.clientX, lastT: e.timeStamp, velocity: 0, moved: false };
-    el.setPointerCapture(e.pointerId);
-    el.classList.add("is-dragging");
   };
 
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -31,7 +31,12 @@ export function DragScroll({ label, className = "", children }: { label: string;
     const d = drag.current;
     if (!el || !d.active) return;
     const dx = e.clientX - d.startX;
-    if (Math.abs(dx) > 4) d.moved = true;
+    if (!d.moved) {
+      if (Math.abs(dx) <= 4) return; // still a click, not a drag
+      d.moved = true;
+      el.setPointerCapture(e.pointerId);
+      el.classList.add("is-dragging");
+    }
     el.scrollLeft = d.startLeft - dx;
     const dt = Math.max(1, e.timeStamp - d.lastT);
     d.velocity = (e.clientX - d.lastX) / dt; // px per ms
@@ -44,7 +49,8 @@ export function DragScroll({ label, className = "", children }: { label: string;
     const d = drag.current;
     if (!el || !d.active) return;
     d.active = false;
-    el.releasePointerCapture(e.pointerId);
+    if (!d.moved) return; // a plain click: let it reach the card's link
+    if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let v = reduce ? 0 : -d.velocity * 16; // px per frame
     const step = () => {

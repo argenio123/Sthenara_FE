@@ -25,6 +25,7 @@ import {
 import { Handoff } from "./Handoff";
 import { Summary, primaryClass } from "./Summary";
 import { useToday } from "./useToday";
+import { PrivacyNote } from "@/components/ui/PrivacyNote";
 
 type Step = "form" | "summary" | "send";
 
@@ -229,6 +230,7 @@ export function EnquiryForm({ initialSite = pickSite(null, slugs) }: { initialSi
               <button type="submit" className={`${primaryClass} w-full sm:w-auto`}>
                 Continue
               </button>
+              <PrivacyNote />
             </div>
           </form>
         )}

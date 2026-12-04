@@ -154,20 +154,24 @@ export const SEND_ERRORS = {
 } as const;
 
 /** Turns the API's status and JSON body into a reference or one plain sentence. */
-export function readSendResponse(status: number, body: unknown): SendResult {
+export function readSendResponse(
+  status: number,
+  body: unknown,
+  errors: Record<keyof typeof SEND_ERRORS, string> = SEND_ERRORS,
+): SendResult {
   const b = (body && typeof body === "object" ? body : {}) as { ok?: unknown; reference?: unknown; errors?: unknown };
   if (status >= 200 && status < 300 && b.ok === true && typeof b.reference === "string") {
     return { ok: true, reference: b.reference };
   }
-  if (status === 429) return { ok: false, error: SEND_ERRORS.tooMany };
+  if (status === 429) return { ok: false, error: errors.tooMany };
   if (status === 400 || status === 413) {
     const first =
       b.errors && typeof b.errors === "object"
         ? Object.values(b.errors as Record<string, unknown>).find((v) => typeof v === "string")
         : undefined;
-    return { ok: false, error: typeof first === "string" ? `${SEND_ERRORS.invalid} ${first}` : SEND_ERRORS.invalid };
+    return { ok: false, error: typeof first === "string" ? `${errors.invalid} ${first}` : errors.invalid };
   }
-  return { ok: false, error: SEND_ERRORS.server };
+  return { ok: false, error: errors.server };
 }
 
 /** Posts the inquiry. Never throws: a failure comes back as a plain sentence. */

@@ -378,6 +378,14 @@ export const site = {
     ) as Fact<{ name: string; rule: string }[]>,
   },
   policies: {
+    /**
+     * The law, not a sample (decision 16, 4 Dec 2026): RA 9994 (Expanded Senior Citizens Act) and RA 10754 (PWD
+     * benefits) give a 20% discount and VAT exemption on lodging for the holder's own use. Shown on /book (check step
+     * and terms box) and /before-you-go.
+     */
+    seniorPwd: known(
+      "Senior citizens and persons with disability get 20% off their own share of the stay, with no VAT on it (RA 9994 and RA 10754). Show your senior citizen or PWD ID at check-in.",
+    ) as Fact<string>,
     checkIn: sample("2 PM", "check-in time", 7) as Fact<string>,
     checkOut: sample("11 AM", "check-out time", 7) as Fact<string>,
     deposit: sample("50% to confirm your dates, by GCash or bank transfer", "deposit amount and how to pay it", 7) as Fact<string>,
@@ -387,6 +395,12 @@ export const site = {
     payment: sample("GCash or bank transfer", "payment methods", 6) as Fact<string>,
     exactLocation: sample("We send the exact spot and directions 3 days before your stay.", "whether the exact location is shown before booking", 8) as Fact<string>,
     moves: sample("A cabin stays at a site for at least a season. If yours will move before your stay, we tell you by message.", "how often cabins move and how guests are told", 9) as Fact<string>,
+    /** How reviews are checked and shown (4 Dec 2026, decision 7, house policies). Published reviews live in content/reviews.ts. */
+    reviews: sample(
+      "Only guests who stayed can write a review. We check each one against a booking, then show it whether it is good or bad. We never edit reviews or pay for them, and we may reply.",
+      "how reviews are checked and shown",
+      7,
+    ) as Fact<string>,
     arrival: sample("Self check-in: we send you a door code on the day.", "how arrival works: self check-in or a host on site", 7) as Fact<string>,
     minStay: sample("1 night on weekdays, 2 nights on weekends and holidays", "minimum stay", 7) as Fact<string>,
     children: sample("Children welcome; a floor mattress for up to 2 extra guests, ₱500 each per night", "children and extra bedding", 7) as Fact<string>,

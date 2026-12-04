@@ -11,6 +11,7 @@ export function CabinTeaser() {
   return (
     <Section
       id="the-cabin"
+      tone="tide"
       eyebrow="Our cabins"
       title="Five cabins, all on wheels"
       intro={

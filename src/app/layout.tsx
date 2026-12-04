@@ -1,18 +1,27 @@
 import type { Metadata } from "next";
-import { Figtree, Newsreader } from "next/font/google";
+import { Cormorant_Garamond, Figtree, Newsreader } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SiteReveal } from "@/components/layout/SiteReveal";
 import { CopyGuard } from "@/components/layout/CopyGuard";
 import { DEVICE_PROFILE_SCRIPT, REVEAL_BOOT_SCRIPT } from "@/components/layout/boot-scripts";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { site } from "@/content/site";
+import { SITE_URL as siteUrl } from "@/lib/siteUrl";
+import { ORGANIZATION_ID } from "@/lib/structuredData";
 import "./globals.css";
 
 const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", display: "swap" });
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree", display: "swap" });
+/** The logo's typeface (STHENARA wordmark), for display headlines in the logo's style (home Statement). */
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
 
-/** Set NEXT_PUBLIC_SITE_URL to the live origin at launch. */
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -29,6 +38,7 @@ export const metadata: Metadata = {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": ORGANIZATION_ID,
   name: site.brand.name,
   url: siteUrl,
 };
@@ -37,7 +47,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${figtree.variable}`}
+      className={`${newsreader.variable} ${figtree.variable} ${cormorant.variable}`}
       // data-device and the reveal class are set by the boot scripts before hydration, so the server HTML cannot match.
       suppressHydrationWarning
     >
@@ -46,10 +56,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: REVEAL_BOOT_SCRIPT }} />
       </head>
       <body className="flex min-h-dvh flex-col antialiased">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c") }}
-        />
+        <JsonLd data={organizationJsonLd} />
         <Header />
         <main id="main" className="flex-1">
           {children}

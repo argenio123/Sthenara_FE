@@ -5,6 +5,7 @@ import { flushSync } from "react-dom";
 import { Field, inputClass } from "@/components/ui/Field";
 import { Handoff } from "@/components/book/Handoff";
 import { secondaryClass } from "@/components/book/Summary";
+import { PrivacyNote } from "@/components/ui/PrivacyNote";
 
 type Values = { name: string; contact: string; where: string; about: string };
 type Key = keyof Values;
@@ -111,7 +112,7 @@ export function HostInquiryForm() {
         <button type="submit" className={secondaryClass}>
           Continue
         </button>
-        <p className="mt-3 text-sm text-slate">Your details stay on this page until you choose how to send them.</p>
+        <PrivacyNote mode="local" />
       </div>
     </form>
   );

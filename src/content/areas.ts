@@ -55,7 +55,7 @@ export const areas: Area[] = [
     weather: "Cool mornings, 18–28°C", near: "Near Tanay, Rizal",
   },
   {
-    n: 2, id: "itogon", name: "Itogon Pines", province: "Benguet", region: "Luzon", from: "Manila", drive: "5 to 6 hours",
+    n: 2, id: "itogon", name: "Itogon Pines", province: "Benguet", region: "Luzon", from: "Manila", drive: "6 to 7 hours",
     sentence: "Pine forest in the Cordillera, cool all year, a short drive past Baguio.",
     lat: 16.36, lng: 120.68, radius: 7000, image: "19", status: "planned", slug: "itogon-pines",
     weather: "Cool all year, about 14–24°C", near: "Near Itogon, Benguet",
@@ -67,43 +67,43 @@ export const areas: Area[] = [
     weather: "Warm and breezy, about 24–32°C", near: "Near Nasugbu, Batangas",
   },
   {
-    n: 4, id: "liwliwa", name: "Liwliwa Headland", province: "Zambales", region: "Luzon", from: "Manila", drive: "4 hours",
+    n: 4, id: "liwliwa", name: "Liwliwa Headland", province: "Zambales", region: "Luzon", from: "Manila", drive: "4 to 5 hours",
     sentence: "Surf beach and headlands on the Zambales coast, west of the Pampanga plains.",
     lat: 15.09, lng: 120.05, radius: 7000, image: "22", status: "planned", slug: "liwliwa-headland",
     weather: "Hot and dry from December to May, about 24–33°C", near: "Near San Felipe, Zambales",
   },
   {
-    n: 5, id: "baler", name: "Baler Shore", province: "Aurora", region: "Luzon", from: "Manila", drive: "5 to 6 hours",
+    n: 5, id: "baler", name: "Baler Shore", province: "Aurora", region: "Luzon", from: "Manila", drive: "5 to 7 hours",
     sentence: "A palm-lined Pacific shore below the Sierra Madre.",
     lat: 15.76, lng: 121.56, radius: 7000, image: "16", status: "planned", slug: "baler-shore",
     weather: "Warm, with rain most of the year, about 23–32°C", near: "Near Baler, Aurora",
   },
   {
-    n: 6, id: "el-nido", name: "El Nido Lagoon", province: "Palawan", region: "Luzon", from: "Puerto Princesa", drive: "5 hours",
+    n: 6, id: "el-nido", name: "El Nido Lagoon", province: "Palawan", region: "Luzon", from: "Puerto Princesa", drive: "5 to 6 hours",
     sentence: "Limestone cliffs and turquoise water in northern Palawan.",
     lat: 11.2, lng: 119.41, radius: 8000, image: "29", status: "planned", slug: "el-nido-lagoon",
     weather: "Warm all year, about 25–32°C", near: "Near El Nido, Palawan",
   },
   {
-    n: 7, id: "osmena", name: "Osmeña Peak Highlands", province: "Cebu", region: "Visayas", from: "Cebu City", drive: "3 hours",
+    n: 7, id: "osmena", name: "Osmeña Peak Highlands", province: "Cebu", region: "Visayas", from: "Cebu City", drive: "3 to 4 hours",
     sentence: "Grassy highland peaks in southern Cebu, with sunsets over the Tañon Strait.",
     lat: 9.83, lng: 123.46, radius: 6000, image: "13", status: "planned", slug: "osmena-peak",
     weather: "Cooler than the coast, about 18–27°C", near: "Near Dalaguete, Cebu",
   },
   {
-    n: 8, id: "bilar", name: "Bilar Forest", province: "Bohol", region: "Visayas", from: "Tagbilaran", drive: "1 hour",
+    n: 8, id: "bilar", name: "Bilar Forest", province: "Bohol", region: "Visayas", from: "Tagbilaran", drive: "1 to 1.5 hours",
     sentence: "Rainforest edge in central Bohol, on the way to the Chocolate Hills.",
     lat: 9.71, lng: 124.1, radius: 6000, image: "23", status: "planned", slug: "bilar-forest",
     weather: "Warm and humid under the trees, about 22–30°C", near: "Near Bilar, Bohol",
   },
   {
-    n: 9, id: "dahilayan", name: "Dahilayan Pasture", province: "Bukidnon", region: "Mindanao", from: "Cagayan de Oro", drive: "1.5 hours",
+    n: 9, id: "dahilayan", name: "Dahilayan Pasture", province: "Bukidnon", region: "Mindanao", from: "Cagayan de Oro", drive: "1.5 to 2 hours",
     sentence: "Open highland pasture below Mount Kitanglad, cool nights all year.",
     lat: 8.22, lng: 124.85, radius: 7000, image: "26", status: "planned", slug: "dahilayan-pasture",
     weather: "Cool nights, about 14–25°C", near: "Near Manolo Fortich, Bukidnon",
   },
   {
-    n: 10, id: "marilog", name: "Marilog Highlands", province: "Davao del Sur", region: "Mindanao", from: "Davao City", drive: "2 hours",
+    n: 10, id: "marilog", name: "Marilog Highlands", province: "Davao del Sur", region: "Mindanao", from: "Davao City", drive: "1.5 to 2.5 hours",
     sentence: "Misty forest in the uplands of Davao City.",
     lat: 7.45, lng: 125.27, radius: 7000, image: "30", status: "planned", slug: "marilog-highlands",
     weather: "Mild and misty, about 17–27°C", near: "Near Marilog, Davao City",
@@ -113,3 +113,74 @@ export const areas: Area[] = [
 export const areaImage = (id: string) => `/images/concept/towable-gallery/towable-${id}.webp`;
 
 export const areaBySlug = (slug: string) => areas.find((a) => a.slug === slug);
+
+/* ---------- Departure cities (4 Dec 2026): the /locations "From Manila, From Cebu…" filter ---------- */
+
+export const departureCities = ["Manila", "Cebu", "Davao", "Cagayan de Oro", "Baguio"] as const;
+export type DepartureCity = (typeof departureCities)[number];
+
+/** One leg of a trip. `time` is read after "about"; flights are flight time only. */
+export type Leg = { by: "car" | "van" | "flight" | "ferry"; to?: string; time: string };
+
+/** How to reach an area from a city, and a rough door-to-door total in minutes (used only to sort, nearest first). */
+export type Route = { from: DepartureCity; legs: Leg[]; minutes: number };
+
+const car = (time: string): Leg => ({ by: "car", time });
+const fly = (to: string, time: string): Leg => ({ by: "flight", to, time });
+
+/**
+ * SAMPLES (decision 2), estimates for normal traffic, cross-checked with the AI council on 4 Dec 2026; where its
+ * members disagreed, the longer figure was kept. Only sensible trips are listed: by road, or one flight or ferry and
+ * then a drive. Totals add about an hour for airports and terminals.
+ */
+export const routes: Record<string, Route[]> = {
+  tanay: [{ from: "Manila", legs: [car("2 hours")], minutes: 120 }],
+  itogon: [
+    { from: "Baguio", legs: [car("45 minutes to 1 hour")], minutes: 55 },
+    { from: "Manila", legs: [car("6 to 7 hours")], minutes: 390 },
+  ],
+  nasugbu: [{ from: "Manila", legs: [car("3 hours")], minutes: 180 }],
+  liwliwa: [
+    { from: "Manila", legs: [car("4 to 5 hours")], minutes: 270 },
+    { from: "Baguio", legs: [car("4 to 5 hours")], minutes: 275 },
+  ],
+  baler: [{ from: "Manila", legs: [car("5 to 7 hours")], minutes: 360 }],
+  "el-nido": [
+    { from: "Manila", legs: [fly("Puerto Princesa", "1.5 hours"), { by: "van", time: "5 to 6 hours" }], minutes: 480 },
+    { from: "Cebu", legs: [fly("Puerto Princesa", "1.5 hours"), { by: "van", time: "5 to 6 hours" }], minutes: 480 },
+  ],
+  osmena: [
+    { from: "Cebu", legs: [car("3 to 4 hours")], minutes: 210 },
+    { from: "Manila", legs: [fly("Cebu", "1.5 hours"), car("3 to 4 hours")], minutes: 360 },
+  ],
+  bilar: [
+    { from: "Cebu", legs: [{ by: "ferry", to: "Tagbilaran", time: "2 hours" }, car("1 to 1.5 hours")], minutes: 255 },
+    { from: "Manila", legs: [fly("Bohol-Panglao", "1.5 hours"), car("1 to 1.5 hours")], minutes: 225 },
+  ],
+  dahilayan: [
+    { from: "Cagayan de Oro", legs: [car("1.5 to 2 hours")], minutes: 105 },
+    { from: "Cebu", legs: [fly("Cagayan de Oro", "1 hour"), car("1.5 to 2.5 hours")], minutes: 240 },
+    { from: "Manila", legs: [fly("Cagayan de Oro", "1.5 hours"), car("1.5 to 2.5 hours")], minutes: 270 },
+    { from: "Davao", legs: [car("5 to 7 hours")], minutes: 360 },
+  ],
+  marilog: [
+    { from: "Davao", legs: [car("1.5 to 2.5 hours")], minutes: 120 },
+    { from: "Cebu", legs: [fly("Davao", "1 hour 15 minutes"), car("1.5 to 2.5 hours")], minutes: 255 },
+    { from: "Manila", legs: [fly("Davao", "2 hours"), car("1.5 to 2.5 hours")], minutes: 300 },
+    { from: "Cagayan de Oro", legs: [car("5 to 7 hours")], minutes: 360 },
+  ],
+};
+
+export const routeFrom = (area: Area, city: DepartureCity): Route | undefined =>
+  routes[area.id]?.find((r) => r.from === city);
+
+/** "About 2 hours by car" · "Fly to Cebu (about 1.5 hours), then about 3 to 4 hours by car" */
+export function describeRoute(route: Route): string {
+  const parts = route.legs.map((l) => {
+    if (l.by === "flight") return `fly to ${l.to} (about ${l.time})`;
+    if (l.by === "ferry") return `take the fast ferry to ${l.to} (about ${l.time})`;
+    return `about ${l.time} by ${l.by}`;
+  });
+  const text = parts.join(", then ");
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
