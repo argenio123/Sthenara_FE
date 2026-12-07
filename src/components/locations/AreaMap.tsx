@@ -175,7 +175,7 @@ export function AreaMap({ areas, mode = "overview", focus, selected, onSelect, l
             .bindPopup(popupHtml(a), { closeButton: true, autoPanPadding: [24, 24] });
           marker.on("click", () => onSelectRef.current?.(a.id));
         } else if (mode === "site") {
-          circle.bindTooltip("Approximate area", { permanent: true, direction: "center", className: "sth-area-label" });
+          circle.bindTooltip("General area", { permanent: true, direction: "center", className: "sth-area-label" });
         }
         store.set(a.id, { circle, marker });
       });

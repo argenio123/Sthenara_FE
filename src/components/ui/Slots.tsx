@@ -60,7 +60,7 @@ type MapDrawing = { src: string; alt: string; width: number; height: number };
 export function MapSlot({ area, id = "map", map, live }: { area: Fact<string>; id?: string; map?: MapDrawing; live?: Area }) {
   return (
     <div id={id} className="rounded-lg border border-slate/40 bg-white p-5">
-      <p className="label-caps text-terrace">Approximate area</p>
+      <p className="label-caps text-terrace">General area</p>
       <p className="mt-2">
         <FactText fact={area} />
       </p>
@@ -68,10 +68,10 @@ export function MapSlot({ area, id = "map", map, live }: { area: Fact<string>; i
         <figure className="mt-4">
           {/* Real map (3 Dec 2026): the area as a shaded circle, never the exact spot. */}
           <div className="h-80 sm:h-[26rem]">
-            <AreaMap areas={[live]} mode="site" label={`Map of the approximate area of ${live.name}. The exact spot is not shown.`} />
+            <AreaMap areas={[live]} mode="site" label={`Map of the general area of ${live.name}. The exact spot is not shown.`} />
           </div>
           <figcaption className="mt-3 text-sm text-slate">
-            Approximate area. <FactText fact={site.policies.exactLocation} />
+            General area only. <FactText fact={site.policies.exactLocation} />
           </figcaption>
         </figure>
       ) : map ? (
@@ -89,7 +89,7 @@ export function MapSlot({ area, id = "map", map, live }: { area: Fact<string>; i
             <span className="absolute bottom-2 left-2 rounded bg-basalt/80 px-2 py-1 text-xs text-shell">Not to scale</span>
           </div>
           <figcaption className="mt-3 text-sm text-slate">
-            Approximate area. <FactText fact={site.policies.exactLocation} />
+            General area only. <FactText fact={site.policies.exactLocation} />
           </figcaption>
         </figure>
       ) : (

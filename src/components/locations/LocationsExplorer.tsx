@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useId, useState, type CSSProperties } from "react";
 import { areaImage, areas, departureCities, describeRoute, regions, routeFrom, type Area, type DepartureCity, type Region } from "@/content/areas";
 import { AreaMap } from "./AreaMap";
 
@@ -70,9 +70,14 @@ function FilterSelect({
  * the sites with a sensible trip from that city (by road, or one flight or ferry and a drive), nearest first, and
  * shows each card's trip from there. One filter bar (owner, 4 Dec) holds both choices as dropdowns; each option counts what it would show.
  */
-/** `max`: show at most this many cards (the home page shows 4 and links to /locations for the rest). */
+/** `max`: show at most this many cards (the home page shows 5 and links to /locations for the rest). */
 /** `headingLevel`: 2 where the cards sit straight under the page's h1 (/locations), else 3. */
-export function LocationsExplorer({ max, headingLevel = 3 }: { max?: number; headingLevel?: 2 | 3 } = {}) {
+/** `featureFirst`: the first card runs the full width (home page). */
+export function LocationsExplorer({
+  max,
+  headingLevel = 3,
+  featureFirst = false,
+}: { max?: number; headingLevel?: 2 | 3; featureFirst?: boolean } = {}) {
   const CardHeading = headingLevel === 2 ? "h2" : "h3";
   const [filter, setFilter] = useState<Filter>("All");
   const [city, setCity] = useState<City>("Any");
@@ -93,7 +98,7 @@ export function LocationsExplorer({ max, headingLevel = 3 }: { max?: number; hea
         where +
         (city === "Any"
           ? "."
-          : ` you can reach from ${city}, nearest first. Times are estimates; flights are flight time only.`);
+          : ` you can reach from ${city}, nearest first. Times are a rough guide. Flight times count time in the air only.`);
 
   return (
     <div className="flex flex-col gap-6">
@@ -142,63 +147,88 @@ export function LocationsExplorer({ max, headingLevel = 3 }: { max?: number; hea
         )}
       </p>
 
+      {/* Cards (re-laid out 7 Dec 2026): status on the photo, a larger map inset, chips and a sliding arrow; the photo
+          wipes open as the card appears. With `featureFirst` (home page) the first card runs the full width with the
+          photo across 7 of 12 columns, so the open site shows large. */}
       <ul className="grid gap-8 md:grid-cols-2" data-reveal="stagger">
-        {shown.map((a) => (
-          <li key={a.id} className="grid">
-            <article className="group relative cursor-pointer has-[a:focus-visible]:outline has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-lagoon lift zoom-img flex flex-col overflow-hidden rounded-xl border border-slate/30 bg-white">
-              <figure className="relative m-0 aspect-[3/2] overflow-hidden bg-tide">
-                <Image
-                  src={areaImage(a.image)}
-                  alt=""
-                  fill
-                  sizes="(min-width: 1152px) 552px, (min-width: 768px) 50vw, 100vw"
-                  className="object-cover"
-                />
-                <figcaption className="absolute bottom-3 left-3 rounded bg-basalt/80 px-2 py-1 text-xs text-shell">
-                  Concept image
-                </figcaption>
-                {/* The site's own map as an inset on the photo (owner, 4 Dec: a map block under the text made the
-                    card too tall): its approximate area, built when the card scrolls into view. */}
-                <div className="absolute bottom-3 right-3 h-28 w-40 overflow-hidden rounded-lg shadow-lg ring-2 ring-white">
-                  <AreaMap
-                    areas={[a]}
-                    mode="mini"
-                    className="min-h-0!"
-                    label={`Map of the approximate area of ${a.name}, ${a.province}. The exact spot is not shown.`}
-                  />
-                  <span className="pointer-events-none absolute left-1 top-1 z-[500] rounded bg-basalt/80 px-1.5 py-0.5 text-[10px] font-semibold text-shell">
-                    Approx. area
-                  </span>
-                </div>
-              </figure>
-              <div className="flex flex-1 flex-col gap-3 p-6">
-                <p className="label-caps text-terrace">
-                  {a.province} &middot; {a.region}
-                </p>
-                <CardHeading className="text-3xl">{a.name}</CardHeading>
-                <TripLine area={a} city={city} />
-                <p>
-                  <span
-                    className={`inline-block rounded-full px-3 py-1 text-sm font-semibold ${
-                      a.status === "open" ? "bg-lagoon text-white" : "border border-slate/50 bg-white text-slate"
-                    }`}
+        {shown.map((a, i) => {
+          const featured = featureFirst && i === 0;
+          const open = a.status === "open";
+          return (
+            <li key={a.id} className={`grid ${featured ? "md:col-span-2" : ""}`}>
+              <article className="group relative cursor-pointer has-[a:focus-visible]:outline has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-lagoon lift zoom-img overflow-hidden rounded-2xl border border-slate/25 bg-white">
+                <div className={`flex h-full flex-col ${featured ? "md:flex-row" : ""}`}>
+                  <figure
+                    className={`img-wipe shine relative m-0 aspect-[3/2] shrink-0 overflow-hidden bg-tide ${featured ? "md:w-7/12" : ""}`}
+                    style={{ "--i": i } as CSSProperties}
                   >
-                    {a.status === "open" ? "Open for inquiries" : "Planned area, not open yet"}
-                  </span>
-                </p>
-                <p className="text-lg text-basalt">{a.sentence}</p>
-                <div className="mt-auto pt-3">
-                  <Link
-                    href={`/locations/${a.slug}`}
-                    className="after:absolute after:inset-0 after:z-10 after:content-[''] focus-visible:outline-none group-hover:bg-tide inline-flex min-h-12 items-center rounded-md border border-lagoon px-5 text-lg font-semibold text-lagoon transition-colors hover:bg-tide"
-                  >
-                    See the site
-                  </Link>
+                    <span className="img-wipe-inner absolute inset-0">
+                      <Image
+                        src={areaImage(a.image)}
+                        alt=""
+                        fill
+                        sizes={
+                          featured
+                            ? "(min-width: 1152px) 650px, (min-width: 768px) 58vw, 100vw"
+                            : "(min-width: 1152px) 552px, (min-width: 768px) 50vw, 100vw"
+                        }
+                        className="object-cover"
+                      />
+                    </span>
+                    <span
+                      className={`absolute left-3 top-3 z-[2] rounded-full px-3 py-1 text-xs font-semibold ${
+                        open ? "bg-lagoon text-white" : "bg-white/95 text-basalt"
+                      }`}
+                    >
+                      {open ? "Open for inquiries" : "Planned area, not open yet"}
+                    </span>
+                    <figcaption className="absolute bottom-3 left-3 z-[2] rounded bg-basalt/80 px-2 py-1 text-xs text-shell">
+                      Concept image
+                    </figcaption>
+                    {/* The site's own map as an inset on the photo (owner, 4 Dec: a map block under the text made the
+                      card too tall): its approximate area, built when the card scrolls into view. */}
+                    <div
+                      className={`absolute bottom-3 right-3 z-[2] overflow-hidden rounded-xl shadow-lg ring-2 ring-white ${
+                        featured ? "h-28 w-40 sm:h-32 sm:w-44" : "h-28 w-40"
+                      }`}
+                    >
+                      <AreaMap
+                        areas={[a]}
+                        mode="mini"
+                        className="min-h-0!"
+                        label={`Map of the general area of ${a.name}, ${a.province}. The exact spot is not shown.`}
+                      />
+                      <span className="pointer-events-none absolute left-1 top-1 z-[500] rounded bg-basalt/80 px-1.5 py-0.5 text-[10px] font-semibold text-shell">
+                        Approx. area
+                      </span>
+                    </div>
+                  </figure>
+                  <div className={`flex flex-1 flex-col gap-3 p-6 ${featured ? "md:justify-center md:p-10" : ""}`}>
+                    <p className="label-caps text-terrace">
+                      {a.province} &middot; {a.region}
+                    </p>
+                    <CardHeading className={featured ? "text-4xl sm:text-5xl" : "text-3xl"}>{a.name}</CardHeading>
+                    <TripLine area={a} city={city} />
+                    <p className={`text-basalt ${featured ? "text-lg" : ""}`}>{a.sentence}</p>
+{/* Footer (7 Dec 2026, owner: a different design, same function): one full-width outline button that fills with
+                        Lagoon when the card is hovered or focused; its link still stretches over the whole card. */}
+                    <div className="mt-auto pt-2">
+                      <Link
+                        href={`/locations/${a.slug}`}
+                        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-lagoon px-5 font-semibold text-lagoon transition-colors duration-300 group-hover:bg-lagoon group-hover:text-white group-focus-within:bg-lagoon group-focus-within:text-white text-lg after:absolute after:inset-0 after:z-10 after:content-[''] focus-visible:outline-none"
+                      >
+                        See the site
+                        <span aria-hidden="true" className="arrow-pill inline-block">
+                          &rarr;
+                        </span>
+                      </Link>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </article>
-          </li>
-        ))}
+              </article>
+            </li>
+          );
+        })}
       </ul>
       {hidden > 0 && (
         <div>

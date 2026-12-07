@@ -5,26 +5,27 @@ import { Button } from "@/components/ui/Button";
 import { FactText } from "@/components/ui/ToConfirm";
 import { ShortTerms } from "./ShortTerms";
 import { SiteName } from "./SiteName";
+import { ShowAfterHero } from "./ShowAfterHero";
+import { TermsMenu } from "./TermsMenu";
 
 const link = "inline-flex min-h-11 items-center font-semibold text-lagoon underline-offset-4 hover:underline";
 
 /**
  * Desktop sticky bar under the header on a location page: site name, map, call (Book is in the header)
  * (01-brand-kit U1, U8; benchmark "Location page": "Sticky bar: name, map, call, Book"),
- * with the short terms (deposit, rebooking, weather) on a second row beside Book.
+ * One slim row (owner, 7 Dec 2026: the terms on a second and third row got in the way): the short terms (deposit,
+ * rebooking, weather) sit behind a "Terms" button that opens a small panel (TermsMenu). It appears only once the
+ * hero is scrolled past (ShowAfterHero), so it never pushes the full-screen hero down.
  * Phones get the BottomBookBar instead.
  */
 /** `planned`: an area that is not open yet; it gets "Ask about this area" (to /book, no site pre-selected). */
 export function SiteBar({ location, planned = false }: { location: Location; planned?: boolean }) {
   const phone = site.contact.phone;
   return (
-    <nav
-      aria-label="This site"
-      className="sticky top-[65px] z-30 hidden border-b border-slate/25 bg-shell/95 backdrop-blur md:block"
-    >
-      <div className="mx-auto max-w-6xl px-6 py-2">
+    <ShowAfterHero label="This site">
+      <div className="mx-auto max-w-6xl px-6 py-1">
         <div className="flex items-center justify-between gap-6">
-          <p className="min-w-0 truncate font-serif text-xl">
+          <p className="min-w-0 truncate font-serif text-lg">
             <SiteName location={location} chipClassName="text-sm" />
           </p>
           <ul className="flex shrink-0 items-center gap-6">
@@ -44,6 +45,11 @@ export function SiteBar({ location, planned = false }: { location: Location; pla
                 <FactText fact={phone} />
               )}
             </li>
+            <li>
+              <TermsMenu>
+                <ShortTerms variant="bar" />
+              </TermsMenu>
+            </li>
             {/* The header already has Book, and the form pre-selects the only bookable site, so an open site
                 shows no second Book here (owner, 3 Dec 2026). A planned area keeps its different action. */}
             {planned && (
@@ -55,10 +61,7 @@ export function SiteBar({ location, planned = false }: { location: Location; pla
             )}
           </ul>
         </div>
-        <div className="mt-1 border-t border-slate/15 pt-1.5">
-          <ShortTerms variant="bar" />
-        </div>
       </div>
-    </nav>
+    </ShowAfterHero>
   );
 }

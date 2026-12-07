@@ -4,24 +4,25 @@ import { FactText } from "@/components/ui/ToConfirm";
 
 const terms = [
   { label: "Deposit", fact: site.policies.deposit },
-  { label: "Rebooking", fact: site.policies.cancellation },
+  { label: "Changing dates", fact: site.policies.cancellation },
   { label: "Weather", fact: site.policies.weather },
 ];
 
 /**
  * The short terms (deposit, rebooking, weather) beside Book on a location page
- * (benchmark card "Policies"; decision 7). `bar` is the compact desktop row in
- * SiteBar; `block` is the phone version that sits just above the BottomBookBar,
+ * (benchmark card "Policies"; decision 7). `bar` is the list inside the "Terms" dropdown of
+ * SiteBar (7 Dec 2026); `block` is the phone version that sits just above the BottomBookBar,
  * with a link to the full terms on /before-you-go#terms.
  */
 export function ShortTerms({ variant }: { variant: "bar" | "block" }) {
   if (variant === "bar") {
+    // Inside the sticky bar's "Terms" dropdown (TermsMenu, 7 Dec 2026): one term per row.
     return (
-      <dl aria-label="Short terms" className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
+      <dl aria-label="Short terms" className="space-y-3 text-sm">
         {terms.map((t) => (
-          <div key={t.label} className="min-w-0">
-            <dt className="inline font-semibold">{t.label}: </dt>
-            <dd className="inline">
+          <div key={t.label}>
+            <dt className="label-caps text-terrace">{t.label}</dt>
+            <dd className="m-0 mt-0.5">
               <FactText fact={t.fact} />
             </dd>
           </div>

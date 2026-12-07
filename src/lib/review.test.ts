@@ -3,6 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { areas } from "@/content/areas";
 import { cabinTypes } from "@/content/cabins";
 import { exampleReviews, reviews, reviewsFor, reviewsOrExamples, summarize, type Review } from "@/content/reviews";
 import { site } from "@/content/site";
@@ -176,5 +177,45 @@ describe("the 30 example reviews (owner, 4 Dec 2026)", () => {
   it("show six at a time on a page, with a button for the rest", () => {
     const ui = readFileSync(path.join(process.cwd(), "src/components/reviews/Reviews.tsx"), "utf8");
     expect(ui).toContain("<ShowMoreList");
+  });
+});
+
+describe("waiting notes on planned areas (owner, 7 Dec 2026)", () => {
+  const planned = areas.filter((a) => a.status === "planned");
+
+  it("are 25 for every planned area, all different, and none for an open site", async () => {
+    const { exampleWaitingNotes, waitingNotesFor } = await import("@/content/waiting");
+    for (const a of planned) {
+      const notes = waitingNotesFor(a.slug);
+      expect(notes).toHaveLength(25);
+      expect(new Set(notes.map((n) => n.text)).size).toBe(25);
+      expect(new Set(notes.map((n) => n.name)).size).toBe(25);
+    }
+    for (const n of exampleWaitingNotes) {
+      expect(planned.some((a) => a.slug === n.site)).toBe(true);
+      expect(n.posted <= TODAY.slice(0, 7)).toBe(true);
+    }
+    expect(new Set(exampleWaitingNotes.map((n) => n.id)).size).toBe(exampleWaitingNotes.length);
+    // Each note has its own AI portrait (owner, 7 Dec 2026).
+    expect(new Set(exampleWaitingNotes.map((n) => n.photo)).size).toBe(exampleWaitingNotes.length);
+    for (const n of exampleWaitingNotes) expect(readFileSync(path.join(process.cwd(), "public", n.photo)).length).toBeGreaterThan(1000);
+  });
+
+  it("are always labelled as examples, not real people", () => {
+    const ui = readFileSync(path.join(process.cwd(), "src/components/reviews/Reviews.tsx"), "utf8");
+    expect(ui).toContain("They are not from real people");
+    expect(ui).toMatch(/Waiting to open<\/span>\s*<ExampleChip \/>/);
+  });
+});
+
+describe("example reviewer photos (owner, 7 Dec 2026)", () => {
+  it("give every example review its own AI portrait file, marked as an AI image on the page", () => {
+    const photos = exampleReviews.map((r) => r.photo);
+    expect(photos.every(Boolean)).toBe(true);
+    expect(new Set(photos).size).toBe(exampleReviews.length);
+    for (const p of photos) expect(readFileSync(path.join(process.cwd(), "public", p!)).length).toBeGreaterThan(1000);
+    const ui = readFileSync(path.join(process.cwd(), "src/components/reviews/Reviews.tsx"), "utf8");
+    expect(ui).toContain("their photos are AI images");
+    expect(ui).toContain('title="AI-generated image"');
   });
 });

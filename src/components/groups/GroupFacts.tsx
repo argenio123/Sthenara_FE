@@ -32,7 +32,7 @@ export function GroupFacts() {
     { label: "Minimum stay", value: chosen.minStay },
     { label: "Site to yourselves", value: chosen.wholeSite },
     { label: "Extra guests", value: chosen.extraGuests },
-    { label: "Cancellation and rebooking", value: chosen.rebooking },
+    { label: "Cancelling and changing dates", value: chosen.rebooking },
     { label: "How far ahead to ask", value: chosen.leadTime },
   ];
 

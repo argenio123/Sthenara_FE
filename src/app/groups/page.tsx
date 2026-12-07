@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Button } from "@/components/ui/Button";
+import { PageHero, heroButton, heroPhoto } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { FactText } from "@/components/ui/ToConfirm";
 import { GroupEnquiryForm } from "@/components/groups/GroupEnquiryForm";
@@ -11,7 +11,7 @@ import { isKnown } from "@/content/types";
 export const metadata: Metadata = {
   title: "Groups",
   description:
-    "Plan a group stay with Sthenara: packages and prices by headcount, how many guests a site holds, how far ahead to ask, whole-site booking, and a short form to ask about dates.",
+    "Plan a group stay with Sthenara: packages and prices by group size, how many guests a site holds, how far ahead to ask, booking the whole site, and a short form to ask about dates.",
 };
 
 /** Direct line for groups (card d=12). A tel: link is built only from a confirmed number, never a sample. */
@@ -31,23 +31,26 @@ function GroupPhone() {
 export default function GroupsPage() {
   return (
     <>
-      <Section
-        as="h1"
+      {/* Hero (7 Dec 2026): a full-width photo with the headline; the figures strip along its bottom was removed (owner, 7 Dec). */}
+      <PageHero
+        variant="full"
         eyebrow="Groups"
-        title="Stay together at one site"
+        title="Your group, one site"
+        photo={heroPhoto("barrel-03")}
         intro={
-          <p>
-            Bring your barkada, your family, or a small team. Tell us your dates and how many of you are coming, and
-            we&apos;ll check what fits.
-          </p>
+          <p>For your barkada, family or team.</p>
         }
       >
-        <Button href="#ask" variant="secondary">
+        <a href="#ask" className={heroButton}>
           Ask about groups
-        </Button>
-      </Section>
+        </a>
+      </PageHero>
 
-      <Section tone="tide" title="Who group stays suit">
+      <Section
+        tone="tide"
+        title="Who group stays are for"
+        intro={<p>Tell us your dates and how many of you are coming, and we&apos;ll check what fits.</p>}
+      >
         <WhoItsFor />
       </Section>
 

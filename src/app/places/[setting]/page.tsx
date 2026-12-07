@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHero, heroPhoto } from "@/components/ui/PageHero";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -25,7 +26,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: `${s.title}: places a cabin on wheels can go`, description: `${s.short} ${s.intro}` };
 }
 
-const lowerFirst = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
 
 /**
  * One setting a cabin on wheels can go (4 Dec 2026), opened from the home page's concept strip: a full-width
@@ -45,33 +45,20 @@ export default async function SettingPage({ params }: Props) {
 
   return (
     <>
-      {/* Opening: full-width photo with the title on a dark gradient. */}
-      <section aria-labelledby="setting-title" className="relative isolate overflow-hidden bg-basalt text-shell">
-        {hero && (
-          <figure className="slow-zoom absolute inset-0 -z-10 m-0">
-            <Image src={areaImage(hero.id)} alt={hero.alt} fill preload sizes="100vw" className="object-cover" />
-            <figcaption className="absolute right-3 top-3 rounded bg-basalt/80 px-2 py-1 text-xs text-shell">
-              Concept image: {lowerFirst(hero.caption)}
-            </figcaption>
-          </figure>
-        )}
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-basalt via-basalt/60 to-basalt/10" />
-        <div className="mx-auto flex min-h-[70svh] max-w-6xl flex-col justify-end gap-4 px-4 pb-12 pt-32 sm:px-6">
-          <p className="fade-up label-caps text-mango">
-            <Link href="/#scenery-title" className="underline-offset-4 hover:underline">
-              Places a cabin on wheels can go
-            </Link>
-          </p>
-          <h1 id="setting-title" className="fade-up text-5xl sm:text-6xl" style={{ animationDelay: "80ms" }}>
-            {s.title}
-          </h1>
-          <p className="fade-up max-w-2xl text-lg text-shell/90" style={{ animationDelay: "160ms" }}>
-            {s.intro}
-          </p>
-        </div>
-      </section>
+      {/* Hero (7 Dec 2026): "full", the full-width photo with the headline bottom-left. */}
+      <PageHero
+        variant="full"
+        id="setting-title"
+        eyebrow={
+          <Link href="/#scenery-title" className="underline-offset-4 hover:underline">
+            Places a cabin on wheels can go
+          </Link>
+        }
+        title={s.title}
+        photo={hero ? heroPhoto(hero.id) : heroPhoto("hero")}
+      />
 
-      <Section title={s.key === "road" ? "How a cabin travels" : `A ${s.title.toLowerCase()} stay`}>
+      <Section title={s.key === "road" ? "How a cabin travels" : `A ${s.title.toLowerCase()} stay`} intro={<p>{s.intro}</p>}>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-reveal="stagger">
           {s.points.map((p) => (
             <li key={p} className="lift flex items-start gap-3 rounded-lg border border-slate/30 bg-white p-5">
@@ -116,7 +103,7 @@ export default async function SettingPage({ params }: Props) {
         </Section>
       )}
 
-      <Section title={s.key === "road" ? "Every cabin travels" : "Cabins that suit it"}>
+      <Section title={s.key === "road" ? "Every cabin travels" : "Cabins that fit this place"}>
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal="stagger">
           {cabins.map((c) => (
             <li key={c.slug}>
@@ -129,7 +116,7 @@ export default async function SettingPage({ params }: Props) {
       <Section
         tone="tide"
         title="Concept images"
-        intro={<p>Made to show the idea. The cabin designs vary; these are not photos of a Sthenara cabin or site.</p>}
+        intro={<p>Made to show the idea. The cabin designs vary. These are not photos of a Sthenara cabin or site.</p>}
       >
         <ul className="columns-2 gap-4 md:columns-3" data-reveal="stagger">
           {images.map((c) => (

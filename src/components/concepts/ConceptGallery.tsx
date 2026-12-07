@@ -6,7 +6,6 @@ import { conceptSettings, towableConcepts, type ConceptSetting } from "@/content
 
 type Filter = "all" | ConceptSetting;
 
-const pad = (n: number) => String(n).padStart(2, "0");
 const settingLabel = Object.fromEntries(conceptSettings.map((s) => [s.key, s.label])) as Record<ConceptSetting, string>;
 
 const chip = (on: boolean) =>
@@ -19,7 +18,7 @@ const navButton =
 
 /**
  * All 30 towable concept images (3 Dec 2026): filter by setting, a masonry grid, and a
- * full-screen viewer with a "07 / 30" counter, Previous / Next, arrow keys and Esc
+ * full-screen viewer with Previous / Next, arrow keys and Esc
  * (native <dialog>, so focus is trapped and returned by the browser).
  * Every tile and the viewer say "Concept": these are not the Sthenara cabin or a site.
  */
@@ -113,10 +112,8 @@ export function ConceptGallery() {
         {current && (
           <div className="flex h-full flex-col">
             <div className="flex items-center justify-between gap-3 px-4 py-3">
-              <p aria-live="polite" aria-atomic="true" className="font-serif text-2xl tabular-nums">
-                <span aria-hidden="true">
-                  {pad((open ?? 0) + 1)} / {pad(count)}
-                </span>
+              {/* No visible "07 / 30" counter (owner, 7 Dec 2026); screen readers still hear which image shows. */}
+              <p aria-live="polite" aria-atomic="true">
                 <span className="sr-only">
                   Image {(open ?? 0) + 1} of {count}: {current.caption}
                 </span>

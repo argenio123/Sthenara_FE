@@ -67,8 +67,8 @@ export function Summary({ enquiry: e, siteName, onEdit, onContinue }: Props) {
                 </li>
               </ul>
               <p className="mt-2 text-sm text-slate">
-                The rate covers 2 guests. Friday and Saturday nights cost the weekend rate, and so do holidays, so we
-                confirm the final total by message.
+                The rate covers 2 guests. Friday, Saturday and holiday nights cost the weekend rate, so we confirm the
+                final total by message.
               </p>
             </dd>
           </div>
@@ -86,12 +86,12 @@ export function Summary({ enquiry: e, siteName, onEdit, onContinue }: Props) {
           <dd className="mt-1">
             <FactText fact={site.policies.seniorPwd} />
             <span className="mt-1 block text-sm text-slate">
-              Not in the total above: tell us in your message, and we take it off when we confirm.
+              This is not in the total above. Tell us in your message, and we take it off when we confirm.
             </span>
           </dd>
         </div>
       </dl>
-      <p className="mt-4 text-slate">Sending this does not book or hold your dates; we confirm by message.</p>
+      <p className="mt-4 text-slate">Sending this does not book or hold your dates. We confirm by message.</p>
 
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
         <button type="button" onClick={onContinue} className={primaryClass}>

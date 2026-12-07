@@ -1,5 +1,7 @@
 import Image from "next/image";
 import type { Metadata } from "next";
+import { PageHero } from "@/components/ui/PageHero";
+import { CabinStatement } from "@/components/cabin/CabinStatement";
 import Link from "next/link";
 import { cabinNav } from "@/lib/cabinNav";
 import { Pager } from "@/components/ui/Pager";
@@ -7,7 +9,7 @@ import { notFound } from "next/navigation";
 import { areas } from "@/content/areas";
 import { cabinImage, cabinImageDetails, cabinTypes, getCabinType, towImages } from "@/content/cabins";
 import { towableConcepts } from "@/content/images";
-import { formatPeso } from "@/lib/format";
+import { capitalize, formatPeso } from "@/lib/format";
 import { Button } from "@/components/ui/Button";
 import { cabinDescription } from "@/lib/pageMeta";
 import { Section } from "@/components/ui/Section";
@@ -16,7 +18,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { cabinJsonLd } from "@/lib/structuredData";
 import { PhotoGallery } from "@/components/cabin/PhotoGallery";
 import { CabinTypeCard } from "@/components/cabin/CabinTypeCard";
-import { FloorPlan } from "@/components/cabin/FloorPlan";
+import { CabinInside } from "@/components/cabin/CabinInside";
 
 type Props = { params: Promise<{ type: string }> };
 
@@ -59,77 +61,71 @@ export default async function CabinTypePage({ params }: Props) {
   const sites = cabin.sites.map((slug) => areas.find((a) => a.slug === slug)).filter((a) => a !== undefined);
   const towId = cabin.slug === "loft" ? towImages[1] : towImages[0];
 
-  const inside = [
-    { label: "Sleeps", value: cabin.sleeps },
-    { label: "Beds", value: cabin.beds },
-    { label: "Floor area", value: `${cabin.areaSqm} m²` },
-    { label: "Bathroom", value: cabin.bathroom },
-    { label: "Kitchen", value: cabin.kitchen },
-    { label: "Cooling", value: cabin.cooling },
-  ];
 
   const wheels = [
     { label: "Trailer", value: `${cabin.lengthM.toFixed(1)} m long, ${cabin.widthM.toFixed(2).replace(/0$/, "")} m wide` },
     { label: "Axles", value: `${cabin.axles} axles, with brakes on every wheel` },
     { label: "Weight when empty", value: `About ${cabin.weightT.toFixed(1)} tonnes` },
     { label: "Towed by", value: cabin.towedBy },
-    { label: "Moved by", value: "A licensed hauler, never the guest" },
-    { label: "Set-up on site", value: "Levelled on four jacks and connected to water and power, in about 2 hours" },
+    { label: "Moved by", value: "A licensed towing team, never the guest" },
+    { label: "Set-up on site", value: "Set level on four jacks and hooked up to water and power, in about 2 hours" },
     { label: "On the road", value: "Trailer registered with the LTO" },
   ];
 
   return (
     <>
       <JsonLd data={cabinJsonLd(cabin)} />
-      {/* Opening: name and the facts guests compare first, then Book. */}
-      <section className="bg-shell">
-        <div className="fade-up mx-auto max-w-6xl px-4 pt-12 pb-8 sm:px-6 sm:pt-16">
-          <p className="label-caps text-terrace">
+      {/* Hero (7 Dec 2026, owner: "like the homepage hero"): the cabin's first photo full width, the words on the left
+          over a dark fade, as on the home page; the name, its one line, the facts guests compare first, and Book.
+          The full gallery follows. */}
+      <PageHero
+        variant="home"
+        eyebrow={
+          <>
             <Link href="/the-cabin#types" className="underline-offset-4 hover:underline">
               Our cabins
             </Link>{" "}
             &middot; On wheels
+          </>
+        }
+        title={`The ${cabin.name}`}
+        photo={{ src: cabinImage(cabin.images[0]), alt: altFor(cabin.images[0]), caption: captionFor(cabin.images[0]) }}
+        intro={<p>{cabin.tagline}</p>}
+      >
+        <p className="text-shell/90">
+          Sleeps {cabin.guests} &middot; {cabin.areaSqm} m² &middot; {cabin.beds}
+        </p>
+        <div className="mt-6 flex flex-wrap items-center gap-4">
+          <Button href="/book">Book</Button>
+          <p className="text-lg">
+            From <span className="font-semibold text-mango">{formatPeso(cabin.rate)}</span> per night for 2
           </p>
-          <h1 className="mt-2 text-4xl sm:text-6xl">The {cabin.name}</h1>
-          <p className="mt-4 max-w-2xl text-lg">{cabin.tagline}</p>
-          <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-lg font-semibold">
-            <span>Sleeps {cabin.guests}</span>
-            <span aria-hidden="true" className="text-slate">
-              &middot;
-            </span>
-            <span>{cabin.areaSqm} m²</span>
-            <span aria-hidden="true" className="text-slate">
-              &middot;
-            </span>
-            <span>{cabin.beds}</span>
-            <span aria-hidden="true" className="text-slate">
-              &middot;
-            </span>
-            <span>
-              {cabin.axles} axles, towed by {cabin.towedBy.startsWith("A light truck") ? "light truck" : "pickup truck"}
-            </span>
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Button href="/book">Book</Button>
-            <p className="text-lg">
-              From <span className="font-semibold">{formatPeso(cabin.rate)}</span> per night for 2
-            </p>
-          </div>
         </div>
-      </section>
+      </PageHero>
 
-      {/* Large gallery, nearly edge to edge. */}
-      <div className="bg-tide px-2 py-10 sm:px-6 sm:py-14" data-reveal>
-        <div className="mx-auto max-w-[1600px]">
+      <CabinStatement cabin={cabin} />
+
+      {/* The gallery across the whole screen (owner, 7 Dec 2026): full width and one screen tall under the header, no
+          frame or margin; on a phone, the photo's own 16:10 shape. When you scroll close to it, the page settles so it fills
+          the screen exactly under the header (.gallery-snap, globals.css). */}
+      <div className="gallery-snap bg-basalt" data-reveal>
+        <div>
           <PhotoGallery
             label={`${cabin.name} cabin photos`}
             slides={cabin.images.map((id) => ({
               label: captionFor(id),
               node: (
-                <figure className="zoom-img relative m-0 aspect-[16/10] max-h-[85svh] w-full overflow-hidden rounded-lg bg-tide">
-                  <Image src={cabinImage(id)} alt={altFor(id)} fill sizes="(min-width: 1648px) 1600px, 100vw" className="object-cover" />
-                  <figcaption className="absolute bottom-2 left-2 right-2 w-fit rounded bg-basalt/80 px-2 py-1 text-xs text-shell">
-                    Concept image: {captionFor(id)}
+                <figure className="relative m-0 aspect-[16/10] w-full overflow-hidden bg-basalt md:aspect-auto md:h-[calc(100svh-65px)]">
+                  {/* Grey loading shimmer under the photo (owner, 7 Dec 2026): seen only until the photo arrives and covers it. */}
+                  <span aria-hidden="true" className="photo-shimmer absolute inset-0" />
+                  <Image src={cabinImage(id)} alt={altFor(id)} fill sizes="100vw" className="object-cover object-[50%_55%]" />
+                  {/* Each photo's short description over its foot (owner, 7 Dec 2026), on a fade so it reads on any picture. */}
+                  <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-basalt/85 via-basalt/45 to-transparent px-4 pb-4 pt-16 text-shell sm:px-8 sm:pb-8 sm:pt-28">
+                    <span className="label-caps block text-mango">Concept image</span>
+                    <span className="mt-1 block font-serif text-xl sm:text-3xl">{capitalize(captionFor(id))}</span>
+                    {cabinImageDetails[id]?.description && (
+                      <span className="mt-1 block max-w-2xl text-sm text-shell/90 sm:text-lg">{cabinImageDetails[id].description}</span>
+                    )}
                   </figcaption>
                 </figure>
               ),
@@ -138,43 +134,8 @@ export default async function CabinTypePage({ params }: Props) {
         </div>
       </div>
 
-      <Section title="Inside">
-        <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-reveal="stagger">
-          {inside.map((r) => (
-            <div key={r.label} className="lift rounded-lg border border-slate/30 bg-white p-5">
-              <dt className="label-caps text-terrace">{r.label}</dt>
-              <dd className="mt-2 text-lg">{r.value}</dd>
-            </div>
-          ))}
-        </dl>
-        <ul className="mt-8 grid gap-3 sm:grid-cols-2" data-reveal="stagger">
-          {cabin.highlights.map((h) => (
-            <li key={h} className="flex items-start gap-3 text-lg">
-              <span aria-hidden="true" className="mt-2 inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-lagoon" />
-              {h}
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section
-        id="floor-plan"
-        tone="tide"
-        title="Floor plan"
-        intro={
-          <p>
-            The {cabin.name} from above, drawn to scale: {cabin.lengthM.toFixed(1)} m by {Number(cabin.widthM.toFixed(2))} m,
-            with the wheels under the floor and the tow bar at the end.
-          </p>
-        }
-      >
-        <figure className="m-0 rounded-xl border border-slate/30 bg-white p-4 sm:p-6">
-          <FloorPlan cabin={cabin} />
-          <figcaption className="mt-3 text-sm text-slate">
-            Planned layout for the {cabin.name}. The final layout comes from the maker&rsquo;s drawings.
-          </figcaption>
-        </figure>
-      </Section>
+      {/* Inside and the estimated floor plan in one section (owner, 7 Dec 2026). */}
+      <CabinInside cabin={cabin} />
 
       <Section
         tone="basalt"
@@ -182,8 +143,8 @@ export default async function CabinTypePage({ params }: Props) {
         title="Built on a trailer, towed by truck"
         intro={
           <p>
-            Every Sthenara cabin sits on its own road trailer. A licensed hauler tows it to the site, levels it and
-            connects it; when a site closes for the season, the cabin moves on.
+            Every Sthenara cabin sits on its own road trailer. A licensed towing team brings it to the site, sets it
+            level and hooks it up. When a site closes for the season, the cabin moves on.
           </p>
         }
       >
@@ -205,7 +166,7 @@ export default async function CabinTypePage({ params }: Props) {
         </div>
       </Section>
 
-      <Section tone="tide" title="Where you'll find it" intro={<p>The sites where a {cabin.name} stands, or is planned to.</p>}>
+      <Section tone="tide" title="Where you'll find it" intro={<p>Sites where a {cabin.name} stands now, or will stand later.</p>}>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-reveal="stagger">
           {sites.map((a) => (
             <li key={a.slug}>
@@ -240,8 +201,8 @@ export default async function CabinTypePage({ params }: Props) {
           ))}
         </ul>
         <p className="mt-8 text-sm text-slate">
-          Cabin types are planned designs. Sizes, weights, beds and rates are our plan for now and may change once the
-          maker&rsquo;s specifications are final.
+          These cabins are still planned designs. Sizes, weights, beds and prices may change once the maker&rsquo;s
+          final details are ready.
         </p>
         <Pager {...cabinNav(cabin.slug)} label="Previous and next cabin types" className="mt-10 border-t border-slate/30 pt-8" />
       </Section>

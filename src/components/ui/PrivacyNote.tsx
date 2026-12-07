@@ -17,18 +17,18 @@ export function PrivacyNote({
     <p className="mt-3 max-w-xl text-sm text-slate">
       {mode === "sent" ? (
         <>
-          We use your name and contact only to answer this inquiry and arrange your stay. Pressing &ldquo;Send
-          inquiry&rdquo; saves it on our server; we never sell it or use it for marketing without asking.{" "}
+          We use your name and contact only to answer this inquiry and arrange your stay. When you press &ldquo;Send
+          inquiry&rdquo;, we save it on our server. We never sell it, and never use it for marketing without asking.{" "}
         </>
       ) : mode === "review" ? (
         <>
-          Pressing &ldquo;Send review&rdquo; saves it on our server. Once we have checked it, your review and the name
-          you chose are shown on this website; your booking reference or contact is used only for that check and never
-          shown.{" "}
+          When you press &ldquo;Send review&rdquo;, we save it on our server. After we check it, we show your review and
+          the name you chose on this website. We use your booking reference or contact only for that check, and never
+          show it.{" "}
         </>
       ) : (
         <>
-          Your details stay on this page until you choose how to send them, and we use them only {purpose}.{" "}
+          Your details stay on this page until you choose how to send them. We use them only {purpose}.{" "}
         </>
       )}
       <Link href="/privacy" className="font-semibold text-lagoon underline underline-offset-4">

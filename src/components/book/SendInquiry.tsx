@@ -54,7 +54,7 @@ export function SendInquiry({ payload, buttonClass, headingAs: H = "h3", onSent 
         <p className="mt-2">
           <FactText fact={site.contact.replyTime} />
         </p>
-        <p className="mt-2 text-slate">Sending this does not book or hold your dates; we confirm by message.</p>
+        <p className="mt-2 text-slate">Sending this does not book or hold your dates. We confirm by message.</p>
       </div>
     );
   }

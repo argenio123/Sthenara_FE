@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Section } from "@/components/ui/Section";
 import { FactText } from "@/components/ui/ToConfirm";
@@ -5,6 +6,7 @@ import { areas } from "@/content/areas";
 import { cabinTypes } from "@/content/cabins";
 import { reviewsOrExamples, summarize, type Review, type ReviewScope } from "@/content/reviews";
 import { site } from "@/content/site";
+import { waitingNotesFor, type WaitingNote } from "@/content/waiting";
 import { formatMonth } from "@/lib/review";
 import { ReviewForm } from "./ReviewForm";
 import { ShowMoreList } from "./ShowMoreList";
@@ -18,7 +20,7 @@ const cabinName = (slug: string) => cabinTypes.find((c) => c.slug === slug)?.nam
 
 /** Shown wherever example reviews stand in for real ones. Never hidden, whatever the sample-tag setting. */
 export const EXAMPLE_NOTE =
-  "These are examples, to show how reviews will look. They are not from real guests; real reviews replace them after the first stays.";
+  "These are examples, to show how reviews will look. They are not from real guests, and their photos are AI images; real reviews replace them after the first stays.";
 
 function ExampleChip() {
   return (
@@ -79,13 +81,26 @@ function ReviewCard({ review: r, example }: { review: Review; example: boolean }
         {example && <ExampleChip />}
       </p>
       <blockquote className="mt-3 text-lg">{r.text}</blockquote>
-      <p className="mt-3 text-sm">
-        <span className="font-semibold">{r.name}</span>
-        <span className="text-slate">
-          {" "}
-          &middot; Stayed in the {cabinName(r.cabin)} at {siteName(r.site)}, {formatMonth(r.stayed)}
-        </span>
-      </p>
+      <div className="mt-4 flex items-center gap-3">
+        {r.photo && (
+          // The reviewer's picture (7 Dec 2026). Example portraits are AI images and say so on the picture.
+          <span className="relative shrink-0">
+            <Image src={r.photo} alt={example ? `AI image standing in for ${r.name}` : r.name} width={48} height={48} className="size-12 rounded-full object-cover" />
+            {example && (
+              <span className="absolute -bottom-1 -right-1 rounded-full bg-basalt px-1.5 text-[10px] font-bold leading-4 text-shell" title="AI-generated image">
+                AI
+              </span>
+            )}
+          </span>
+        )}
+        <p className="text-sm">
+          <span className="font-semibold">{r.name}</span>
+          <span className="text-slate">
+            {" "}
+            &middot; Stayed in the {cabinName(r.cabin)} at {siteName(r.site)}, {formatMonth(r.stayed)}
+          </span>
+        </p>
+      </div>
       {r.reply && (
         <div className="mt-4 border-l-2 border-lagoon pl-4 text-sm">
           <p className="label-caps text-lagoon">Reply from Sthenara</p>
@@ -133,6 +148,9 @@ export function Reviews({ scope, tone = "shell" }: { scope: ReviewScope; tone?: 
       ? `${subject} is not open yet. Reviews appear here after the first stays.`
       : `${subject.charAt(0).toUpperCase()}${subject.slice(1)} is not at an open site yet. Reviews appear here after the first stays.`;
 
+  const waiting = "site" in scope && !canReview && list.length === 0 ? waitingNotesFor(scope.site) : [];
+  if (waiting.length > 0 && "site" in scope) return <WaitingNotes site={siteName(scope.site)} notes={waiting} tone={tone} />;
+
   return (
     <Section id="reviews" tone={tone} title="Reviews">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
@@ -178,7 +196,7 @@ export function HomeReviews() {
       intro={
         <p>
           {examples
-            ? "Examples for now: reviews from real guests replace them after the first stays."
+            ? "These are examples for now. Real guest reviews will replace them after the first stays."
             : "Every review comes from a guest who stayed, and we show the good and the bad."}
         </p>
       }
@@ -209,6 +227,74 @@ export function HomeReviews() {
               </Link>
             )}
           </p>
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+/** Shown wherever example waiting notes stand in for real ones. Never hidden. */
+export const WAITING_EXAMPLE_NOTE =
+  "These are examples, to show how this space will look. They are not from real people, and their photos are AI images. A planned area has no reviews until the first guests stay.";
+
+/**
+ * A planned area's reviews block (owner, 7 Dec 2026): no one has stayed yet, so instead of reviews it shows notes from
+ * people waiting for the area to open (content/waiting.ts, 25 per area), labelled as examples, with a way to ask about
+ * the area now.
+ */
+function WaitingNotes({ site: name, notes, tone }: { site: string; notes: WaitingNote[]; tone: "shell" | "tide" }) {
+  return (
+    <Section id="reviews" tone={tone} title="Reviews">
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
+        <div data-reveal>
+          <div className="rounded-xl bg-white p-6 text-basalt">
+            <p className="flex flex-wrap items-end gap-x-3 gap-y-1">
+              <span className="text-6xl leading-none" style={cormorant}>
+                {notes.length}
+              </span>
+              <span className="pb-1 text-slate">waiting</span>
+              <ExampleChip />
+            </p>
+            <p className="mt-3 font-semibold">People waiting for {name} to open</p>
+            <p className="mt-2 text-slate">{name} is not open yet, so there are no reviews. Reviews appear here after the first stays.</p>
+            <p className="mt-4 rounded-lg bg-tide p-3 text-sm">{WAITING_EXAMPLE_NOTE}</p>
+            <Link
+              href="/book"
+              className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-lagoon underline underline-offset-4"
+            >
+              Ask about this area <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </div>
+        </div>
+        <div className="min-w-0">
+          <ShowMoreList
+            className="flex flex-col gap-4"
+            items={notes.map((n) => (
+              <li key={n.id} className="flex h-full flex-col rounded-xl bg-white p-5 text-basalt">
+                <p className="flex items-center">
+                  <span className="label-caps text-terrace">Waiting to open</span>
+                  <ExampleChip />
+                </p>
+                <blockquote className="mt-3 text-lg">{n.text}</blockquote>
+                <div className="mt-4 flex items-center gap-3">
+                  {/* An AI portrait, marked as one (7 Dec 2026), as on the example reviews. */}
+                  <span className="relative shrink-0">
+                    <Image src={n.photo} alt={`AI image standing in for ${n.name}`} width={48} height={48} className="size-12 rounded-full object-cover" />
+                    <span className="absolute -bottom-1 -right-1 rounded-full bg-basalt px-1.5 text-[10px] font-bold leading-4 text-shell" title="AI-generated image">
+                      AI
+                    </span>
+                  </span>
+                  <p className="text-sm">
+                    <span className="font-semibold">{n.name}</span>
+                    <span className="text-slate">
+                      {" "}
+                      &middot; {n.from}, {formatMonth(n.posted)}
+                    </span>
+                  </p>
+                </div>
+              </li>
+            ))}
+          />
         </div>
       </div>
     </Section>

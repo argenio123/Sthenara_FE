@@ -7,7 +7,7 @@ export function TermsBox() {
   const p = site.policies;
   const rows = [
     { label: "Deposit", fact: p.deposit },
-    { label: "Cancellation and rebooking", fact: p.cancellation },
+    { label: "Cancelling and changing dates", fact: p.cancellation },
     { label: "Bad weather", fact: p.weather },
     { label: "Senior citizens and PWD", fact: p.seniorPwd },
   ];
@@ -28,7 +28,7 @@ export function TermsBox() {
       </dl>
       <p className="mt-6">
         <Link href="/before-you-go" className="inline-flex min-h-11 items-center text-lagoon underline underline-offset-4">
-          All policies before you go
+          See all terms on Before you go
         </Link>
       </p>
     </aside>

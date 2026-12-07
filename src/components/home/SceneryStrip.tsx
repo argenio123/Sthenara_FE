@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { DragScroll } from "@/components/ui/DragScroll";
 import { towableConcepts } from "@/content/images";
 import { settingFor } from "@/content/settings";
@@ -9,10 +10,10 @@ const picks = ["18", "28", "03", "21", "17", "20", "12", "06"];
 
 /** One short line per card (4 Dec 2026): what the picture shows about the setting. */
 const blurbs: Record<string, string> = {
-  "18": "Dark volcanic ground, cool air and a peak on the horizon.",
+  "18": "Dark volcanic ground, cool air and a mountain in the distance.",
   "28": "A calm lake a few steps from the door.",
-  "03": "Shade from a coconut grove and a breeze off the fields.",
-  "21": "A sunlit clearing with the forest all around.",
+  "03": "Shade from coconut trees and a breeze from the fields.",
+  "21": "A sunny open spot with forest all around.",
   "17": "On its trailer behind a pickup, on the way to the next site.",
   "20": "Banana plants, rain on the roof and a puddle full of light.",
   "12": "Fruit trees in warm evening light.",
@@ -46,13 +47,8 @@ export function SceneryStrip() {
           </Link>
         </div>
         <p className="mt-4 max-w-2xl text-shell/85">
-          Concept images, made to show the idea: highland ridges, coast, farms and rivers. The cabin designs vary; these
+          Concept images, made to show the idea: mountain ridges, coast, farms and rivers. The cabin designs vary. These
           are not photos of the Sthenara cabin or of a Sthenara site.
-        </p>
-        <p className="mt-3 flex items-center gap-2 text-sm text-shell/70">
-          <span aria-hidden="true">&larr; &rarr;</span>
-          <span className="hidden sm:inline">Hold and drag to see more; click a card to open its setting</span>
-          <span className="sm:hidden">Swipe to see more; tap a card to open its setting</span>
         </p>
       </div>
 
@@ -61,25 +57,43 @@ export function SceneryStrip() {
         label="Concept images by setting: drag or swipe sideways"
         className="snap-strip mx-auto mt-6 max-w-6xl overflow-x-auto px-4 pt-2 pb-12 sm:px-6 sm:pb-16"
       >
-        <ul className="flex w-max gap-4" data-reveal="stagger">
-          {items.map((c) => {
+        {/* 7 Dec 2026 (owner: "the image is too small"): every card is the same height (22rem on a phone, 30rem on a
+            desktop) and as wide as its own photo, so each picture is shown whole and about twice the size it was. The
+            text sits under the photo; the photo wipes open as the strip appears and the light sweeps over it on hover. */}
+        <ul className="flex w-max items-start gap-5 [--h:22rem] sm:[--h:30rem]" data-reveal="stagger">
+          {items.map((c, i) => {
             const s = settingFor(c.setting);
+            const ratio = c.width / c.height;
             return (
-              <li key={c.id} className="lift zoom-img w-72 shrink-0 overflow-hidden rounded-lg bg-shell/5 sm:w-80">
+              <li
+                key={c.id}
+                className="lift zoom-img shrink-0 overflow-hidden rounded-2xl bg-shell/5 ring-1 ring-shell/10"
+                style={{ width: `min(calc(var(--h) * ${ratio.toFixed(4)}), 86vw)` } as CSSProperties}
+              >
                 <Link href={s ? `/places/${s.slug}` : "/about#concepts"} draggable={false} className="group flex h-full flex-col">
-                  <span className="relative block aspect-[4/5] overflow-hidden">
-                    <Image src={c.src} alt={c.alt} fill sizes="320px" className="object-cover" />
-                    <span className="absolute left-2 top-2 rounded bg-basalt/80 px-2 py-0.5 text-xs">Concept</span>
+                  <span
+                    className="img-wipe shine relative block overflow-hidden"
+                    style={{ aspectRatio: `${c.width} / ${c.height}`, "--i": i } as CSSProperties}
+                  >
+                    <span className="img-wipe-inner absolute inset-0">
+                      <Image src={c.src} alt={c.alt} fill sizes="(min-width: 640px) 540px, 86vw" className="object-cover" />
+                    </span>
+                    <span className="absolute left-3 top-3 z-[2] rounded bg-basalt/80 px-2 py-0.5 text-xs">Concept</span>
+                    <span className="absolute right-3 top-3 z-[2] rounded-full bg-mango px-3 py-1 text-xs font-semibold text-basalt">
+                      {s?.title}
+                    </span>
                   </span>
-                  <span className="flex flex-1 flex-col gap-1 p-4">
-                    <span className="label-caps text-mango">{s?.title}</span>
-                    <span className="font-serif text-xl">{c.caption}</span>
-                    <span className="text-sm text-shell/80">{blurbs[c.id]}</span>
-                    <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-mango">
-                      Explore {s?.title.toLowerCase()}
-                      <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
-                        &rarr;
-                      </span>
+                  <span className="flex flex-1 items-end justify-between gap-4 p-5">
+                    <span className="flex min-w-0 flex-col gap-1">
+                      <span className="font-serif text-2xl">{c.caption}</span>
+                      <span className="text-shell/80">{blurbs[c.id]}</span>
+                      <span className="mt-1 text-sm font-semibold text-mango">Explore {s?.title.toLowerCase()}</span>
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="arrow-pill grid size-11 shrink-0 place-items-center rounded-full border border-mango text-mango group-hover:bg-mango group-hover:text-basalt"
+                    >
+                      &rarr;
                     </span>
                   </span>
                 </Link>

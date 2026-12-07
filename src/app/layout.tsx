@@ -26,7 +26,7 @@ const cormorant = Cormorant_Garamond({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "Sthenara: cabin stays in the Philippines", template: "%s · Sthenara" },
-  description: "Stay in a Sthenara cabin, set on a chosen site in the Philippines.",
+  description: "Stay in a Sthenara cabin, on a hand-picked site in the Philippines.",
   // "./" resolves against each page's own path, so every page gets its own canonical.
   alternates: { canonical: "./" },
   // Title and description fall back to each page's own; the image is app/opengraph-image.tsx.

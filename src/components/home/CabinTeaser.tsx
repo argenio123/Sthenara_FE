@@ -16,22 +16,24 @@ export function CabinTeaser() {
       title="Five cabins, all on wheels"
       intro={
         <p>
-          Every Sthenara cabin is built on its own road trailer and towed to the site by a pickup or light truck. Pick
-          the one that fits your trip.
+          Every Sthenara cabin is built on its own road trailer. A pickup or light truck tows it to the site. Pick the
+          one that fits your trip.
         </p>
       }
     >
-      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal="stagger">
-        {cabinTypes.map((c) => (
-          <li key={c.slug}>
-            <CabinTypeCard cabin={c} />
+      {/* 7 Dec 2026 (owner: "the image is too small"): two to a row instead of three, and the first cabin across the
+          full width, so every photo is about half again as wide and shown whole at 16:10. */}
+      <ul className="grid gap-6 md:grid-cols-2 lg:gap-8" data-reveal="stagger">
+        {cabinTypes.map((c, i) => (
+          <li key={c.slug} className={i === 0 ? "md:col-span-2" : ""}>
+            <CabinTypeCard cabin={c} featured={i === 0} index={i} />
           </li>
         ))}
       </ul>
       <div className="mt-8">
         <Link
           href="/the-cabin"
-          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-basalt px-5 font-semibold text-basalt transition-colors hover:bg-tide"
+          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-basalt px-5 font-semibold text-basalt transition-colors hover:bg-white"
         >
           Compare all cabins <span aria-hidden="true">&rarr;</span>
         </Link>

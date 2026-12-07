@@ -7,7 +7,6 @@ export type GallerySlide = {
   node: ReactNode;
 };
 
-const pad = (n: number) => String(n).padStart(2, "0");
 
 const arrow =
   "absolute top-1/2 z-10 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-shell/90 text-2xl text-basalt shadow-lg shadow-basalt/30 backdrop-blur transition-colors hover:bg-white";
@@ -58,17 +57,9 @@ export function PhotoGallery({ slides, label }: { slides: GallerySlide[]; label:
           </div>
         ))}
 
-        <p
-          aria-live="polite"
-          aria-atomic="true"
-          className="absolute left-3 top-3 z-10 rounded-full bg-basalt/80 px-3 py-1 font-serif text-lg tabular-nums text-shell"
-        >
-          <span aria-hidden="true">
-            {pad(index + 1)} / {pad(count)}
-          </span>
-          <span className="sr-only">
-            Photo {index + 1} of {count}: {slides[index].label}
-          </span>
+        {/* The visible "03 / 04" counter was removed (owner, 7 Dec 2026); screen readers still hear which photo shows. */}
+        <p aria-live="polite" aria-atomic="true" className="sr-only">
+          Photo {index + 1} of {count}: {slides[index].label}
         </p>
 
         <button type="button" onClick={() => step(-1)} aria-label="Previous photo" className={`${arrow} left-3`}>

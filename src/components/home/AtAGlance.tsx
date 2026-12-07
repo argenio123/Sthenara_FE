@@ -4,12 +4,10 @@ import { isKnown, shownValue } from "@/content/types";
 import { formatPeso } from "@/lib/format";
 import { areaImage, areas } from "@/content/areas";
 import { cabinTypes } from "@/content/cabins";
+import { cormorant } from "@/lib/displayType";
 
 /** Concept image behind the section: one no other home-page card shows (grassland at sunset, 1600×900). */
 const BACKDROP = "13";
-
-// Lining figures: Cormorant's default old-style 1 looks like a capital I (owner, 4 Dec).
-const cormorant = { fontFamily: "var(--font-cormorant), Georgia, serif", fontWeight: 600, fontVariantNumeric: "lining-nums tabular-nums" } as const;
 
 /**
  * Sthenara at a glance (4 Dec 2026, re-laid out the same day in the format of the BaseCamp site's "Train & recover"
@@ -36,12 +34,12 @@ export function AtAGlance() {
     {
       figure: String(cabinTypes.length),
       label: "Cabins on wheels",
-      detail: `From the ${smallest.name} (${smallest.areaSqm} m²) to the ${largest.name} (${largest.areaSqm} m²), each towed in by truck`,
+      detail: `From the ${smallest.name} (${smallest.areaSqm} m²) to the ${largest.name} (${largest.areaSqm} m²), each brought in by truck`,
     },
     {
       figure: String(open.length),
       label: firstName ? `Open now · ${firstName}` : "Open now",
-      detail: first ? `About ${first.drive} from ${first.from}` : "More sites to follow",
+      detail: first ? `About ${first.drive} from ${first.from}` : "More sites coming",
     },
     {
       figure: formatPeso(fromRate),
@@ -78,8 +76,8 @@ export function AtAGlance() {
             A cabin on wheels, set where the view is.
           </h2>
           <p className="mt-6 max-w-2xl text-lg text-shell/85 sm:text-xl">
-            Each Sthenara cabin is a timber cabin on a road trailer, brought by truck to a quiet site chosen for its
-            view. It rests lightly on the land, and when the season changes, it can move somewhere new.
+            Each Sthenara cabin is a wooden cabin on a road trailer. A truck brings it to a quiet site picked for its
+            view. It sits lightly on the land, and when the season changes, it can move somewhere new.
           </p>
         </div>
 

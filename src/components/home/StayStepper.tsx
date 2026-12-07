@@ -40,8 +40,8 @@ const steps: Step[] = [
   {
     title: "Send us your dates",
     short: "Your dates",
-    lead: "Pick a site, your dates and how many guests on the Book page. We reply to check the dates with you.",
-    points: ["Choose the site and the nights", "Tell us how many are coming", "Get a reference number straight away"],
+    lead: "On the Book page, pick a site, your dates and the number of guests. We reply to check the dates with you.",
+    points: ["Choose the site and the nights", "Tell us how many are coming", "Get a reference number right away"],
     facts: [{ label: "How to pay", fact: p.payment }],
     action: { href: "/book", label: "Send your dates" },
     icon: (
@@ -55,7 +55,7 @@ const steps: Step[] = [
     title: "Get the details before you go",
     short: "The details",
     lead: "Once your stay is confirmed, we send you everything you need to arrive.",
-    points: ["Your deposit secures the dates", "The exact spot and directions", "What to bring for your site"],
+    points: ["Your deposit holds the dates for you", "The exact spot and directions", "What to bring for your site"],
     facts: [
       { label: "Deposit", fact: p.deposit },
       { label: "Exact location", fact: p.exactLocation },

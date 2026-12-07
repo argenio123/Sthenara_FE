@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import { PageHero, heroPhoto } from "@/components/ui/PageHero";
 import { mapProvider, servicesSentence } from "@/lib/mapProvider";
 import type { ReactNode } from "react";
 import { site } from "@/content/site";
-import { Section } from "@/components/ui/Section";
 import { FactText } from "@/components/ui/ToConfirm";
 
 export const metadata: Metadata = {
@@ -35,19 +35,20 @@ export default function PrivacyPage() {
   const email = <FactText fact={site.contact.email} />;
   return (
     <>
-      <Section
-        as="h1"
+      {/* Hero (7 Dec 2026): "compact", a shorter banner for a page you read. */}
+      <PageHero
+        variant="compact"
         eyebrow="Privacy"
         title="Privacy notice"
-        intro={
-          <p>
-            How Sthenara handles the personal information you give us through this website, in line with the Data
-            Privacy Act of 2012 (Republic Act No. 10173). Last updated {UPDATED}.
-          </p>
-        }
+        photo={heroPhoto("basalt-01")}
+        intro={<p>How we handle your personal information.</p>}
       />
 
       <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+        <p className="max-w-3xl pt-12 text-lg sm:pt-16">
+          How Sthenara handles the personal information you give us through this website, in line with the Data Privacy
+          Act of 2012 (Republic Act No. 10173). Last updated {UPDATED}.
+        </p>
         <Block id="who" title="Who we are">
           <p>
             <FactText fact={site.brand.businessName} /> runs this website and decides how the information you send is
@@ -93,8 +94,8 @@ export default function PrivacyPage() {
             <li>To keep the records the law requires once you book and pay.</li>
           </ul>
           <p>
-            We process this information because you asked us to answer you and to take steps before a booking, which the
-            Data Privacy Act allows. We never sell it, and we send no marketing unless you agree to it first.
+            We process this information because you asked us to answer you and to take steps before a booking. The
+            Data Privacy Act allows this. We never sell it, and we send no marketing unless you agree to it first.
           </p>
         </Block>
 
@@ -148,7 +149,7 @@ export default function PrivacyPage() {
             example STH-7K2Q). We reply within 15 working days.
           </p>
           <p>
-            If you are not satisfied with our answer, you can complain to the National Privacy Commission at{" "}
+            If you are not happy with our answer, you can complain to the National Privacy Commission at{" "}
             <a href="https://privacy.gov.ph" className="font-semibold text-lagoon underline underline-offset-4">
               privacy.gov.ph
             </a>

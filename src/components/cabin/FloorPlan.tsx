@@ -18,7 +18,7 @@ type Props = { cabin: CabinType };
 
 export function FloorPlan({ cabin }: Props) {
   const { plan, lengthM: L, widthM: W } = cabin;
-  const left = 0.95; // metres of margin for the width dimension
+  const left = 1.2; // metres of margin for the width dimension (room for the rotated "2.5 m" label, 7 Dec 2026)
   const top = 0.85; // metres of margin for the length dimension and top wheels
   const right = 1.75; // tow bar and label
   const bottom = 1.55; // deck, bottom wheels, scale bar
@@ -269,7 +269,7 @@ export function FloorPlan({ cabin }: Props) {
         <g>
           <rect x={X(-0.07)} y={Y(0.05)} width={ln(0.14)} height={ln(W - 0.1)} fill={GLASS} stroke={LAGOON} strokeWidth={3} />
           <text x={X(-0.2)} y={Y(W / 2)} textAnchor="middle" fontSize={20} fontWeight={600} fill={LAGOON} transform={`rotate(-90 ${X(-0.2)} ${Y(W / 2)})`}>
-            Glass gable end
+            Glass end wall
           </text>
         </g>
       )}

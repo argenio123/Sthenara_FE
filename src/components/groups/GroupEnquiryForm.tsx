@@ -141,7 +141,7 @@ export function GroupEnquiryForm() {
             <dd>{values.guests}</dd>
           </div>
           <div>
-            <dt className="label-caps text-terrace">Whole-site booking</dt>
+            <dt className="label-caps text-terrace">Booking the whole site</dt>
             <dd>
               <FactText fact={site.groups.buyout} />
             </dd>

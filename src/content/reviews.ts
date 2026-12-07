@@ -19,6 +19,11 @@ export type Review = {
   text: string;
   /** An optional reply from Sthenara, shown under the review. */
   reply?: string;
+  /**
+   * An optional picture of the reviewer (public/images/reviewers). The example reviews use AI-generated portraits
+   * (owner, 7 Dec 2026), always shown with an "AI" mark and named as AI images in the example note (Reviews.tsx).
+   */
+  photo?: string;
 };
 
 export const reviews: Review[] = [];
@@ -31,6 +36,7 @@ export const reviews: Review[] = [];
 export const exampleReviews: Review[] = [
   {
     id: "EXAMPLE-1",
+    photo: "/images/reviewers/example-01.webp",
     site: "first-site",
     cabin: "gable",
     stayed: "2026-11",
@@ -40,6 +46,7 @@ export const exampleReviews: Review[] = [
   },
   {
     id: "EXAMPLE-2",
+    photo: "/images/reviewers/example-02.webp",
     site: "first-site",
     cabin: "panorama",
     stayed: "2026-10",
@@ -49,6 +56,7 @@ export const exampleReviews: Review[] = [
   },
   {
     id: "EXAMPLE-3",
+    photo: "/images/reviewers/example-03.webp",
     site: "first-site",
     cabin: "gable",
     stayed: "2026-09",
@@ -59,6 +67,7 @@ export const exampleReviews: Review[] = [
   },
   {
     id: "EXAMPLE-4",
+    photo: "/images/reviewers/example-04.webp",
     site: "first-site",
     cabin: "gable",
     stayed: "2026-11",
@@ -68,6 +77,7 @@ export const exampleReviews: Review[] = [
   },
   {
     id: "EXAMPLE-5",
+    photo: "/images/reviewers/example-05.webp",
     site: "first-site",
     cabin: "panorama",
     stayed: "2026-11",
@@ -77,6 +87,7 @@ export const exampleReviews: Review[] = [
   },
   {
     id: "EXAMPLE-6",
+    photo: "/images/reviewers/example-06.webp",
     site: "first-site",
     cabin: "gable",
     stayed: "2026-10",
@@ -86,6 +97,7 @@ export const exampleReviews: Review[] = [
   },
   {
     id: "EXAMPLE-7",
+    photo: "/images/reviewers/example-07.webp",
     site: "first-site",
     cabin: "panorama",
     stayed: "2026-10",
@@ -95,6 +107,7 @@ export const exampleReviews: Review[] = [
   },
   {
     id: "EXAMPLE-8",
+    photo: "/images/reviewers/example-08.webp",
     site: "first-site",
     cabin: "gable",
     stayed: "2026-10",
@@ -105,15 +118,17 @@ export const exampleReviews: Review[] = [
   },
   {
     id: "EXAMPLE-9",
+    photo: "/images/reviewers/example-09.webp",
     site: "first-site",
     cabin: "panorama",
     stayed: "2026-09",
     rating: 5,
     name: "Trisha G.",
-    text: "Came with my sister for a quick reset. We bought groceries at the Tanay market on the way and cooked simple meals in the kitchenette. Perfect two nights.",
+    text: "Came with my sister for a quick break. We bought groceries at the Tanay market on the way and cooked simple meals in the kitchenette. Perfect two nights.",
   },
   {
     id: "EXAMPLE-10",
+    photo: "/images/reviewers/example-10.webp",
     site: "first-site",
     cabin: "gable",
     stayed: "2026-09",
@@ -123,6 +138,7 @@ export const exampleReviews: Review[] = [
   },
   {
     id: "EXAMPLE-11",
+    photo: "/images/reviewers/example-11.webp",
     site: "first-site",
     cabin: "panorama",
     stayed: "2026-09",
@@ -132,6 +148,7 @@ export const exampleReviews: Review[] = [
   },
   {
     id: "EXAMPLE-12",
+    photo: "/images/reviewers/example-12.webp",
     site: "first-site",
     cabin: "gable",
     stayed: "2026-08",
@@ -141,6 +158,7 @@ export const exampleReviews: Review[] = [
   },
   {
     id: "EXAMPLE-13",
+    photo: "/images/reviewers/example-13.webp",
     site: "first-site",
     cabin: "panorama",
     stayed: "2026-08",
@@ -150,6 +168,7 @@ export const exampleReviews: Review[] = [
   },
   {
     id: "EXAMPLE-14",
+    photo: "/images/reviewers/example-14.webp",
     site: "first-site",
     cabin: "gable",
     stayed: "2026-08",
@@ -160,6 +179,7 @@ export const exampleReviews: Review[] = [
   },
   {
     id: "EXAMPLE-15",
+    photo: "/images/reviewers/example-15.webp",
     site: "first-site",
     cabin: "panorama",
     stayed: "2026-07",
@@ -169,6 +189,7 @@ export const exampleReviews: Review[] = [
   },
   {
     id: "EXAMPLE-16",
+    photo: "/images/reviewers/example-16.webp",
     site: "first-site",
     cabin: "gable",
     stayed: "2026-07",
@@ -178,15 +199,17 @@ export const exampleReviews: Review[] = [
   },
   {
     id: "EXAMPLE-17",
+    photo: "/images/reviewers/example-17.webp",
     site: "first-site",
     cabin: "panorama",
     stayed: "2026-07",
     rating: 5,
     name: "Patricia N.",
-    text: "I worked remotely for a day and then just sat and watched the clouds. Wish we'd booked three nights instead of two.",
+    text: "I worked from the cabin for a day and then just sat and watched the clouds. Wish we'd booked three nights instead of two.",
   },
   {
     id: "EXAMPLE-18",
+    photo: "/images/reviewers/example-18.webp",
     site: "first-site",
     cabin: "gable",
     stayed: "2026-06",
@@ -196,15 +219,17 @@ export const exampleReviews: Review[] = [
   },
   {
     id: "EXAMPLE-19",
+    photo: "/images/reviewers/example-19.webp",
     site: "first-site",
     cabin: "panorama",
     stayed: "2026-06",
     rating: 5,
     name: "Aya M.",
-    text: "We hiked Masungi in the morning (book ahead!) and came back to the cabin wiped out. Best shower and nap of the year.",
+    text: "We hiked Masungi in the morning (book ahead!) and came back to the cabin very tired. Best shower and nap of the year.",
   },
   {
     id: "EXAMPLE-20",
+    photo: "/images/reviewers/example-20.webp",
     site: "first-site",
     cabin: "gable",
     stayed: "2026-05",
@@ -215,15 +240,17 @@ export const exampleReviews: Review[] = [
   },
   {
     id: "EXAMPLE-21",
+    photo: "/images/reviewers/example-21.webp",
     site: "first-site",
     cabin: "panorama",
     stayed: "2026-05",
     rating: 5,
     name: "Hannah Y.",
-    text: "Everything was ready when we arrived and the instructions were spot on. The kind of quiet you can't find in the city.",
+    text: "Everything was ready when we arrived and the instructions were exactly right. The kind of quiet you can't find in the city.",
   },
   {
     id: "EXAMPLE-22",
+    photo: "/images/reviewers/example-22.webp",
     site: "first-site",
     cabin: "gable",
     stayed: "2026-04",
@@ -233,15 +260,17 @@ export const exampleReviews: Review[] = [
   },
   {
     id: "EXAMPLE-23",
+    photo: "/images/reviewers/example-23.webp",
     site: "first-site",
     cabin: "panorama",
     stayed: "2026-04",
     rating: 4,
     name: "Marielle K.",
-    text: "Beautiful light in the morning and the bed faces the view. The bathroom is compact, as you'd expect in a cabin this size.",
+    text: "Beautiful light in the morning and the bed faces the view. The bathroom is small, as you'd expect in a cabin this size.",
   },
   {
     id: "EXAMPLE-24",
+    photo: "/images/reviewers/example-24.webp",
     site: "first-site",
     cabin: "gable",
     stayed: "2026-03",
@@ -251,6 +280,7 @@ export const exampleReviews: Review[] = [
   },
   {
     id: "EXAMPLE-25",
+    photo: "/images/reviewers/example-25.webp",
     site: "first-site",
     cabin: "panorama",
     stayed: "2026-03",
@@ -260,6 +290,7 @@ export const exampleReviews: Review[] = [
   },
   {
     id: "EXAMPLE-26",
+    photo: "/images/reviewers/example-26.webp",
     site: "first-site",
     cabin: "gable",
     stayed: "2026-02",
@@ -269,6 +300,7 @@ export const exampleReviews: Review[] = [
   },
   {
     id: "EXAMPLE-27",
+    photo: "/images/reviewers/example-27.webp",
     site: "first-site",
     cabin: "panorama",
     stayed: "2026-02",
@@ -279,6 +311,7 @@ export const exampleReviews: Review[] = [
   },
   {
     id: "EXAMPLE-28",
+    photo: "/images/reviewers/example-28.webp",
     site: "first-site",
     cabin: "gable",
     stayed: "2026-01",
@@ -288,6 +321,7 @@ export const exampleReviews: Review[] = [
   },
   {
     id: "EXAMPLE-29",
+    photo: "/images/reviewers/example-29.webp",
     site: "first-site",
     cabin: "panorama",
     stayed: "2026-01",
@@ -297,12 +331,13 @@ export const exampleReviews: Review[] = [
   },
   {
     id: "EXAMPLE-30",
+    photo: "/images/reviewers/example-30.webp",
     site: "first-site",
     cabin: "gable",
     stayed: "2025-12",
     rating: 4,
     name: "Bea and Luis",
-    text: "Spent a quiet Christmas weekend here. Simple kitchenette, good grill, and the ridge was ours. Would love a few more mugs in the cupboard.",
+    text: "Spent a quiet Christmas weekend here. Simple kitchen, good grill, and the ridge was all ours. Would love a few more mugs in the cupboard.",
   },
 ];
 

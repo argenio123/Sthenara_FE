@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHero, heroButton, heroPhoto } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { GiftForm } from "@/components/gift/GiftForm";
 import { giftTerms } from "@/content/gift";
@@ -6,11 +7,11 @@ import { giftTerms } from "@/content/gift";
 export const metadata: Metadata = {
   title: "Gift a stay",
   description:
-    "Give someone a night in a Sthenara cabin on wheels. Choose an amount, tell us who it is for, and we send a gift card that never expires and works at any open site.",
+    "Give someone a night in a Sthenara cabin on wheels. Choose an amount and tell us who it is for. We send a gift card that never expires and works at any open site.",
 };
 
 const steps: { title: string; body: string }[] = [
-  { title: "Choose and send", body: "Pick an amount, add their name and a message, and send the request through your own app." },
+  { title: "Choose and send", body: "Pick an amount, add their name and a message, then send the request from your own messaging app." },
   { title: "Pay and receive", body: "We reply with how to pay. Once paid, we send you the gift card with its code." },
   { title: "They book", body: "They choose a site, a cabin and dates, and give us the code when they book." },
 ];
@@ -22,14 +23,26 @@ const steps: { title: string; body: string }[] = [
 export default function GiftPage() {
   return (
     <>
-      <Section
-        as="h1"
+      {/* Hero (7 Dec 2026): "editorial", an oversized headline with the photo as a framed inset. */}
+      <PageHero
+        variant="editorial"
         eyebrow="Gift a stay"
         title="Give a night under the stars"
+        photo={heroPhoto("panorama-right-02")}
+        intro={
+          <p>A gift card that never expires.</p>
+        }
+      >
+        <a href="#gift-form" className={heroButton}>
+          Choose a gift
+        </a>
+      </PageHero>
+
+      <Section
+        id="gift-form"
         intro={
           <p>
-            A gift card for a stay in a cabin on wheels, at any of our open sites. It never expires, and they choose the
-            place, the cabin and the dates.
+            For a stay in a cabin on wheels, at any of our open sites. They choose the place, the cabin and the dates.
           </p>
         }
       >

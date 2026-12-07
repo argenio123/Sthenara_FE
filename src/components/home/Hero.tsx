@@ -1,8 +1,7 @@
 import type { CSSProperties } from "react";
-import Image from "next/image";
-import { cabinImage } from "@/content/cabins";
 import { site } from "@/content/site";
 import { FactText } from "@/components/ui/ToConfirm";
+import { HeroSlides } from "./HeroSlides";
 
 /** Stagger for the .fade-up entrance (globals.css). */
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
@@ -25,22 +24,14 @@ const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
  * Photo (owner, 4 Dec 2026): the Panorama on a ridge above the clouds at sunset
  * (public/images/concept/cabins/panorama-cloud-ridge.webp, the owner's chosen hero image).
  * The words sit on the left over a dark fade (owner, 4 Dec, after trying them on the right).
+ * Since 7 Dec 2026 it is the first of five photos that cross-fade (HeroSlides).
  */
-const HERO_PHOTO = "panorama-cloud-ridge";
-const HERO = {
-  caption: "the Panorama on a ridge above the clouds at sunset",
-  alt: "The glass-corner Panorama cabin on its two-axle trailer, on a grassy ridge above a sea of clouds at sunset.",
-};
 export function Hero() {
   const first = site.locations[0];
   return (
     <section aria-labelledby="home-title" className="relative isolate overflow-hidden bg-basalt text-shell">
-      <figure className="slow-zoom absolute inset-0 -z-10 m-0">
-        <Image src={cabinImage(HERO_PHOTO)} alt={HERO.alt} fill sizes="100vw" preload className="object-cover object-[30%_50%] md:object-center" />
-        <figcaption className="absolute right-3 top-3 rounded bg-basalt/80 px-2 py-1 text-xs text-shell">
-          Concept image: {HERO.caption}
-        </figcaption>
-      </figure>
+      {/* Five photos cross-fading, the owner's Panorama first (HeroSlides, 7 Dec 2026). */}
+      <HeroSlides />
       {/* Gradient keeps the words readable on any part of the photo. */}
       <div
         aria-hidden="true"
@@ -59,12 +50,10 @@ export function Hero() {
           >
             A night in the Sthenara cabin
           </h1>
+          {/* One long sentence (owner, 7 Dec 2026): where, for whom, and why Sthenara, from the site facts. */}
           <p className="fade-up text-lg" style={delay(160)}>
-            Set on a chosen site in the Philippines, <FactText fact={first.driveFromManila} />.
-          </p>
-          <p className="fade-up text-shell/90" style={delay(240)}>
-            For <FactText fact={site.guest.main} format={lowerFirst} />.{" "}
-            <span className="font-semibold text-shell">Why Sthenara:</span> <FactText fact={site.guest.difference} />.
+            On a hand-picked site in the Philippines, <FactText fact={first.driveFromManila} />, for{" "}
+            <FactText fact={site.guest.main} format={lowerFirst} />: <FactText fact={site.guest.difference} format={lowerFirst} />.
           </p>
         </div>
       </div>

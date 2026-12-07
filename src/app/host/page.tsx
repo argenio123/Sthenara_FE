@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHero, heroPhoto } from "@/components/ui/PageHero";
 import { site } from "@/content/site";
 import { isSample } from "@/content/types";
 import { HostInquiryForm } from "@/components/host/HostInquiryForm";
@@ -7,7 +8,7 @@ import { FactText, SampleTag } from "@/components/ui/ToConfirm";
 
 export const metadata: Metadata = {
   title: "Host a cabin",
-  description: "Have land within reach of Manila? How a Sthenara cabin could stand on it, and how to tell us about your land.",
+  description: "Do you have land a few hours from Manila? See how a Sthenara cabin could stand on it, and tell us about your land.",
 };
 
 /**
@@ -19,26 +20,31 @@ export default function HostPage() {
   const land = site.land;
   return (
     <>
-      <Section
-        as="h1"
+      {/* Hero (7 Dec 2026): "full", the full-width photo with the headline bottom-left. */}
+      <PageHero
+        variant="full"
         eyebrow="For landowners"
         title="Host a cabin"
+        photo={heroPhoto("gable-03")}
+        intro={<p>Do you have land a few hours from Manila?</p>}
+      />
+
+      <Section
+        tone="tide"
+        title="What we bring and do"
         intro={
           <>
-            <p>Have land within reach of Manila? We could place a Sthenara cabin on it and run the stays.</p>
+            <p>We could place a Sthenara cabin on your land and run the stays.</p>
             <p className="mt-3 text-base">
               How hosting works is not decided yet. This page shows an example of how it could work.
               {isSample(land) && <SampleTag decision={land.decision} />}
             </p>
+            <p className="mt-3 text-base">
+              <span className="font-semibold">Whose land the cabins stand on:</span> <FactText fact={land} />
+            </p>
           </>
         }
       >
-        <p className="max-w-2xl">
-          <span className="font-semibold">Whose land the cabins stand on:</span> <FactText fact={land} />
-        </p>
-      </Section>
-
-      <Section tone="tide" title="What we supply and handle">
         <ul className="grid gap-4 sm:grid-cols-3" data-reveal="stagger">
           <li className="lift rounded-lg border border-slate/30 bg-white p-5">
             <h3 className="text-xl">The cabin</h3>
@@ -56,7 +62,7 @@ export default function HostPage() {
           </li>
         </ul>
         <p className="mt-3 text-sm text-slate">
-          An example of the arrangement, not a set offer.
+          This is an example, not a set offer.
           {isSample(land) && <SampleTag decision={land.decision} />}
         </p>
       </Section>
@@ -64,11 +70,11 @@ export default function HostPage() {
       <Section title="What makes a good site">
         <ul className="max-w-2xl list-disc space-y-2 pl-5 text-lg">
           <li>About 2 to 3 hours by car from Manila</li>
-          <li>A road in that a car towing a cabin can use</li>
-          <li>A level spot for a towable cabin</li>
+          <li>A road that a car towing a cabin can drive on</li>
+          <li>A flat spot for a cabin on wheels</li>
         </ul>
         <p className="mt-3 text-sm text-slate">
-          Example criteria until the land model is decided.
+          These are examples until we decide how hosting works.
           {isSample(land) && <SampleTag decision={land.decision} />}
         </p>
       </Section>

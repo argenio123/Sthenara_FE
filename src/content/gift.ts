@@ -20,8 +20,8 @@ export const giftAmounts: GiftAmount[] = [
 
 export const giftTerms: string[] = [
   "No expiry: a gift card you pay for is valid until its value is used up (Gift Check Act of 2017, RA 10962).",
-  "Use it for any stay at an open site, in any cabin; the value comes off the total and you pay any difference.",
+  "Use it for any stay at an open site, in any cabin. We take its value off the total, and you pay the rest.",
   "If the stay costs less, the rest stays on the card for next time.",
-  "It cannot be exchanged for cash.",
+  "You cannot swap it for cash.",
   "Anyone who has the gift code can use it, so share it only with the person it is for. Lost it? We can send it again.",
 ];
