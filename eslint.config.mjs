@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Third-party files copied in as they are (the MapLibre worker for the 3D map).
+    "public/vendor/**",
   ]),
 ]);
 
