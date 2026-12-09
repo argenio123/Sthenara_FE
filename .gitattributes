@@ -1,0 +1,2 @@
+# Vendored files must stay byte-for-byte equal to their npm package (AreasMap3D.test.ts): no line-ending conversion.
+public/vendor/** -text
