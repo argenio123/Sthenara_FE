@@ -6,12 +6,14 @@ import { Section } from "@/components/ui/Section";
 /**
  * The cabins on the home page (3 Dec 2026): the five types as on /the-cabin, all built on road trailers and
  * towed by truck, each card linking to its own page. Values are samples (src/content/cabins.ts).
+ * No prices here (owner, 9 Dec 2026): each cabin's price is on its own page and on /the-cabin.
  */
 export function CabinTeaser() {
   return (
     <Section
       id="the-cabin"
       tone="tide"
+      wide
       eyebrow="Our cabins"
       title="Five cabins, all on wheels"
       intro={
@@ -26,7 +28,7 @@ export function CabinTeaser() {
       <ul className="grid gap-6 md:grid-cols-2 lg:gap-8" data-reveal="stagger">
         {cabinTypes.map((c, i) => (
           <li key={c.slug} className={i === 0 ? "md:col-span-2" : ""}>
-            <CabinTypeCard cabin={c} featured={i === 0} index={i} />
+            <CabinTypeCard cabin={c} featured={i === 0} index={i} showPrice={false} />
           </li>
         ))}
       </ul>

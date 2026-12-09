@@ -6,6 +6,7 @@ import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { conceptImages, towableConcepts } from "@/content/images";
 import { site } from "@/content/site";
 import { FactText } from "@/components/ui/ToConfirm";
+import { CROP, photoFocusStyle } from "@/lib/photoStyle";
 
 /**
  * Sthenara's own role (04-the-sthenara-system §2): it chooses the sites, places the cabins
@@ -106,7 +107,7 @@ export function WhatWeDo() {
         </div>
 
         <div id="role-panel" role="tabpanel" aria-labelledby={`role-tab-${active}`} className="min-w-0">
-          <figure className="relative aspect-[3/2] overflow-hidden rounded-lg bg-tide">
+          <figure className={`relative ${CROP.card} overflow-hidden rounded-lg bg-tide`}>
             <Image
               key={role.image.src}
               src={role.image.src}
@@ -114,6 +115,7 @@ export function WhatWeDo() {
               fill
               sizes="(min-width: 1152px) 640px, (min-width: 768px) 56vw, 100vw"
               className="fade-up object-cover"
+              style={photoFocusStyle(role.image.src, "card")}
             />
             <figcaption className="absolute bottom-2 left-2 rounded bg-basalt/80 px-2 py-1 text-xs text-shell">
               Concept image: {role.image.label}

@@ -1,0 +1,281 @@
+{
+  "grade": {
+    "version": 1,
+    "recomb": [
+      [
+        1.04,
+        0.02,
+        -0.02
+      ],
+      [
+        0.01,
+        1,
+        0
+      ],
+      [
+        -0.02,
+        0.02,
+        0.95
+      ]
+    ],
+    "saturation": 0.88,
+    "linear": {
+      "a": [
+        0.94,
+        0.94,
+        0.94
+      ],
+      "b": [
+        12,
+        10,
+        8
+      ]
+    },
+    "webp": {
+      "quality": 85,
+      "effort": 5
+    }
+  },
+  "files": {
+    "cabin-exterior-towable.webp": {
+      "original": "db8cfe33bbd4c7e28bb754655da7d48feedd7982a51cc17cfb10a22d5e359d15",
+      "graded": "1dbe0205c16b983278e0dd984eb92e85eff8980315b8f8009b1d214c397df00a"
+    },
+    "cabin-exterior.webp": {
+      "original": "75fde077409a32987aed140ff0bdae18a903c4e231bf8fb6aa06c972f40daee3",
+      "graded": "9b06b919594a510bc6393662485ed404f66300aa141efedcb01b67f822aa156f"
+    },
+    "cabin-towable-ph.webp": {
+      "original": "5c89b868fed2e265c748d7ed42697206568ed6fb2b376562fec1a6a7986e1eb8",
+      "graded": "84bd174af6e8ad0e87a6106352daf5020187c695d120c36646796f6fccd317cb"
+    },
+    "cabins/barrel-01.webp": {
+      "original": "b2677c36f06435a945214512eb06208200057761363fef019d2af36c5ba8b871",
+      "graded": "e3eb4249d344c411399809649e59afe4f05515f3e60d94b4519c8d4e38f6bb4e"
+    },
+    "cabins/barrel-02.webp": {
+      "original": "00a445028404ab9b27ae14ae87e13fd407ba33ce7f999c678ffbe5d59e3bb2cc",
+      "graded": "ea47ee60fd7bff1fdb6686cc0ddbda49157875ae61eabbc71ba8d503bd63dbf3"
+    },
+    "cabins/barrel-03.webp": {
+      "original": "c2dee1c2eafa44b85ae4013ce25d7c6ebe2b82ffe34c07d058f80d795e431c55",
+      "graded": "672982e9d49b2044cb5959475d1f96aabba879a309e704b4cec78b8014587fb3"
+    },
+    "cabins/barrel-04.webp": {
+      "original": "015b39a83ed6bf3e4bd44da45c4424301e803d941fcec8dc77155bd6c62fcb3f",
+      "graded": "0d241def08549acb56cec3db176aa44052c26c86f590ea847efec9b71837a882"
+    },
+    "cabins/basalt-01.webp": {
+      "original": "c551c6baf887b6982cbbd953a439b7e70925235699b18595aad8ea22ee6bebd4",
+      "graded": "3eec32d8008d0410bda8671f9684b5d1b98e442776055df5d088eb622994c177"
+    },
+    "cabins/basalt-02.webp": {
+      "original": "9bc9297412c27f44357422bed253cec2ffd20880e9e9267e34bb2e6f98916894",
+      "graded": "32ae3ecb6cb61d3a825202d7636d22c16594061637759cb90ac4cefae8fbfba8"
+    },
+    "cabins/basalt-03.webp": {
+      "original": "2b9c135ca5abb9bbc1ef6fb79732081de19918e17d561397ccc68f9b67fe0065",
+      "graded": "fcde767ee8f4d58cb9c6f3acec6ee9269e6bb84c3dc3c2271e347cb5dcb15a41"
+    },
+    "cabins/basalt-04.webp": {
+      "original": "55b58b4825e3f135e01b4c7727244dcc5a33bf836215f5810ac7dfc15d33acf8",
+      "graded": "34ee9c171a9b541618fc9d9e62ff4efca6019be08e8ede20927ad4f5a61b212e"
+    },
+    "cabins/gable-01.webp": {
+      "original": "4ad773d045de0dafd3d8425b58b2cafb9413fa670038414ae1691ba009ca6c3e",
+      "graded": "672ea95c74e2f23a87adeba4038e08fbe349cfeccd52c8611a324d1a39717b1b"
+    },
+    "cabins/gable-02.webp": {
+      "original": "5972da690b9594e8d4951de83618fe10d49b6ea55443d08d660cae52ff72d3ca",
+      "graded": "86a79ebbd881ed61085184e6b385ba9ed6e54586dd5ccdc06389e182fa9b52dc"
+    },
+    "cabins/gable-03.webp": {
+      "original": "d936562ae3df930fc7416701ac489ce3c46a987535340a8f0442f419e95edea0",
+      "graded": "dce605f07802363c9b0a69ed81d2caa08b982820f3e9f55d1cb7b973cbb76d48"
+    },
+    "cabins/gable-04.webp": {
+      "original": "d0a7f341be9bf0b3ebc41a31e844bfaa73c52cd65a94bbd8d28088751d0d698c",
+      "graded": "a801debd34e25f41b0ee5fa519137dac19d7b6ce04a708beadcb638637705a3a"
+    },
+    "cabins/loft-01.webp": {
+      "original": "9cc99c184d74abeb47a606075c992dda3dded2ab4f3ea1c0e409fba4c06dbb02",
+      "graded": "61feeb0986c958131e0dbae5cb2739fba8ec6a3e37c36b92755c603b39036c91"
+    },
+    "cabins/loft-02.webp": {
+      "original": "3355771b495c0fe33e6bc7a510ea83e903aaed1237ef0f56210fb8a68626c31b",
+      "graded": "a35f04a639d2e52ae786a253ab130395bbc2976e185144cb477827729185b8df"
+    },
+    "cabins/loft-03.webp": {
+      "original": "d0b569acb3eae40c71aa111dae4605e2f0209946434fa61b0b8e1a4162e4cea1",
+      "graded": "42787a2254be92486205f3a0e4fabc811cbf1b43f1b6b5cb1ab32e4f21c8ac34"
+    },
+    "cabins/loft-04.webp": {
+      "original": "2fa4b702a3b4e79e30b4ae8ded263f0128a4d31fc998e20f4a3a8979a070ae6e",
+      "graded": "9c39e06c7d4015d9001aa8d0104ea2c5ca44964733dbadbedf5cc6c7184e3482"
+    },
+    "cabins/panorama-cloud-ridge.webp": {
+      "original": "66fe5947cfe44d16816d9201bb30c6e09caa5f7ee3d21adc2ffa8ac2259ce2c1",
+      "graded": "5d4c95e584d9307d81b24bf4f66396c6606f225ab38fba1efd18002ed2ed9350"
+    },
+    "cabins/panorama-right-01.webp": {
+      "original": "9ecf95c64735fb90ab3b22886652802c9844172eed59dcc688ddbe6be0a61f48",
+      "graded": "b905af05bb985064ef9fcda8a32145c82de6ae01190d89a1b828cd2f841b2e71"
+    },
+    "cabins/panorama-right-02.webp": {
+      "original": "c06c82d4b44773dc29b441192caeeff4106a991b1b05f12afb66755593366cad",
+      "graded": "1eb8cd8b8569b137003196682eaeac68834b10fabf00480ea05d281c39718c31"
+    },
+    "cabins/panorama-right-03.webp": {
+      "original": "f28c1245437cc3188182c18826c5a81b45304c037c644078298447c3fd70af0a",
+      "graded": "1745ad7e3d0233ac1cf4b31f0805e3774928c5578c5248be0ac1cb3ebfc213c7"
+    },
+    "cabins/panorama-right-04.webp": {
+      "original": "8f4a46761df8990fd0a135e022193ef2a2a02fd68e7c3c8f97678f1affaf4f76",
+      "graded": "95a6ccd08842934af12dbeaaeacaac31f026809518840c4a2710190e294d6fed"
+    },
+    "coast-blue-hour-towable.webp": {
+      "original": "900d6030fb1d14805d738b95b22b870052e5ab58bb4629963903c335ffb829d3",
+      "graded": "80459318ed888cdbe009c0bc4885708fd1d9d054123e654e2ba67b97e70626c4"
+    },
+    "coast-blue-hour.webp": {
+      "original": "48b715bd8902ccaef5c365ad9ae246a977681a80a4cf38004383c45008fbfe1e",
+      "graded": "1c49072e8b072c2b1e7304113218fe8bb6b8079dc9bb493a32298d7065af418d"
+    },
+    "hero-highland-dawn.webp": {
+      "original": "4e4ca6ff5c6faeb119462916f29c0e0731fc6a9b1044d90c09afbb4d5f720233",
+      "graded": "88f4bf18c6a10a16dfc3243d40c078621fa8a2991347ee3000747c2cf486dcb2"
+    },
+    "hero-highland-towable.webp": {
+      "original": "675dd2495680efc85fa4501293dbf7af062a2092677665588b6762e5588100d5",
+      "graded": "dfa4af54eb7bdd41dde5dbea77f6b1f2a22f48d126543ac73c7749500dfe1a34"
+    },
+    "interior-kitchenette.webp": {
+      "original": "6361025ec6deec7222d45cf3b84d171db1ef737f0581584f074052949f719df6",
+      "graded": "87d1f77353201147351c9781b4c1bf0fe4bfc97f178e655f019b4d37f0d2a67c"
+    },
+    "interior-window-rain.webp": {
+      "original": "63b8edebe1dd8682c40175e4ce9c1284ac5f6d7dd35d57f2d18576440cde4959",
+      "graded": "831f5809a84082046727867a7123aed2468efd58c6487071abcbe2632f2b9078"
+    },
+    "towable-gallery/towable-01.webp": {
+      "original": "cbb33bb1630d64f5da69fbe75a55e005015527892ef64bfcea9ce20c594e835d",
+      "graded": "06e0289d30d2453cc90dfa8a35894af011d3cc01e6ef08a95176301d23460230"
+    },
+    "towable-gallery/towable-02.webp": {
+      "original": "dec6c1f1ae52dee38082a126fb027926b7d0cdbc410e34e23512b536931680e1",
+      "graded": "1ce6b81b243c92a7eb19315d644ac6344ea183e6cfec3d298b24a360e8beb64e"
+    },
+    "towable-gallery/towable-03.webp": {
+      "original": "d08ffa91da2948decaca2c0f115b78d487151fa0fe42e39ea2f99475f7913533",
+      "graded": "97534aeb3319883b821b2f134f352d12be2b22854109e1cdcc5a9769c98bfb23"
+    },
+    "towable-gallery/towable-04.webp": {
+      "original": "7d6c3863245b01ae2c34a9d50ed5bf3ec38d0fb53cc3c3414ffffbb016df91e4",
+      "graded": "a7513c532366dd7d4dfb8ad80d250f4fd94e31e68732235af8d20d6d57e40530"
+    },
+    "towable-gallery/towable-05.webp": {
+      "original": "34f4598fcdc6beec1fa2cfb68deede7a244122b244b94880dea6efef2beabb97",
+      "graded": "acfdcd17732bac9fc824b0e18bf1e09ac7bce15a7e6a9dbbb38b5c48b6d4bd41"
+    },
+    "towable-gallery/towable-06.webp": {
+      "original": "a6beb3d2e89e60d2b01a42431d5d84e72941cc19fa0fdf3bfcd166e8a227856e",
+      "graded": "2fa6f79e64489ee631e28edc7e32020863070449a9fa3e43c70bb3d8e12d5572"
+    },
+    "towable-gallery/towable-07.webp": {
+      "original": "892acac2cd8242b9eeafa59d55b2cdbeac0d171605e264a78d0cfd0e4e5ce3ca",
+      "graded": "a1b84b682e90fa2318ab54de94f62051ff1f53311fe350d6358deda1498eedff"
+    },
+    "towable-gallery/towable-08.webp": {
+      "original": "ace9f98c4eb31d0d261e1131a44c09d795e446fcf8f93601a01d8b38f389a684",
+      "graded": "d571bd2edd3ee4fdba860becce4ccee143c8ed605b0db51bab76189b7c8e351e"
+    },
+    "towable-gallery/towable-09.webp": {
+      "original": "db67b96f83c03eb0705b82317ded1fc5aadeef08395b47ccc066a5781567a4c8",
+      "graded": "5cc6af00df0799f9f90119c055cf124b39ec7fd865cf26090fc2e460788d2eab"
+    },
+    "towable-gallery/towable-10.webp": {
+      "original": "bfbee74fbd688bf3cb141a474875b6061b2016b92e01ce737a60422d7c8a58fa",
+      "graded": "12079d2a70d0e3491414f55f3944c37738a23ccdbbab27bb3b4ccce373d651a4"
+    },
+    "towable-gallery/towable-11.webp": {
+      "original": "df2fa02485c27ef017f7af0268cc6434e5102d261b743530e0d0e4d11b605b18",
+      "graded": "eb1b8997c74119ab04310092c8b015c1ad14460ab1b7160d1c785dd78eb9e12b"
+    },
+    "towable-gallery/towable-12.webp": {
+      "original": "cf470b7131831c58991c9a5ff8c9355e8fd96bbfc634ec890ea7a21c4e202bca",
+      "graded": "f364e5c8f529836881585f3319fc645dfe921b0bdf12fcdb202316d7591aa12c"
+    },
+    "towable-gallery/towable-13.webp": {
+      "original": "e6d313bc4d1d475d692e8c21560ae4a6500c0ab32089ffe3558cd3251be475c4",
+      "graded": "b4234341d12ae2c177ee70bdfeec16b2dd2679a17e15779296a030e59e76066f"
+    },
+    "towable-gallery/towable-14.webp": {
+      "original": "d37a3a79cfa55ee2985236af1b6c6b8f62a88cd6c2890bc6e08913d8df8899e8",
+      "graded": "fdaf093a0e65acc905ba2689391957f31cb8d17ac2fe0b1137d43dd75e1aa326"
+    },
+    "towable-gallery/towable-15.webp": {
+      "original": "0cb70f6c7bc638fadd788aa63765585b636ac013b7842cbb4354fa71ce12a95b",
+      "graded": "0bc516ba5dd1559f1006a4cab2b87b00170ddb33d7b148dff48fa220f47c31e1"
+    },
+    "towable-gallery/towable-16.webp": {
+      "original": "abdc45f6460a68bc0ee6dfe4108f4adbef3b526636dfe0f9b0e51f011aac420a",
+      "graded": "faad4066367a6181bc84c1d9b47b4b7b85693fee5f351fe678155ddcf6b05d54"
+    },
+    "towable-gallery/towable-17.webp": {
+      "original": "0c8609bac2d7c0918b10cfcc4e9224c85760bb11f30ca87b433b042bb433ba48",
+      "graded": "a63a8487252c3ff980b19c9701f65b81e53bac8317120bde354fb7f7f9553b9a"
+    },
+    "towable-gallery/towable-18.webp": {
+      "original": "5f24058db1ff815920fbd14aac9be8d619df9af148af5260f9eedbc8b2a75784",
+      "graded": "6fddc783b7b799cfef8702281c3521e9f92c07ff0556bd64eb3e6a315da041c9"
+    },
+    "towable-gallery/towable-19.webp": {
+      "original": "cc4ca699967df3a1c40d89b0e16bb0a02c40fa1745173ac6d6a0d3eafe5bc9d7",
+      "graded": "f76106fcb8af269973797bfa4c8431f80e6c10b78da4ff2b7996721d6ca65318"
+    },
+    "towable-gallery/towable-20.webp": {
+      "original": "0b8ad33e771218159d70fb93f516aa8d10a961f7b369446b1e28a18e4c0e8de1",
+      "graded": "c6e2cd6de3bd4012539b2bd239522b262c19b0b0716fac164cee3aa3e559f3cc"
+    },
+    "towable-gallery/towable-21.webp": {
+      "original": "313f2d14470e2f6f9f63b32697b7f49de4581330ec64166c86279951b1c7f226",
+      "graded": "4a50e8e9f88a59bf9b99463d20ece35a723cee5bf1cce3a30dbc55ec9aeb3a60"
+    },
+    "towable-gallery/towable-22.webp": {
+      "original": "56ecf442a2583f9553aa9b7a278a8190fd7d8a6ebb26de31d25031c7365e1547",
+      "graded": "c650ef957825902368033433d524dea799526d7247c8e2d05abb00b0def8165d"
+    },
+    "towable-gallery/towable-23.webp": {
+      "original": "852b5faf03f32ddd1a47f346903346486cf02642588a398288215841b9ba1b39",
+      "graded": "8051ba9cc76d0fdae92e12653a02f4031ebe516d40b39d3a9eae30c9abd1607b"
+    },
+    "towable-gallery/towable-24.webp": {
+      "original": "9a68082f4be780d00665858aac53ca37c6e3913d1ad508572e2a4167f046443e",
+      "graded": "bf84d9919bb2207aecf69ab055ce5c7c4b97c64b4c8b529ec9d835a60fb08b2d"
+    },
+    "towable-gallery/towable-25.webp": {
+      "original": "60b4beb9f0d9257673c7cb65a52a6cd2abbf70cedbd6bf664478929818d6b5c3",
+      "graded": "fd1e297c4c40acd8ef78eb2a30bb84aa3ca5a7314291d17e121363160a2cc17d"
+    },
+    "towable-gallery/towable-26.webp": {
+      "original": "ab52798c053af532b85aec6f3c66d0590da24d67af64322f1449b4bd5bcd99b8",
+      "graded": "3c75af82ae4cf1455c36192a9ed5e346ad6dff74dad21be08f1183b8b18513be"
+    },
+    "towable-gallery/towable-27.webp": {
+      "original": "02d2fb6d5f42368c1e6be4eb79889ac4c6f4d043b832ce4ebb8e841671c53feb",
+      "graded": "0515edee1d4a4fc10f0f4a9427e781277e7bf53acaba7ae997962f286afe3f99"
+    },
+    "towable-gallery/towable-28.webp": {
+      "original": "d8192490d293d929d12cb133485cff79397bdf0594c491c5d414cfdc4710a5ab",
+      "graded": "32938c70fe9426c9c5b35ce82a956ea20de19ab6d62251324b2ce40ec60d2d72"
+    },
+    "towable-gallery/towable-29.webp": {
+      "original": "0705f6971351724e7af5bd065a1ea417e799182ea74a3bab47f0f6a984690eac",
+      "graded": "90a87402574ee026c9cc9652c8d4313bf9fcb7a7fffc162811f210a283de2545"
+    },
+    "towable-gallery/towable-30.webp": {
+      "original": "13fc3f3dd500e548aeae23e4ac08345922368c0c8f2aa4a395d059c2ece27d8d",
+      "graded": "8b74564516d24b95da6b110c0b42df2d7f3c3ee0373deaa79f8c9a1cbc6524de"
+    }
+  }
+}

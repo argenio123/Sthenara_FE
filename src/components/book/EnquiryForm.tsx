@@ -18,6 +18,7 @@ import {
   firstInvalid,
   pickSite,
   siteLabel,
+  stayFromQuery,
   toEnquiry,
   type FieldKey,
   type FormValues,
@@ -37,16 +38,27 @@ const steps: { key: Step; title: string }[] = [
 
 const slugs = site.locations.map((l) => l.slug);
 
-/** Reads ?site= and pre-selects it. The page wraps this in <Suspense>. */
+/**
+ * Reads ?site= (and, since 9 Dec 2026, ?checkIn=, ?checkOut= and ?guests= from the stay bar on /locations) and fills the
+ * form in with them. The page wraps this in <Suspense>.
+ */
 export function EnquiryFormFromUrl() {
-  const param = useSearchParams().get("site");
-  return <EnquiryForm initialSite={pickSite(param, slugs)} />;
+  const params = useSearchParams();
+  const stay = stayFromQuery((key) => params.get(key), slugs);
+  return <EnquiryForm initialSite={stay.site} initial={stay} />;
 }
 
 /** The Book flow: form, then summary, then send. Nothing leaves the page until the guest presses "Send inquiry". */
-export function EnquiryForm({ initialSite = pickSite(null, slugs) }: { initialSite?: string }) {
+export function EnquiryForm({
+  initialSite = pickSite(null, slugs),
+  initial,
+}: {
+  initialSite?: string;
+  /** Stay details to start from (from the link); the rest starts empty. */
+  initial?: Partial<FormValues>;
+}) {
   const [step, setStep] = useState<Step>("form");
-  const [values, setValues] = useState<FormValues>(() => emptyValues(initialSite));
+  const [values, setValues] = useState<FormValues>(() => ({ ...emptyValues(initialSite), ...initial }));
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const headingRef = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);

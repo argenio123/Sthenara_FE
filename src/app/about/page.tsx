@@ -11,6 +11,7 @@ import type { ReactNode } from "react";
 import { PhotoSlot } from "@/components/ui/Slots";
 import { FactText } from "@/components/ui/ToConfirm";
 import { cormorant } from "@/lib/displayType";
+import { CROP, photoFocusStyle } from "@/lib/photoStyle";
 import { PageHero, heroPhoto } from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
@@ -184,12 +185,26 @@ export default function AboutPage() {
             </div>
 
             <div className="relative lg:col-span-7" data-reveal data-reveal-delay="short">
-              <figure className="relative ml-auto aspect-[3/2] w-full overflow-hidden rounded-2xl bg-tide sm:w-[88%]">
-                <Image src={INTRO_MAIN.src} alt={INTRO_MAIN.alt} fill sizes="(min-width: 1152px) 600px, (min-width: 640px) 88vw, 100vw" className="object-cover" />
+              <figure className={`relative ml-auto ${CROP.card} w-full overflow-hidden rounded-2xl bg-tide sm:w-[88%]`}>
+                <Image
+                  src={INTRO_MAIN.src}
+                  alt={INTRO_MAIN.alt}
+                  fill
+                  sizes="(min-width: 1152px) 600px, (min-width: 640px) 88vw, 100vw"
+                  className="object-cover"
+                  style={photoFocusStyle(INTRO_MAIN.src, "card")}
+                />
                 <span className="absolute left-3 top-3 rounded bg-basalt/80 px-2 py-0.5 text-xs text-shell">Concept</span>
               </figure>
-              <figure className="absolute -bottom-10 left-0 hidden aspect-[4/5] w-[34%] overflow-hidden rounded-2xl border-4 border-shell bg-tide shadow-[0_24px_60px_-30px_rgba(28,43,48,0.6)] sm:block">
-                <Image src={INTRO_SIDE.src} alt={INTRO_SIDE.alt} fill sizes="(min-width: 1152px) 240px, 34vw" className="object-cover" />
+              <figure className={`absolute -bottom-10 left-0 hidden ${CROP.tile} w-[34%] overflow-hidden rounded-2xl border-4 border-shell bg-tide shadow-[0_24px_60px_-30px_rgba(28,43,48,0.6)] sm:block`}>
+                <Image
+                  src={INTRO_SIDE.src}
+                  alt={INTRO_SIDE.alt}
+                  fill
+                  sizes="(min-width: 1152px) 240px, 34vw"
+                  className="object-cover"
+                  style={photoFocusStyle(INTRO_SIDE.src, "tile")}
+                />
                 <span className="absolute left-2 top-2 rounded bg-basalt/80 px-2 py-0.5 text-xs text-shell">Concept</span>
               </figure>
               <dl className="relative z-10 -mt-8 ml-auto flex w-fit divide-x divide-slate/15 rounded-2xl bg-white px-2 py-4 shadow-[0_24px_60px_-30px_rgba(28,43,48,0.5)] sm:absolute sm:-top-8 sm:right-6 sm:mt-0">
@@ -234,8 +249,15 @@ export default function AboutPage() {
         <Overlap
           side="left"
           photo={
-            <figure className="zoom-img relative aspect-[4/3] overflow-hidden rounded-lg bg-tide">
-              <Image src={LETTER.src} alt={LETTER.alt} fill sizes="(min-width: 1152px) 730px, (min-width: 768px) 66vw, 100vw" className="object-cover" />
+            <figure className={`zoom-img relative ${CROP.card} overflow-hidden rounded-lg bg-tide`}>
+              <Image
+                src={LETTER.src}
+                alt={LETTER.alt}
+                fill
+                sizes="(min-width: 1152px) 730px, (min-width: 768px) 66vw, 100vw"
+                className="object-cover"
+                style={photoFocusStyle(LETTER.src, "card")}
+              />
               <figcaption className="absolute bottom-2 right-2 rounded bg-basalt/80 px-2 py-1 text-xs text-shell">
                 Concept image: {LETTER.caption.toLowerCase()}
               </figcaption>
@@ -284,7 +306,7 @@ export default function AboutPage() {
           photo={
             <PhotoSlot
               label="a cabin on its trailer, hooked up and ready to move"
-              ratio="4/3"
+              shape="card"
               image="towable"
               sizes="(min-width: 1152px) 730px, (min-width: 768px) 66vw, 100vw"
             />

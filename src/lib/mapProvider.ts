@@ -126,8 +126,27 @@ export const mapProvider: ResolvedProvider = resolveMapProvider(
   process.env.NEXT_PUBLIC_MAP_KEY,
 );
 
-/** "OpenStreetMap, Esri (satellite view) and OpenTopoMap (terrain view)" */
+/**
+ * Ground heights for the 3D map of all areas on /locations (9 Dec 2026): Terrain Tiles on AWS Open Data (Mapzen's
+ * elevation set, "terrarium" encoding), free with no key, whatever the provider above. Credit as Tilezen asks.
+ */
+export const terrainHeights = {
+  url: "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+  encoding: "terrarium" as const,
+  maxZoom: 15,
+  attribution: '<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Heights &copy; Mapzen, AWS Open Data</a>',
+  service: "Amazon Web Services (heights for the 3D map)",
+};
+
+/** A tile spec as a list of URLs for MapLibre: one per subdomain, standard (not retina) tiles. */
+export function rasterTiles(t: Pick<TileSpec, "url" | "subdomains">): string[] {
+  const url = t.url.replace("{r}", "");
+  if (!url.includes("{s}")) return [url];
+  return (t.subdomains ?? "abc").split("").map((s) => url.replace("{s}", s));
+}
+
+/** "OpenStreetMap, Esri (satellite view), OpenTopoMap (terrain view) and Amazon Web Services (heights for the 3D map)" */
 export function servicesSentence(p: MapProvider = mapProvider.provider): string {
-  const s = p.services;
+  const s = [...p.services, terrainHeights.service];
   return s.length < 2 ? (s[0] ?? "") : `${s.slice(0, -1).join(", ")} and ${s[s.length - 1]}`;
 }

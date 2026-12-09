@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 import { DragScroll } from "@/components/ui/DragScroll";
 import { towableConcepts } from "@/content/images";
 import { settingFor } from "@/content/settings";
+import { CROP, photoFocusStyle } from "@/lib/photoStyle";
 
 /** Concept images that no other home-page card shows (cabin cards: cabins.ts; site cards: areas.ts). */
 const picks = ["18", "28", "03", "21", "17", "20", "12", "06"];
@@ -33,7 +34,9 @@ export function SceneryStrip() {
 
   return (
     <section aria-labelledby="scenery-title" className="overflow-hidden bg-basalt text-shell">
-      <div className="mx-auto max-w-6xl px-4 pt-12 sm:px-6 sm:pt-16" data-reveal>
+      {/* 9 Dec 2026 (owner: "so much space, expand this so that it covers the space"): the heading and the strip run the
+          full width of the screen, not the page's centre column, with the same side margin. */}
+      <div className="px-4 pt-12 sm:px-6 sm:pt-16 lg:px-10" data-reveal>
         <p className="label-caps text-mango">Why on wheels</p>
         <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
           <h2 id="scenery-title" className="max-w-2xl text-3xl sm:text-4xl">
@@ -55,28 +58,34 @@ export function SceneryStrip() {
       {/* Drag with the mouse, swipe on touch, arrow keys on the keyboard (DragScroll). */}
       <DragScroll
         label="Concept images by setting: drag or swipe sideways"
-        className="snap-strip mx-auto mt-6 max-w-6xl overflow-x-auto px-4 pt-2 pb-12 sm:px-6 sm:pb-16"
+        className="snap-strip mt-6 scroll-px-4 overflow-x-auto px-4 pt-2 pb-12 sm:scroll-px-6 sm:px-6 sm:pb-16 lg:scroll-px-10 lg:px-10"
       >
-        {/* 7 Dec 2026 (owner: "the image is too small"): every card is the same height (22rem on a phone, 30rem on a
-            desktop) and as wide as its own photo, so each picture is shown whole and about twice the size it was. The
-            text sits under the photo; the photo wipes open as the strip appears and the light sweeps over it on hover. */}
-        <ul className="flex w-max items-start gap-5 [--h:22rem] sm:[--h:30rem]" data-reveal="stagger">
+        {/* 7 Dec 2026 (owner: "the image is too small"): every photo is the same height (22rem on a phone, 30rem on a
+            desktop, taller on wide screens: 34rem from 1280 px, 38rem from 1536 px), about twice the size it was. 9 Dec 2026: every photo is also the site-wide card crop, 3:2
+            (src/lib/photoStyle.ts), so the cards are all one size. The text sits under the photo; the photo wipes open
+            as the strip appears. The light sweep on hover was removed (owner, 9 Dec 2026). */}
+        <ul className="flex w-max items-start gap-5 [--h:22rem] sm:[--h:30rem] xl:[--h:34rem] 2xl:[--h:38rem]" data-reveal="stagger">
           {items.map((c, i) => {
             const s = settingFor(c.setting);
-            const ratio = c.width / c.height;
             return (
               <li
                 key={c.id}
-                className="lift zoom-img shrink-0 overflow-hidden rounded-2xl bg-shell/5 ring-1 ring-shell/10"
-                style={{ width: `min(calc(var(--h) * ${ratio.toFixed(4)}), 86vw)` } as CSSProperties}
+                className="lift zoom-img w-[min(calc(var(--h)*1.5),86vw)] shrink-0 overflow-hidden rounded-2xl bg-shell/5 ring-1 ring-shell/10"
               >
                 <Link href={s ? `/places/${s.slug}` : "/about#concepts"} draggable={false} className="group flex h-full flex-col">
                   <span
-                    className="img-wipe shine relative block overflow-hidden"
-                    style={{ aspectRatio: `${c.width} / ${c.height}`, "--i": i } as CSSProperties}
+                    className={`img-wipe relative block ${CROP.card} overflow-hidden`}
+                    style={{ "--i": i } as CSSProperties}
                   >
                     <span className="img-wipe-inner absolute inset-0">
-                      <Image src={c.src} alt={c.alt} fill sizes="(min-width: 640px) 540px, 86vw" className="object-cover" />
+                      <Image
+                        src={c.src}
+                        alt={c.alt}
+                        fill
+                        sizes="(min-width: 1536px) 912px, (min-width: 1280px) 816px, (min-width: 640px) 720px, 86vw"
+                        className="object-cover"
+                        style={photoFocusStyle(c.src, "card")}
+                      />
                     </span>
                     <span className="absolute left-3 top-3 z-[2] rounded bg-basalt/80 px-2 py-0.5 text-xs">Concept</span>
                     <span className="absolute right-3 top-3 z-[2] rounded-full bg-mango px-3 py-1 text-xs font-semibold text-basalt">

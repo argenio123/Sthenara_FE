@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { KeyboardEvent, MouseEvent } from "react";
 import { site } from "@/content/site";
 import { isKnown } from "@/content/types";
@@ -43,10 +44,28 @@ function closeOnEscape(ev: KeyboardEvent<HTMLDetailsElement>) {
 }
 
 /**
+ * The logo goes home. On the home page itself a link to "/" did nothing useful (owner, 9 Dec 2026: clicking the
+ * logo from the reviews did not go back up): the router treats it as the same page and keeps the scroll. So there it
+ * jumps straight back to the top instead, with no scrolling animation (owner, 9 Dec 2026), and drops any #hash.
+ * A click with Ctrl, Cmd, Shift or Alt, or with another button, keeps the browser's own behaviour (new tab, etc.).
+ */
+function useHomeClick() {
+  const pathname = usePathname();
+  return (e: MouseEvent<HTMLAnchorElement>) => {
+    if (pathname !== "/" || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    // Straight to the hero, with no scrolling animation (owner, 9 Dec 2026).
+    window.scrollTo({ top: 0, behavior: "instant" });
+    if (window.location.hash) window.history.replaceState(window.history.state, "", "/");
+  };
+}
+
+/**
  * Desktop: wordmark, five plain menu words, one "Book" button; sticky.
  * Phone: four equal cells [Menu] [Ask or Call] [Sthenara] [Book]; sticky (01-brand-kit U1).
  */
 export function Header() {
+  const onHomeClick = useHomeClick();
   return (
     <header className="sticky top-0 z-40 border-b border-slate/25 bg-shell/95 backdrop-blur">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:bg-white focus:p-2">
@@ -55,7 +74,7 @@ export function Header() {
 
       {/* Desktop */}
       <div className="mx-auto hidden h-16 max-w-6xl items-center justify-between px-6 md:flex">
-        <Link href="/" className="flex items-center" aria-label="Sthenara, home">
+        <Link href="/" onClick={onHomeClick} className="flex items-center" aria-label="Sthenara, home">
           <Logo variant="horizontal" height={20} />
         </Link>
         <nav aria-label="Main">
@@ -89,7 +108,7 @@ export function Header() {
           </nav>
         </details>
         <ContactCell />
-        <Link href="/" className={`${cell} border-r border-slate/25`} aria-label="Sthenara, home">
+        <Link href="/" onClick={onHomeClick} className={`${cell} border-r border-slate/25`} aria-label="Sthenara, home">
           <Logo variant="horizontal" height={13} />
         </Link>
         <Link href="/book" className={`${cell} bg-lagoon text-white`}>

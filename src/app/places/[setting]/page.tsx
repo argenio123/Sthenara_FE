@@ -9,6 +9,7 @@ import { towableConcepts } from "@/content/images";
 import { getSetting, settings } from "@/content/settings";
 import { Section } from "@/components/ui/Section";
 import { CabinTypeCard } from "@/components/cabin/CabinTypeCard";
+import { CROP, photoFocusStyle } from "@/lib/photoStyle";
 
 type Props = { params: Promise<{ setting: string }> };
 
@@ -72,7 +73,7 @@ export default async function SettingPage({ params }: Props) {
       </Section>
 
       {sites.length > 0 && (
-        <Section tone="tide" title="Sthenara sites here" intro={<p>One is open for inquiries; the others are planned areas.</p>}>
+        <Section tone="tide" wide title="Sthenara sites here" intro={<p>One is open for inquiries; the others are planned areas.</p>}>
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal="stagger">
             {sites.map((a) => (
               <li key={a.slug}>
@@ -80,8 +81,15 @@ export default async function SettingPage({ params }: Props) {
                   href={`/locations/${a.slug}`}
                   className="lift zoom-img flex h-full flex-col overflow-hidden rounded-xl border border-slate/30 bg-white"
                 >
-                  <span className="relative block aspect-[3/2] overflow-hidden bg-tide">
-                    <Image src={areaImage(a.image)} alt="" fill sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                  <span className={`relative block ${CROP.card} overflow-hidden bg-tide`}>
+                    <Image
+                      src={areaImage(a.image)}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1920px) 620px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover"
+                      style={photoFocusStyle(areaImage(a.image), "card")}
+                    />
                     <span className="absolute bottom-2 left-2 rounded bg-basalt/80 px-2 py-0.5 text-xs text-shell">Concept image</span>
                   </span>
                   <span className="flex flex-1 flex-col gap-1 p-5">
@@ -103,7 +111,7 @@ export default async function SettingPage({ params }: Props) {
         </Section>
       )}
 
-      <Section title={s.key === "road" ? "Every cabin travels" : "Cabins that fit this place"}>
+      <Section wide title={s.key === "road" ? "Every cabin travels" : "Cabins that fit this place"}>
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal="stagger">
           {cabins.map((c) => (
             <li key={c.slug}>
@@ -118,11 +126,19 @@ export default async function SettingPage({ params }: Props) {
         title="Concept images"
         intro={<p>Made to show the idea. The cabin designs vary. These are not photos of a Sthenara cabin or site.</p>}
       >
-        <ul className="columns-2 gap-4 md:columns-3" data-reveal="stagger">
+        {/* Every image is the site-wide upright tile, 4:5 (src/lib/photoStyle.ts), in an even grid (9 Dec 2026). */}
+        <ul className="grid grid-cols-2 gap-4 md:grid-cols-3" data-reveal="stagger">
           {images.map((c) => (
-            <li key={c.id} className="mb-4 break-inside-avoid">
-              <figure className="zoom-img relative m-0 overflow-hidden rounded-lg bg-white">
-                <Image src={areaImage(c.id)} alt={c.alt} width={c.width} height={c.height} sizes="(min-width: 768px) 33vw, 50vw" className="h-auto w-full" />
+            <li key={c.id}>
+              <figure className={`zoom-img relative m-0 ${CROP.tile} overflow-hidden rounded-lg bg-tide`}>
+                <Image
+                  src={areaImage(c.id)}
+                  alt={c.alt}
+                  fill
+                  sizes="(min-width: 1152px) 360px, (min-width: 768px) 33vw, 50vw"
+                  className="object-cover"
+                  style={photoFocusStyle(areaImage(c.id), "tile")}
+                />
                 <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-basalt/85 to-basalt/0 p-3 pt-8 text-sm text-shell">
                   {c.caption}
                 </figcaption>
@@ -140,8 +156,15 @@ export default async function SettingPage({ params }: Props) {
                 href={`/places/${o.slug}`}
                 className="lift zoom-img flex h-full flex-col overflow-hidden rounded-xl border border-slate/30 bg-white"
               >
-                <span className="relative block aspect-[4/3] overflow-hidden bg-tide">
-                  <Image src={areaImage(o.hero)} alt="" fill sizes="(min-width: 1024px) 270px, 50vw" className="object-cover" />
+                <span className={`relative block ${CROP.card} overflow-hidden bg-tide`}>
+                  <Image
+                    src={areaImage(o.hero)}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 270px, 50vw"
+                    className="object-cover"
+                    style={photoFocusStyle(areaImage(o.hero), "card")}
+                  />
                   <span aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-basalt/80 to-basalt/0" />
                   <span className="absolute inset-x-3 bottom-3 font-serif text-2xl text-shell">{o.title}</span>
                 </span>

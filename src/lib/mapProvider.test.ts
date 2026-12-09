@@ -45,8 +45,10 @@ describe("map provider switch (NEXT_PUBLIC_MAP_PROVIDER, NEXT_PUBLIC_MAP_KEY)", 
   });
 
   it("names the active services on the privacy page", () => {
-    expect(servicesSentence(resolveMapProvider("osm").provider)).toBe("OpenStreetMap, Esri (satellite view) and OpenTopoMap (terrain view)");
-    expect(servicesSentence(resolveMapProvider("stadia").provider)).toBe("Stadia Maps");
+    expect(servicesSentence(resolveMapProvider("osm").provider)).toBe(
+      "OpenStreetMap, Esri (satellite view), OpenTopoMap (terrain view) and Amazon Web Services (heights for the 3D map)",
+    );
+    expect(servicesSentence(resolveMapProvider("stadia").provider)).toBe("Stadia Maps and Amazon Web Services (heights for the 3D map)");
     const privacy = readFileSync(path.join(process.cwd(), "src/app/privacy/page.tsx"), "utf8");
     expect(privacy).toContain("{servicesSentence()}");
     const map = readFileSync(path.join(process.cwd(), "src/components/locations/AreaMap.tsx"), "utf8");

@@ -1,0 +1,242 @@
+{
+  "/images/concept/cabin-exterior-towable.webp": {
+    "card": "50% 62%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/cabin-exterior.webp": {
+    "card": "50% 62%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/cabin-towable-ph.webp": {
+    "card": "50% 62%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/cabins/barrel-01.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/cabins/barrel-02.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/cabins/barrel-03.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/cabins/barrel-04.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/cabins/basalt-01.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/cabins/basalt-02.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/cabins/basalt-03.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/cabins/basalt-04.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/cabins/gable-01.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/cabins/gable-02.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/cabins/gable-03.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/cabins/gable-04.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/cabins/loft-01.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/cabins/loft-02.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/cabins/loft-03.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/cabins/loft-04.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/cabins/panorama-cloud-ridge.webp": {
+    "card": "50% 50%",
+    "tile": "8% 50%"
+  },
+  "/images/concept/cabins/panorama-right-01.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/cabins/panorama-right-02.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/cabins/panorama-right-03.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/cabins/panorama-right-04.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/coast-blue-hour-towable.webp": {
+    "card": "50% 62%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/coast-blue-hour.webp": {
+    "card": "50% 62%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/hero-highland-dawn.webp": {
+    "card": "50% 62%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/hero-highland-towable.webp": {
+    "card": "50% 62%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/interior-kitchenette.webp": {
+    "card": "50% 62%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/interior-window-rain.webp": {
+    "card": "50% 62%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-01.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-02.webp": {
+    "card": "50% 62%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-03.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-04.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-05.webp": {
+    "card": "50% 62%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-06.webp": {
+    "card": "50% 62%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-07.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-08.webp": {
+    "card": "50% 62%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-09.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-10.webp": {
+    "card": "50% 62%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-11.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-12.webp": {
+    "card": "50% 62%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-13.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-14.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-15.webp": {
+    "card": "50% 62%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-16.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-17.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-18.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-19.webp": {
+    "card": "50% 62%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-20.webp": {
+    "card": "50% 62%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-21.webp": {
+    "card": "50% 62%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-22.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-23.webp": {
+    "card": "50% 62%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-24.webp": {
+    "card": "50% 62%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-25.webp": {
+    "card": "50% 62%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-26.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-27.webp": {
+    "card": "50% 62%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-28.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-29.webp": {
+    "card": "50% 50%",
+    "tile": "50% 50%"
+  },
+  "/images/concept/towable-gallery/towable-30.webp": {
+    "card": "50% 62%",
+    "tile": "50% 50%"
+  }
+}

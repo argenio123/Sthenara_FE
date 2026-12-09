@@ -40,7 +40,9 @@ describe("other fixes from the pass", () => {
   });
 
   it("shows a clear outline on the /locations filter while it has focus", () => {
-    expect(src("components/locations/LocationsExplorer.tsx")).toContain("focus-within:outline-lagoon");
+    // The cells share StayBar's cell style (stayCell), the filter's dropdowns included.
+    expect(src("components/book/StayBar.tsx")).toContain("focus-within:outline-lagoon");
+    expect(src("components/locations/LocationsExplorer.tsx")).toContain("stayCell(compact)");
   });
 
   it("keeps the hero fade strong enough for 4.5:1 behind the words", () => {

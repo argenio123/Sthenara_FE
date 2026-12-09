@@ -22,6 +22,8 @@ import { SiteBar } from "@/components/locations/SiteBar";
 import { CabinMoves } from "@/components/cabin/CabinMoves";
 import { SiteName } from "@/components/locations/SiteName";
 import { AreaMap } from "@/components/locations/AreaMap";
+import { ADayHere } from "@/components/locations/ADayHere";
+import { SiteNow } from "@/components/locations/SiteNow";
 
 type Props = { params: Promise<{ site: string }> };
 
@@ -128,11 +130,21 @@ export default async function LocationPage({ params }: Props) {
             />
             <div className="-mt-6 px-2 pb-12 sm:-mt-8 sm:px-6 sm:pb-16" data-reveal>
               <figure className="mx-auto m-0 max-w-[1600px]">
-                <div className="h-[28rem] sm:h-[36rem] lg:h-[min(78svh,52rem)]">
-                  <AreaMap
-                    areas={[liveArea]}
-                    mode="site"
-                    label={`Map of the general area of ${liveArea.name}. The exact spot is not shown.`}
+                {/* Live weather, sunrise and sunset on the map (owner, 9 Dec 2026): a panel in its lower left corner on
+                    large screens, above the scale; below the map on smaller ones, so it never hides the map. */}
+                <div className="relative isolate">
+                  <div className="h-[28rem] sm:h-[36rem] lg:h-[min(78svh,52rem)]">
+                    <AreaMap
+                      areas={[liveArea]}
+                      mode="site"
+                      label={`Map of the general area of ${liveArea.name}. The exact spot is not shown.`}
+                    />
+                  </div>
+                  <SiteNow
+                    lat={liveArea.lat}
+                    lng={liveArea.lng}
+                    place={liveArea.name}
+                    className="mt-3 lg:absolute lg:bottom-10 lg:left-3 lg:z-[1000] lg:mt-0 lg:w-[22rem]"
                   />
                 </div>
                 <figcaption className="mt-3 text-sm text-slate">
@@ -208,8 +220,10 @@ export default async function LocationPage({ params }: Props) {
         </div>
       </Section>
 
-      <CabinMoves rows={["This cabin", "can move"]} />
+      {/* A day here (owner, 9 Dec 2026): morning, afternoon and evening at the site, after the places nearby. */}
+      <ADayHere location={location} />
 
+      <CabinMoves rows={["This cabin", "can move"]} />
 
       <Reviews scope={{ site: location.slug }} />
 

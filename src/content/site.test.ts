@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { getLocation, site } from "./site";
-import { isKnown, isSample } from "./types";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { getLocation, locationPages, site } from "./site";
+import { isKnown, isSample, shownValue } from "./types";
 
 /** Every fact still waiting on the owner: pending slots and tagged samples alike. */
 function openFacts(): { decision: number; sample: boolean }[] {
@@ -40,5 +42,27 @@ describe("site content", () => {
       expect(p.cabins).toBeLessThanOrEqual(siteCabins);
       expect(p.price).toBeGreaterThan(0);
     }
+  });
+});
+
+describe("A day here (location pages)", () => {
+  it("gives every location a morning, an afternoon and an evening, each with a title and a line", () => {
+    for (const l of locationPages) {
+      const day = shownValue(l.day);
+      expect(day, l.slug).toBeTruthy();
+      for (const part of ["morning", "afternoon", "evening"] as const) {
+        expect(day![part].title.length, `${l.slug} ${part}`).toBeGreaterThan(3);
+        expect(day![part].text.length, `${l.slug} ${part}`).toBeGreaterThan(20);
+      }
+    }
+  });
+
+  it("keeps it a tagged sample until the owner confirms it", () => {
+    for (const l of locationPages) expect(isSample(l.day), l.slug).toBe(true);
+  });
+
+  it("shows the block on every location page", () => {
+    const page = readFileSync(path.join(process.cwd(), "src/app/locations/[site]/page.tsx"), "utf8");
+    expect(page).toContain("<ADayHere location={location} />");
   });
 });

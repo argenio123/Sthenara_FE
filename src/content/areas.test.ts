@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { areas, areaBySlug, departureCities, describeRoute, routeFrom, routes } from "./areas";
+import { adminRegionsOf, areas, areaBySlug, departureCities, describeRoute, routeFrom, routes, tripFor, tripLengthOf, type TripLength } from "./areas";
 import { getLocation, site } from "./site";
 
 describe("areas across the Philippines", () => {
@@ -83,7 +83,65 @@ describe("departure cities (From Manila, From Cebu, ...)", () => {
 
   it("offers the filter on /locations and the home page (one shared explorer)", () => {
     const ui = readFileSync(path.join(process.cwd(), "src/components/locations/LocationsExplorer.tsx"), "utf8");
-    expect(ui).toContain("Travelling from");
+    expect(ui).toContain(`label="Island group"`);
     expect(ui).toContain(`label="Region"`);
+    expect(ui).not.toContain(`label="How far"`);
+  });
+});
+
+describe("Where (island groups and regions)", () => {
+  it("lists every area's region under its own island group", () => {
+    for (const a of areas) expect(adminRegionsOf[a.region]).toContain(a.adminRegion);
+  });
+  it("lists only regions that have an area", () => {
+    for (const list of Object.values(adminRegionsOf)) for (const r of list) expect(areas.some((a) => a.adminRegion === r)).toBe(true);
+  });
+  it("puts each province in its official region", () => {
+    const of = (province: string) => areas.find((a) => a.province === province)?.adminRegion;
+    expect(of("Rizal")).toBe("CALABARZON");
+    expect(of("Batangas")).toBe("CALABARZON");
+    expect(of("Benguet")).toBe("Cordillera (CAR)");
+    expect(of("Zambales")).toBe("Central Luzon");
+    expect(of("Aurora")).toBe("Central Luzon");
+    expect(of("Palawan")).toBe("MIMAROPA");
+    expect(of("Cebu")).toBe("Central Visayas");
+    expect(of("Bohol")).toBe("Central Visayas");
+    expect(of("Bukidnon")).toBe("Northern Mindanao");
+    expect(of("Davao del Sur")).toBe("Davao Region");
+  });
+});
+
+describe("How far do you want to go? (trip lengths)", () => {
+  const ids = (length: TripLength, city?: (typeof departureCities)[number]) =>
+    areas.filter((a) => tripFor(a, city, length)).map((a) => a.id);
+
+  it("sorts every listed trip into one length", () => {
+    for (const list of Object.values(routes))
+      for (const r of list) {
+        const flies = r.legs.some((l) => l.by === "flight");
+        expect(tripLengthOf(r)).toBe(flies ? "flight" : r.minutes <= 180 ? "near" : "half-day");
+      }
+  });
+
+  it("finds the right sites from Manila", () => {
+    expect(ids("near", "Manila")).toEqual(["tanay", "nasugbu"]);
+    expect(ids("half-day", "Manila")).toEqual(["itogon", "liwliwa", "baler"]);
+    expect(ids("flight", "Manila")).toEqual(["el-nido", "osmena", "bilar", "dahilayan", "marilog"]);
+  });
+
+  it("with no city, counts a site when any listed city is that far", () => {
+    expect(ids("near")).toEqual(["tanay", "itogon", "nasugbu", "dahilayan", "marilog"]);
+    expect(tripFor(areas.find((a) => a.id === "itogon")!, undefined, "near")?.from).toBe("Baguio");
+  });
+
+  it("offers the finder on /locations only, as part of the one filter bar", () => {
+    const home = readFileSync(path.join(process.cwd(), "src/components/home/FirstSite.tsx"), "utf8");
+    const page = readFileSync(path.join(process.cwd(), "src/app/locations/page.tsx"), "utf8");
+    const ui = readFileSync(path.join(process.cwd(), "src/components/locations/LocationsExplorer.tsx"), "utf8");
+    expect(home).toContain("filters={false}");
+    expect(page).not.toContain("filters={false}");
+    expect(ui).toContain("How far do you want to go?");
+    // The "How far" dropdown was taken out of the filter (owner, 9 Dec 2026); the trip lengths stay in the data.
+    expect(ui).not.toContain(`label="How far"`);
   });
 });

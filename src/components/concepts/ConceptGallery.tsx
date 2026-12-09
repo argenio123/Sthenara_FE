@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { conceptSettings, towableConcepts, type ConceptSetting } from "@/content/images";
+import { CROP, photoFocusStyle } from "@/lib/photoStyle";
 
 type Filter = "all" | ConceptSetting;
 
@@ -17,7 +18,7 @@ const navButton =
   "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-shell/50 px-4 font-medium text-shell hover:bg-shell/10";
 
 /**
- * All 30 towable concept images (3 Dec 2026): filter by setting, a masonry grid, and a
+ * All 30 towable concept images (3 Dec 2026): filter by setting, an even grid of 4:5 tiles (9 Dec 2026), and a
  * full-screen viewer with Previous / Next, arrow keys and Esc
  * (native <dialog>, so focus is trapped and returned by the browser).
  * Every tile and the viewer say "Concept": these are not the Sthenara cabin or a site.
@@ -75,22 +76,24 @@ export function ConceptGallery() {
         Showing {count} concept images{filter === "all" ? "" : `: ${settingLabel[filter]}`}.
       </p>
 
-      <ul className="columns-2 gap-3 sm:gap-4 md:columns-3 lg:columns-4" data-reveal="stagger">
+      {/* Every image is the site-wide upright tile, 4:5 (src/lib/photoStyle.ts), in an even grid (9 Dec 2026); the
+          viewer below shows the whole picture. */}
+      <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4" data-reveal="stagger">
         {shown.map((c, i) => (
-          <li key={c.id} className="mb-3 break-inside-avoid sm:mb-4">
+          <li key={c.id}>
             <button
               type="button"
               onClick={() => show(i)}
               aria-label={`Open concept image ${c.id}: ${c.caption}`}
-              className="lift zoom-img group relative block w-full overflow-hidden rounded-lg bg-tide text-left"
+              className={`lift zoom-img group relative block ${CROP.tile} w-full overflow-hidden rounded-lg bg-tide text-left`}
             >
               <Image
                 src={c.src}
                 alt={c.alt}
-                width={c.width}
-                height={c.height}
+                fill
                 sizes="(min-width: 1024px) 280px, (min-width: 768px) 33vw, 50vw"
-                className="h-auto w-full"
+                className="object-cover"
+                style={photoFocusStyle(c.src, "tile")}
               />
               <span className="absolute left-2 top-2 rounded bg-basalt/80 px-2 py-0.5 text-xs text-shell">Concept</span>
               <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-basalt/85 to-basalt/0 p-3 pt-8 text-sm text-shell">

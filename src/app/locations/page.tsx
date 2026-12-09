@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 };
 
 /**
- * Sites across the Philippines (3 Dec 2026): region filter and large numbered cards, each with its own map
- * of the approximate area (LocationsExplorer).
+ * Sites across the Philippines: a full-screen 3D map of every area with the filter inside it; each site's card opens
+ * from its dot (LocationsExplorer, 9 Dec 2026; the card list under the map was removed at the owner's request).
  * One site is open for inquiries; the rest are planned areas, labelled as such on every card and popup.
  * All of it is sample content until the owner answers decision 2 (src/content/areas.ts).
  */
@@ -30,7 +30,7 @@ export default function LocationsPage() {
         intro={
           <p>
             One site is open for inquiries. The others are areas we plan to open across Luzon, the Visayas and
-            Mindanao. Every card has a map of the general area. We send the exact spot before your stay.
+            Mindanao. Choose a dot on the map to see the site. We send the exact spot before your stay.
           </p>
         }
       >

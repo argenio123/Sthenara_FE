@@ -42,6 +42,11 @@ export type GroupPackage = {
   cabinNote: string;
 };
 
+/** One part of "A day here": a short title and a line or two (9 Dec 2026). */
+export type DayPart = { title: string; text: string };
+/** "A day here" on each location page: how a morning, an afternoon and an evening at the site can go. */
+export type ADay = { morning: DayPart; afternoon: DayPart; evening: DayPart };
+
 export type Location = {
   slug: string;
   /** "planned": an area shown with its own page but not open yet (src/content/areas.ts). Default: open. */
@@ -67,6 +72,8 @@ export type Location = {
   pickup: Fact<string>;
   directions: Fact<string>;
   seasonDates: Fact<string>;
+  /** "A day here" (owner, 9 Dec 2026), written from the site's nearby places and food. */
+  day: Fact<ADay>;
 };
 
 // Shared facts: a location shows the cabin's guest count and the nightly rate, so both
@@ -110,6 +117,24 @@ const firstSite: Location = {
     8,
   ),
   seasonDates: sample("Open all year; cabins stay at this site at least through May 2027", "dates a cabin is at this site", 9),
+  day: sample(
+    {
+      morning: {
+        title: "Above the clouds",
+        text: "On some mornings the clouds sit below the ridge. Take a coffee on the 5-minute walk to the sunrise viewpoint.",
+      },
+      afternoon: {
+        title: "Falls and trails",
+        text: "Swim at Daranak Falls, 15 minutes by car, or walk the Masungi trails if you booked ahead.",
+      },
+      evening: {
+        title: "Lights below",
+        text: "Cook what you bought at the Tanay market and watch the lights of the towns below come on.",
+      },
+    },
+    "a day at the site: morning, afternoon and evening",
+    2,
+  ),
 };
 
 /**
@@ -128,6 +153,7 @@ type PlannedDetails = {
   pickup: string;
   nearby: { name: string; time: string }[];
   food: string;
+  day: ADay;
 };
 
 const PLANNED: Record<string, PlannedDetails> = {
@@ -144,6 +170,11 @@ const PLANNED: Record<string, PlannedDetails> = {
       { name: "BenCab Museum", time: "1 hour by car" },
     ],
     food: "No restaurant on site. Buy groceries in Baguio on the way; the cabin has a kitchenette and the deck a grill.",
+    day: {
+      morning: { title: "Mist in the pines", text: "Wake to cool air and mist in the trees. Have coffee on the deck, then walk the path under the pines." },
+      afternoon: { title: "Into Baguio", text: "Drive 40 minutes to Baguio for Session Road, Mines View Park or Camp John Hay, and buy groceries on the way back." },
+      evening: { title: "A cold night in", text: "Nights are cool up here. Grill on the deck, then put on a jacket and look at the stars." },
+    },
   },
   "nasugbu-cove": {
     cabins: 6, rate: 6000,
@@ -158,6 +189,11 @@ const PLANNED: Record<string, PlannedDetails> = {
       { name: "Swimming cove below the site", time: "5-minute walk" },
     ],
     food: "No restaurant on site. Buy fish and groceries at the Nasugbu market; the deck has a grill.",
+    day: {
+      morning: { title: "A swim before the heat", text: "Walk 5 minutes down to the cove and swim while the water is calm." },
+      afternoon: { title: "Island or mountain", text: "Take a boat to Fortune Island (book ahead), or climb Mount Batulao, 45 minutes away." },
+      evening: { title: "Sunset over the sea", text: "Grill fish from the Nasugbu market on the deck and watch the sun go down over the water." },
+    },
   },
   "liwliwa-headland": {
     cabins: 4, rate: 5000,
@@ -171,6 +207,11 @@ const PLANNED: Record<string, PlannedDetails> = {
       { name: "San Felipe town market", time: "15 minutes by car" },
     ],
     food: "Beach cafés at Liwliwa are a short walk away; buy groceries in San Felipe. The deck has a grill.",
+    day: {
+      morning: { title: "Learn to surf", text: "Walk 5 minutes to Liwliwa beach. The surf schools there teach beginners." },
+      afternoon: { title: "Coves by boat", text: "Drive an hour to Pundaquit and take a boat to Anawangin or Nagsasa cove." },
+      evening: { title: "Beach café evening", text: "Watch the sunset from the beach, then eat at one of the beach cafés a short walk away." },
+    },
   },
   "baler-shore": {
     cabins: 6, rate: 5000,
@@ -185,6 +226,11 @@ const PLANNED: Record<string, PlannedDetails> = {
       { name: "Dicasalarin Cove", time: "40 minutes by car, rough road" },
     ],
     food: "Restaurants in Baler town are 10 minutes away; buy groceries at the public market. The deck has a grill.",
+    day: {
+      morning: { title: "Sunrise over the Pacific", text: "The coast faces east, so the sun comes up over the sea. Sabang Beach, 10 minutes away, has waves for beginners." },
+      afternoon: { title: "Falls and history", text: "Swim at Ditumabo Mother Falls, 40 minutes away, or visit the Museo de Baler and the old church in town." },
+      evening: { title: "Dinner in town", text: "Eat in Baler town, 10 minutes away, then fall asleep to the sound of the sea." },
+    },
   },
   "el-nido-lagoon": {
     cabins: 5, rate: 7500,
@@ -198,6 +244,11 @@ const PLANNED: Record<string, PlannedDetails> = {
       { name: "Nacpan Beach", time: "40 minutes by car" },
     ],
     food: "Restaurants in El Nido town are 15 minutes away; buy groceries there too. The cabin has a kitchenette.",
+    day: {
+      morning: { title: "Island hopping", text: "The island-hopping boats leave from El Nido town, 15 minutes away. Go early, before it gets hot." },
+      afternoon: { title: "A long beach", text: "Spend the afternoon at Nacpan Beach, 40 minutes away." },
+      evening: { title: "Sunset at Las Cabanas", text: "Watch the sun set at Las Cabanas Beach, 20 minutes away, then eat in El Nido town." },
+    },
   },
   "osmena-peak": {
     cabins: 4, rate: 4500,
@@ -211,6 +262,11 @@ const PLANNED: Record<string, PlannedDetails> = {
       { name: "Dalaguete town and beach", time: "40 minutes by car" },
     ],
     food: "No restaurant on site. Buy fresh vegetables at the Mantalongon market; the deck has a grill.",
+    day: {
+      morning: { title: "Up the peak", text: "Leave early: 15 minutes by car to the trail, then about 30 minutes on foot to the top of Osmeña Peak." },
+      afternoon: { title: "Market and coast", text: "Buy vegetables at the Mantalongon market, or drive 40 minutes down to the beach at Dalaguete." },
+      evening: { title: "A cool evening", text: "Grill on the deck as the air cools. The highlands are colder than Cebu City." },
+    },
   },
   "bilar-forest": {
     cabins: 5, rate: 4500,
@@ -225,6 +281,11 @@ const PLANNED: Record<string, PlannedDetails> = {
       { name: "Philippine Tarsier Sanctuary, Corella", time: "45 minutes by car" },
     ],
     food: "Eateries in Bilar and Loboc are nearby; buy groceries in Tagbilaran on the way. The deck has a grill.",
+    day: {
+      morning: { title: "Walk in the forest", text: "Walk under the tall trees of the Bilar Man-Made Forest, 10 minutes away, while it is still cool." },
+      afternoon: { title: "Hills and tarsiers", text: "See the Chocolate Hills in Carmen, 30 minutes away, or the tarsiers at the sanctuary in Corella." },
+      evening: { title: "By the river", text: "Eat in Loboc by the river, 25 minutes away, then come back to the quiet of the forest." },
+    },
   },
   "dahilayan-pasture": {
     cabins: 6, rate: 5000,
@@ -238,6 +299,11 @@ const PLANNED: Record<string, PlannedDetails> = {
       { name: "Mount Kitanglad foothills", time: "20 minutes by car" },
     ],
     food: "Restaurants at the adventure park are 10 minutes away; buy groceries in Manolo Fortich. The deck has a grill.",
+    day: {
+      morning: { title: "Breakfast with a view", text: "Eat on the deck with the pasture in front of you and the Mount Kitanglad foothills behind." },
+      afternoon: { title: "Zipline or pineapples", text: "Ride the zipline at Dahilayan Adventure Park, 10 minutes away, or drive to the pineapple plantation viewpoints." },
+      evening: { title: "Stars over the pasture", text: "It gets cool after sunset at this height. Grill on the deck and look at the stars." },
+    },
   },
   "marilog-highlands": {
     cabins: 4, rate: 4500,
@@ -251,6 +317,11 @@ const PLANNED: Record<string, PlannedDetails> = {
       { name: "Davao City centre", time: "2 hours by car" },
     ],
     food: "No restaurant on site. Buy groceries in Davao City or at the Marilog market; the deck has a grill.",
+    day: {
+      morning: { title: "Coffee at the farm", text: "Visit the highland vegetable and coffee farms, 10 minutes away." },
+      afternoon: { title: "Market or rest", text: "Buy fruit and vegetables at the Marilog market, 15 minutes away, or rest on the deck." },
+      evening: { title: "A quiet night", text: "Grill on the deck and enjoy a cool, quiet night far from the city." },
+    },
   },
 };
 
@@ -283,6 +354,7 @@ const plannedLocations: Location[] = areas
         8,
       ),
       seasonDates: sample("Planned area: not open yet. Opening date to follow.", "when this site opens", 2),
+      day: sample(d.day, "a day at this site: morning, afternoon and evening", 2),
     } satisfies Location;
   });
 

@@ -9,6 +9,7 @@ import { site } from "@/content/site";
 import { waitingNotesFor, type WaitingNote } from "@/content/waiting";
 import { formatMonth } from "@/lib/review";
 import { ReviewForm } from "./ReviewForm";
+import { ReviewRail } from "./ReviewRail";
 import { ShowMoreList } from "./ShowMoreList";
 import { Stars } from "./Stars";
 
@@ -75,13 +76,9 @@ function SummaryCard({ list, examples, emptyLine }: { list: Review[]; examples: 
 
 function ReviewCard({ review: r, example }: { review: Review; example: boolean }) {
   return (
+    // Order (owner, 9 Dec): picture and name, where they stayed, stars, then the words.
     <li className="flex h-full flex-col rounded-xl bg-white p-5 text-basalt">
-      <p className="flex items-center">
-        <Stars rating={r.rating} />
-        {example && <ExampleChip />}
-      </p>
-      <blockquote className="mt-3 text-lg">{r.text}</blockquote>
-      <div className="mt-4 flex items-center gap-3">
+      <div className="flex items-center gap-3">
         {r.photo && (
           // The reviewer's picture (7 Dec 2026). Example portraits are AI images and say so on the picture.
           <span className="relative shrink-0">
@@ -93,14 +90,18 @@ function ReviewCard({ review: r, example }: { review: Review; example: boolean }
             )}
           </span>
         )}
-        <p className="text-sm">
-          <span className="font-semibold">{r.name}</span>
-          <span className="text-slate">
-            {" "}
-            &middot; Stayed in the {cabinName(r.cabin)} at {siteName(r.site)}, {formatMonth(r.stayed)}
+        <p className="min-w-0">
+          <span className="block font-semibold">{r.name}</span>
+          <span className="block text-sm text-slate">
+            Stayed in the {cabinName(r.cabin)} at {siteName(r.site)}, {formatMonth(r.stayed)}
           </span>
         </p>
       </div>
+      <p className="mt-4 flex items-center">
+        <Stars rating={r.rating} />
+        {example && <ExampleChip />}
+      </p>
+      <blockquote className="mt-3 text-lg">{r.text}</blockquote>
       {r.reply && (
         <div className="mt-4 border-l-2 border-lagoon pl-4 text-sm">
           <p className="label-caps text-lagoon">Reply from Sthenara</p>
@@ -124,6 +125,8 @@ function Policy({ dark = false }: { dark?: boolean }) {
  * Reviews (4 Dec 2026) for a location page ({ site }) or a cabin type page ({ cabin }): the published reviews from
  * content/reviews.ts, or, until there are any, the labelled examples (open site and its cabins only), or "No reviews
  * yet". "Write a review" is offered only where a stay is possible: an open site, or a cabin that stands at one.
+ * Full width since 9 Dec 2026 (owner: "same with this"), with the reviews two to a row on a large screen so each one
+ * stays easy to read; the same for the home page reviews and the waiting notes of a planned area.
  */
 export function Reviews({ scope, tone = "shell" }: { scope: ReviewScope; tone?: "shell" | "tide" }) {
   const { list, examples } = reviewsOrExamples(scope);
@@ -152,7 +155,7 @@ export function Reviews({ scope, tone = "shell" }: { scope: ReviewScope; tone?: 
   if (waiting.length > 0 && "site" in scope) return <WaitingNotes site={siteName(scope.site)} notes={waiting} tone={tone} />;
 
   return (
-    <Section id="reviews" tone={tone} title="Reviews">
+    <Section id="reviews" tone={tone} wide title="Reviews">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
         <div data-reveal>
           <SummaryCard list={list} examples={examples} emptyLine={emptyLine} />
@@ -162,7 +165,7 @@ export function Reviews({ scope, tone = "shell" }: { scope: ReviewScope; tone?: 
         <div className="flex min-w-0 flex-col gap-6">
           {list.length > 0 && (
             <ShowMoreList
-              className="flex flex-col gap-4"
+              className="grid gap-4 xl:grid-cols-2"
               items={list.map((r) => (
                 <ReviewCard key={r.id} review={r} example={examples} />
               ))}
@@ -180,8 +183,9 @@ export function Reviews({ scope, tone = "shell" }: { scope: ReviewScope; tone?: 
 }
 
 /**
- * Home page reviews (4 Dec 2026), on a dark band before "Before you go": the summary across every site and the three
- * newest reviews (or the labelled examples until there are real ones), with links to read more and write one.
+ * Home page reviews (4 Dec 2026), on a dark band before "Before you go": the summary across every site and the newest
+ * reviews (or the labelled examples until there are real ones) on a moving belt since 9 Dec, with links to read more
+ * and write one.
  */
 export function HomeReviews() {
   const { list, examples } = reviewsOrExamples("all");
@@ -191,6 +195,7 @@ export function HomeReviews() {
     <Section
       id="reviews"
       tone="basalt"
+      wide
       eyebrow="Reviews"
       title="Guest reviews"
       intro={
@@ -207,7 +212,19 @@ export function HomeReviews() {
           <Policy dark />
         </div>
         <div className="flex min-w-0 flex-col gap-6">
-          {list.length > 0 && (
+          {/* 9 Dec 2026 (owner): the twelve newest drift past on an endless belt that keeps moving under the mouse
+              (ReviewRail); with fewer than three, they sit still in a grid. */}
+          {list.length >= 3 && (
+            <div data-reveal>
+              <ReviewRail
+                label="Guest reviews, moving sideways. Focus here and use the arrow keys to move them."
+                cards={list.slice(0, 12).map((r) => (
+                  <ReviewCard key={r.id} review={r} example={examples} />
+                ))}
+              />
+            </div>
+          )}
+          {list.length > 0 && list.length < 3 && (
             <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3" data-reveal="stagger">
               {list.slice(0, 3).map((r) => (
                 <ReviewCard key={r.id} review={r} example={examples} />
@@ -223,7 +240,7 @@ export function HomeReviews() {
             </Link>
             {first && (
               <Link href={href} className="inline-flex min-h-11 items-center font-semibold text-mango underline-offset-4 hover:underline">
-                Read the reviews of {first.name} &rarr;
+                Read the reviews &rarr;
               </Link>
             )}
           </p>
@@ -244,7 +261,7 @@ export const WAITING_EXAMPLE_NOTE =
  */
 function WaitingNotes({ site: name, notes, tone }: { site: string; notes: WaitingNote[]; tone: "shell" | "tide" }) {
   return (
-    <Section id="reviews" tone={tone} title="Reviews">
+    <Section id="reviews" tone={tone} wide title="Reviews">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
         <div data-reveal>
           <div className="rounded-xl bg-white p-6 text-basalt">
@@ -268,7 +285,7 @@ function WaitingNotes({ site: name, notes, tone }: { site: string; notes: Waitin
         </div>
         <div className="min-w-0">
           <ShowMoreList
-            className="flex flex-col gap-4"
+            className="grid gap-4 xl:grid-cols-2"
             items={notes.map((n) => (
               <li key={n.id} className="flex h-full flex-col rounded-xl bg-white p-5 text-basalt">
                 <p className="flex items-center">

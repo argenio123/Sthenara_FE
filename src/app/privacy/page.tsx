@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero, heroPhoto } from "@/components/ui/PageHero";
-import { mapProvider, servicesSentence } from "@/lib/mapProvider";
+import { servicesSentence } from "@/lib/mapProvider";
 import type { ReactNode } from "react";
 import { site } from "@/content/site";
 import { FactText } from "@/components/ui/ToConfirm";
@@ -117,8 +117,8 @@ export default function PrivacyPage() {
 
         <Block id="maps" title="Maps on this website">
           <p>
-            The maps load their images from {servicesSentence()}. When a map loads, your device asks{" "}
-            {mapProvider.provider.services.length > 1 ? "those services" : "that service"} for the images, so it sees
+            The maps load their images from {servicesSentence()}. When a map loads, your device asks those services
+            for the images, so it sees
             your IP address, as any website you visit does. Nothing you type into our forms is sent to it.
           </p>
         </Block>

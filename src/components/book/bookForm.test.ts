@@ -12,6 +12,7 @@ import {
   formatDay,
   pickSite,
   siteLabel,
+  stayFromQuery,
   toEnquiry,
 } from "./bookForm";
 
@@ -70,4 +71,32 @@ describe("dates", () => {
   it("uses tomorrow before a check-in is picked", () => expect(checkOutMin("", "2026-12-02")).toBe("2026-12-03"));
   it("is empty before today is known", () => expect(checkOutMin("", "")).toBe(""));
   it("caps a cabin at 4 guests", () => expect(MAX_GUESTS).toBe(4));
+});
+
+describe("stayFromQuery (the /locations stay bar's link to /book)", () => {
+  const read = (q: string) => {
+    const p = new URLSearchParams(q);
+    return stayFromQuery((k) => p.get(k), ["first-site"]);
+  };
+
+  it("fills in the site, dates and guests from the link", () => {
+    expect(read("site=first-site&checkIn=2027-01-08&checkOut=2027-01-10&guests=3")).toEqual({
+      site: "first-site",
+      checkIn: "2027-01-08",
+      checkOut: "2027-01-10",
+      guests: "3",
+    });
+  });
+
+  it("drops what is malformed and keeps the defaults", () => {
+    expect(read("site=nowhere&checkIn=2027-02-30&checkOut=soon&guests=9")).toEqual({
+      site: "first-site",
+      checkIn: "",
+      checkOut: "",
+      guests: "2",
+    });
+    expect(read("checkIn=2027-01-10&checkOut=2027-01-10").checkOut).toBe("");
+    expect(read("guests=0").guests).toBe("2");
+    expect(read("").guests).toBe("2");
+  });
 });

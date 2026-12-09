@@ -19,6 +19,8 @@ import { cabinJsonLd } from "@/lib/structuredData";
 import { PhotoGallery } from "@/components/cabin/PhotoGallery";
 import { CabinTypeCard } from "@/components/cabin/CabinTypeCard";
 import { CabinInside } from "@/components/cabin/CabinInside";
+import { WhatsIncluded } from "@/components/cabin/WhatsIncluded";
+import { CROP, photoFocusStyle } from "@/lib/photoStyle";
 
 type Props = { params: Promise<{ type: string }> };
 
@@ -115,7 +117,7 @@ export default async function CabinTypePage({ params }: Props) {
             slides={cabin.images.map((id) => ({
               label: captionFor(id),
               node: (
-                <figure className="relative m-0 aspect-[16/10] w-full overflow-hidden bg-basalt md:aspect-auto md:h-[calc(100svh-65px)]">
+                <figure className={`relative m-0 ${CROP.card} w-full overflow-hidden bg-basalt md:aspect-auto md:h-[calc(100svh-65px)]`}>
                   {/* Grey loading shimmer under the photo (owner, 7 Dec 2026): seen only until the photo arrives and covers it. */}
                   <span aria-hidden="true" className="photo-shimmer absolute inset-0" />
                   <Image src={cabinImage(id)} alt={altFor(id)} fill sizes="100vw" className="object-cover object-[50%_55%]" />
@@ -137,37 +139,66 @@ export default async function CabinTypePage({ params }: Props) {
       {/* Inside and the estimated floor plan in one section (owner, 7 Dec 2026). */}
       <CabinInside cabin={cabin} />
 
-      <Section
-        tone="basalt"
-        eyebrow="On wheels"
-        title="Built on a trailer, towed by truck"
-        intro={
-          <p>
-            Every Sthenara cabin sits on its own road trailer. A licensed towing team brings it to the site, sets it
-            level and hooks it up. When a site closes for the season, the cabin moves on.
-          </p>
-        }
+      {/* On wheels and What's included in one section (owner, 9 Dec 2026: "combine this into a single design layout"),
+          and on a desktop it fits one screen under the header, with no scrolling (owner, 9 Dec): the heading, intro and
+          trailer facts on the left half, the tow photo stretched to the same height on the right half (so no empty space
+          under the facts), and the four things that come with the stay along the foot. On a phone it stacks. */}
+      <section
+        id="on-wheels"
+        aria-labelledby="wheels-title"
+        className="scroll-mt-16 bg-basalt text-shell lg:flex lg:min-h-[calc(100svh-65px)] lg:items-center"
       >
-        <div className="grid items-start gap-8 md:grid-cols-2">
-          <dl className="divide-y divide-shell/20 border-y border-shell/20" data-reveal="stagger">
-            {wheels.map((r) => (
-              <div key={r.label} className="grid gap-1 py-3 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4">
-                <dt className="font-semibold text-mango">{r.label}</dt>
-                <dd>{r.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <figure className="zoom-img relative m-0 aspect-[16/10] overflow-hidden rounded-lg">
-            <Image src={cabinImage(towId)} alt={altFor(towId)} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-            <figcaption className="absolute bottom-2 left-2 right-2 w-fit rounded bg-basalt/80 px-2 py-1 text-xs text-shell">
-              Concept image: {captionFor(towId)}
-            </figcaption>
-          </figure>
+        <div className="mx-auto w-full max-w-[120rem] px-4 py-12 sm:px-6 sm:py-16 lg:px-10 lg:py-8 short:py-5">
+          <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
+            <div className="min-w-0" data-reveal>
+              <p className="label-caps mb-2 text-mango">On wheels</p>
+              <h2 id="wheels-title" className="text-3xl sm:text-4xl short:text-3xl">
+                Built on a trailer, towed by truck
+              </h2>
+              <p className="mt-4 max-w-2xl text-lg short:mt-3 short:text-base">
+                Every Sthenara cabin sits on its own road trailer. A licensed towing team brings it to the site, sets it
+                level and hooks it up. When a site closes for the season, the cabin moves on.
+              </p>
+              <dl className="mt-6 divide-y divide-shell/20 border-y border-shell/20 short:mt-4">
+                {wheels.map((r) => (
+                  <div key={r.label} className="grid gap-1 py-3 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4 lg:py-2.5 short:py-1.5 short:text-[0.9375rem]">
+                    <dt className="font-semibold text-mango">{r.label}</dt>
+                    <dd>{r.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <figure
+              className={`zoom-img relative m-0 ${CROP.card} overflow-hidden rounded-lg lg:aspect-auto lg:h-full lg:min-h-[22rem]`}
+              data-reveal
+              data-reveal-delay="short"
+            >
+              <Image
+                src={cabinImage(towId)}
+                alt={altFor(towId)}
+                fill
+                sizes="(min-width: 1920px) 920px, (min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+                style={photoFocusStyle(cabinImage(towId), "card")}
+              />
+              <figcaption className="absolute bottom-2 left-2 right-2 w-fit rounded bg-basalt/80 px-2 py-1 text-xs text-shell">
+                Concept image: {captionFor(towId)}
+              </figcaption>
+            </figure>
+          </div>
+          <WhatsIncluded />
         </div>
-      </Section>
+      </section>
 
-      <Section tone="tide" title="Where you'll find it" intro={<p>Sites where a {cabin.name} stands now, or will stand later.</p>}>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-reveal="stagger">
+      {/* Full width (owner, 9 Dec 2026: "expand this"); the cards share the row, so 3 or 4 sites fill it with no card left
+          alone on a second row. */}
+      <Section
+        tone="tide"
+        wide
+        title="Where you'll find it"
+        intro={<p>Sites where a {cabin.name} stands now, or will stand later.</p>}
+      >
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(16rem,1fr))]" data-reveal="stagger">
           {sites.map((a) => (
             <li key={a.slug}>
               <Link
@@ -192,7 +223,7 @@ export default async function CabinTypePage({ params }: Props) {
 
       <Reviews scope={{ cabin: cabin.slug }} />
 
-      <Section tone="tide" title="Other cabins">
+      <Section tone="tide" wide title="Other cabins">
         <ul className="grid gap-6 sm:grid-cols-2" data-reveal="stagger">
           {others.map((c) => (
             <li key={c.slug}>

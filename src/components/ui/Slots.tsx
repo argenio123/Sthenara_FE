@@ -5,10 +5,13 @@ import type { Fact } from "@/content/types";
 import { FactText } from "./ToConfirm";
 import type { Area } from "@/content/areas";
 import { AreaMap } from "@/components/locations/AreaMap";
+import { CROP, photoFocusStyle, type PhotoShape } from "@/lib/photoStyle";
 
 type PhotoSlotProps = {
   label: string;
   ratio?: string;
+  /** The site-wide crop for this kind of slot (src/lib/photoStyle.ts); it replaces `ratio`. */
+  shape?: PhotoShape;
   className?: string;
   /** A concept image for this slot; without one, the dashed "Photo to come" slot shows. */
   image?: ImageKey;
@@ -22,15 +25,25 @@ type PhotoSlotProps = {
  * No real photographs exist yet (01-brand-kit §5). With `image`, a concept image captioned
  * "Concept image: <label>"; without, a labelled slot. Never taller than the phone screen.
  */
-export function PhotoSlot({ label, ratio = "16/9", className = "", image, sizes = "100vw", preload = false }: PhotoSlotProps) {
+export function PhotoSlot({ label, ratio = "16/9", shape, className = "", image, sizes = "100vw", preload = false }: PhotoSlotProps) {
+  const shapeStyle = shape ? undefined : { aspectRatio: ratio };
+  const shapeClass = shape ? CROP[shape] : "";
   if (image) {
     const img = conceptImages[image];
     return (
       <figure
-        style={{ aspectRatio: ratio }}
-        className={`zoom-img relative max-h-[85svh] w-full overflow-hidden rounded-lg bg-tide ${className}`}
+        style={shapeStyle}
+        className={`zoom-img relative max-h-[85svh] w-full overflow-hidden rounded-lg bg-tide ${shapeClass} ${className}`}
       >
-        <Image src={img.src} alt={img.alt} fill sizes={sizes} preload={preload} className="object-cover" />
+        <Image
+          src={img.src}
+          alt={img.alt}
+          fill
+          sizes={sizes}
+          preload={preload}
+          className="object-cover"
+          style={shape ? photoFocusStyle(img.src, shape) : undefined}
+        />
         <figcaption className="absolute bottom-2 left-2 right-2 w-fit rounded bg-basalt/80 px-2 py-1 text-xs text-shell">
           Concept image: {label}
         </figcaption>
@@ -41,8 +54,8 @@ export function PhotoSlot({ label, ratio = "16/9", className = "", image, sizes 
     <div
       role="img"
       aria-label={`Photo to come: ${label}`}
-      style={{ aspectRatio: ratio }}
-      className={`flex w-full items-end rounded-lg border border-dashed border-slate/50 bg-tide p-4 ${className}`}
+      style={shapeStyle}
+      className={`flex w-full items-end rounded-lg border border-dashed border-slate/50 bg-tide p-4 ${shapeClass} ${className}`}
     >
       <span className="text-sm text-slate">Photo to come: {label}</span>
     </div>

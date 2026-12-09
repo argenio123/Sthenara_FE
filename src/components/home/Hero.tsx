@@ -24,12 +24,18 @@ const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
  * Photo (owner, 4 Dec 2026): the Panorama on a ridge above the clouds at sunset
  * (public/images/concept/cabins/panorama-cloud-ridge.webp, the owner's chosen hero image).
  * The words sit on the left over a dark fade (owner, 4 Dec, after trying them on the right).
- * Since 7 Dec 2026 it is the first of five photos that cross-fade (HeroSlides).
+ * Since 7 Dec 2026 it is the first of five photos that cross-fade (HeroSlides). Since 9 Dec it stays pinned while
+ * the statement slides up over it (HeroCurtain).
  */
 export function Hero() {
   const first = site.locations[0];
   return (
-    <section aria-labelledby="home-title" className="relative isolate overflow-hidden bg-basalt text-shell">
+    // Pinned under the header (56 px phone, 64 px desktop) so the statement slides up over it (HeroCurtain, 9 Dec 2026).
+    <section
+      aria-labelledby="home-title"
+      data-curtain-hero
+      className="sticky top-14 isolate z-0 overflow-hidden bg-basalt text-shell md:top-16"
+    >
       {/* Five photos cross-fading, the owner's Panorama first (HeroSlides, 7 Dec 2026). */}
       <HeroSlides />
       {/* Gradient keeps the words readable on any part of the photo. */}

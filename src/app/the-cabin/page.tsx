@@ -11,7 +11,8 @@ export const metadata: Metadata = {
 };
 
 /**
- * The cabins overview (benchmark "Cabin and room pages"): the five cabin types and how cabins move. Photos,
+ * The cabins overview (benchmark "Cabin and room pages"): the five cabin types, a table comparing them side by side
+ * (9 Dec 2026) and how cabins move. Photos,
  * what is inside, the spec, the floor plan and the from-price are on each type's own page (/the-cabin/<type>).
  * Removed here at the owner's request, 3 Dec 2026: the standard cabin's sections, the Rates section and the
  * jump bar (with Rates gone it held one link).
@@ -31,6 +32,7 @@ export default function CabinPage() {
       {/* The cabin types (3 Dec 2026): one card and one page per type, as the top benchmark sites list unit types. */}
       <Section
         id="types"
+        wide
         intro={
           <p>
             A pickup or light truck tows every Sthenara cabin to its site. Open one to see its photos, what is inside,

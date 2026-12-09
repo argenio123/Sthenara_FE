@@ -7,6 +7,11 @@ type Props = {
   intro?: ReactNode;
   tone?: "shell" | "tide" | "basalt";
   as?: "h1" | "h2";
+  /**
+   * Full width (owner, 9 Dec 2026: "cover the spaces"): the section runs across the screen with a small margin, up to
+   * 1920 px, instead of the page's centre column. For the sections of large photo cards (cabins and sites).
+   */
+  wide?: boolean;
   children?: ReactNode;
 };
 
@@ -16,7 +21,7 @@ const tones = {
   basalt: "bg-basalt text-shell",
 };
 
-export function Section({ id, eyebrow, title, intro, tone = "shell", as = "h2", children }: Props) {
+export function Section({ id, eyebrow, title, intro, tone = "shell", as = "h2", wide = false, children }: Props) {
   const H = as;
   const opener = as === "h1";
   /** Scroll-reveal attributes; the opening section animates on load instead. */
@@ -28,7 +33,7 @@ export function Section({ id, eyebrow, title, intro, tone = "shell", as = "h2", 
           title, the intro and the content each reveal as they scroll into view, from below when
           scrolling down and from above when scrolling back up (SiteReveal, as on the BaseCamp
           site). Card grids inside mark themselves data-reveal="stagger". Without motion, all show. */}
-      <div className={`${opener ? "fade-up " : ""}mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16`}>
+      <div className={`${opener ? "fade-up " : ""}mx-auto ${wide ? "max-w-[120rem] lg:px-10" : "max-w-6xl"} px-4 py-12 sm:px-6 sm:py-16`}>
         {(eyebrow || title) && (
           <div {...reveal()}>
             {eyebrow && <p className={`label-caps mb-2 ${tone === "basalt" ? "text-mango" : "text-terrace"}`}>{eyebrow}</p>}

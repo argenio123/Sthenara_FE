@@ -130,6 +130,12 @@ export function AreaMap({ areas, mode = "overview", focus, selected, onSelect, l
         boxZoom: !mini,
         keyboard: !mini,
       }).setView([12.3, 122.5], 5);
+      // Leaflet labels its own box as a "Map" region. A small card map cannot be used (no zoom, drag or keys), and its
+      // outer frame already carries the real label, so drop Leaflet's: five cards would give five "Map" landmarks.
+      if (mini) {
+        el.current.removeAttribute("role");
+        el.current.removeAttribute("aria-label");
+      }
 
       // Small card maps: the map credit stays, without the "Leaflet" prefix, so it fits the inset.
       if (mini) map.attributionControl?.setPrefix(false);

@@ -92,3 +92,28 @@ export function checkOutMin(checkIn: string, today: string): string {
   const options = [addDays(checkIn, 1), addDays(today, 1)].filter(Boolean).sort();
   return options[options.length - 1] ?? "";
 }
+
+/** The stay part of the form, which a link to /book can fill in. */
+export type StayValues = Pick<FormValues, "site" | "checkIn" | "checkOut" | "guests">;
+
+/**
+ * Reads a link to /book (the stay bar on /locations, 9 Dec 2026): ?site=&checkIn=&checkOut=&guests=. Anything malformed
+ * is dropped: a date that is not a real YYYY-MM-DD day, a check-out not after check-in, guests outside 1 to
+ * MAX_GUESTS. Dates in the past are kept and caught by the form's own checks, so the guest sees why.
+ */
+export function stayFromQuery(get: (key: string) => string | null, slugs: string[]): StayValues {
+  const date = (key: string) => {
+    const v = get(key) ?? "";
+    return v && addDays(v, 0) === v ? v : "";
+  };
+  const checkIn = date("checkIn");
+  const out = date("checkOut");
+  const checkOut = out && (!checkIn || out > checkIn) ? out : "";
+  const g = Number.parseInt(get("guests") ?? "", 10);
+  return {
+    site: pickSite(get("site"), slugs),
+    checkIn,
+    checkOut,
+    guests: g >= 1 && g <= MAX_GUESTS ? String(g) : "2",
+  };
+}

@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* "short:" = a desktop-width screen that is not very tall (laptops, 896 px or less), where a section that must fit one
+   screen tightens its spacing (cabin pages, "On wheels", 9 Dec 2026). */
+@custom-variant short (@media (min-width: 64rem) and (max-height: 56rem));
+
 /* Sthenara brand kit (PROPOSED): soldoc/brand/brand-brain/01-brand-kit.md */
 @theme {
   --color-basalt: #1c2b30;
@@ -218,8 +222,8 @@ html[data-device].reveal-ready [data-reveal="stagger"][data-reveal-visible="true
 /* ---------- Card photo motion (home page cards, 7 Dec 2026) ----------
    .img-wipe        a card photo (in a data-reveal="stagger" list) that wipes open from the bottom as its card reveals, while the picture inside
                     (.img-wipe-inner) settles from a slight zoom. Delay per card: style={{ "--i": n }}.
-   .shine           a soft light sweeps across the photo on hover or keyboard focus.
    .arrow-pill      the round arrow of a card fills and slides on hover.
+   (The .shine light sweep over card photos on hover was removed on every page, owner, 9 Dec 2026.)
    All of it only with JavaScript on (.reveal-ready) and never under reduced motion; without it, photos just show. */
 @media (prefers-reduced-motion: no-preference) {
   .reveal-ready [data-reveal="stagger"] > * .img-wipe {
@@ -234,21 +238,6 @@ html[data-device].reveal-ready [data-reveal="stagger"][data-reveal-visible="true
   }
   .reveal-ready [data-reveal="stagger"][data-reveal-visible="true"] > * .img-wipe { clip-path: inset(0); }
   .reveal-ready [data-reveal="stagger"][data-reveal-visible="true"] > * .img-wipe .img-wipe-inner { transform: none; }
-
-  .shine::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.28) 48%, transparent 66%);
-    transform: translateX(-110%);
-  }
-  .group:hover .shine::after,
-  .group:focus-within .shine::after {
-    transform: translateX(110%);
-    transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
-  }
 
   .arrow-pill { transition: background-color 0.35s ease, color 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
   .group:hover .arrow-pill,
@@ -404,5 +393,7 @@ img {
 .drag-scroll { cursor: grab; scrollbar-width: none; overscroll-behavior-x: contain; }
 .drag-scroll::-webkit-scrollbar { display: none; }
 .drag-scroll.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.drag-scroll.is-gliding { scroll-snap-type: none; }
 .drag-scroll.is-dragging * { pointer-events: none; }
-.drag-scroll img { -webkit-user-drag: none; }
+.drag-scroll img,
+.drag-scroll a { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
