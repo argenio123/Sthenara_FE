@@ -31,7 +31,7 @@ const LAYERS_ICON =
   '<svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m10 3 7 3.8-7 3.8-7-3.8L10 3Z"/><path d="m3 10.2 7 3.8 7-3.8M3 13.6l7 3.8 7-3.8"/></svg>';
 
 type Base = "street" | "satellite" | "terrain";
-/** The base maps, in the same order and with the same names as the location pages' maps. Satellite starts. */
+/** The base maps, in the same order and with the same names as the location pages' maps. Map starts (owner, 9 Dec 2026). */
 const BASES: { id: Base; label: string }[] = [
   { id: "street", label: "Map" },
   { id: "satellite", label: "Satellite" },
@@ -94,7 +94,7 @@ const boundsOf = (areas: Area[]): LngLatBoundsLike => [
 
 /**
  * One 3D map of every area on /locations (owner, 9 Dec 2026; a flat country map was removed on 3 Dec, the owner asked
- * for one again, "make it 3D", then for it to fill the screen). MapLibre GL draws the satellite view (the provider's,
+ * for one again, "make it 3D", then for it to fill the screen). MapLibre GL draws the street map (the provider's,
  * src/lib/mapProvider.ts) over real ground heights (terrainHeights, raised 1.8 times so the islands' mountains read),
  * tilted and turned, with a sky at the horizon. On load it tips from flat into 3D.
  *
@@ -111,7 +111,7 @@ const boundsOf = (areas: Area[]): LngLatBoundsLike => [
  * It drives the map: the camera frames the areas it keeps and dims the rest.
  *
  * Base map (owner, 9 Dec 2026: "add more features"): a layers button under the filter button opens Map, Satellite or
- * Terrain, as on the location pages' maps (the provider's three maps); Satellite starts. The ground heights and hill
+ * Terrain, as on the location pages' maps (the provider's three maps); Map starts (owner, 9 Dec 2026). The ground heights and hill
  * shading stay under all three. A full-screen button sits below it.
  *
  * Reduced motion: no fly-in, no circling, no card slide; the view jumps and the card simply shows.
@@ -148,7 +148,7 @@ export function AreasMap3D({ areas, shown, label, renderCard, overlay, className
   const filterButtonRef = useRef<HTMLButtonElement | null>(null);
   const overlayId = useId();
   // The base map and its list (owner, 9 Dec 2026). The list opens beside the layers button, at the button's height.
-  const [base, setBase] = useState<Base>("satellite");
+  const [base, setBase] = useState<Base>("street");
   const [layersOpen, setLayersOpen] = useState(false);
   const [layersTop, setLayersTop] = useState(0);
   const layersButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -291,11 +291,11 @@ export function AreasMap3D({ areas, shown, label, renderCard, overlay, className
             },
             // The three base maps; only the chosen one is visible (its credits show only while it is).
             layers: [
-              { id: "base-street", type: "raster", source: "street", layout: { visibility: "none" } },
-              { id: "satellite", type: "raster", source: "satellite" },
+              { id: "base-street", type: "raster", source: "street" },
+              { id: "satellite", type: "raster", source: "satellite", layout: { visibility: "none" } },
               { id: "base-terrain", type: "raster", source: "terrainMap", layout: { visibility: "none" } },
               { id: "shading", type: "hillshade", source: "shading", paint: { "hillshade-exaggeration": 0.3, "hillshade-shadow-color": "#1c2b30" } },
-              ...(sat.overlay ? [{ id: "labels", type: "raster" as const, source: "labels", paint: { "raster-opacity": 0.85 } }] : []),
+              ...(sat.overlay ? [{ id: "labels", type: "raster" as const, source: "labels", layout: { visibility: "none" as const }, paint: { "raster-opacity": 0.85 } }] : []),
               {
                 id: "area-fill",
                 type: "fill",
