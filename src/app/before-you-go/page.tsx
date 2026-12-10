@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { PolicyTable } from "@/components/before/PolicyTable";
 import { ArrivalSteps } from "@/components/before/ArrivalSteps";
 import { PackingList } from "@/components/before/PackingList";
-import { Faq, faqTopics } from "@/components/before/Faq";
+import { Faq } from "@/components/before/Faq";
 import { FaqSearch } from "@/components/before/FaqSearch";
 import { PageHero, heroPhoto } from "@/components/ui/PageHero";
 import { pendingHidden } from "@/components/before/FactLine";
@@ -28,8 +28,6 @@ function hasPending(node: unknown): boolean {
 }
 
 const showPendingNote = !pendingHidden && hasPending(site);
-
-const topics = faqTopics.map((t) => ({ id: t.id, label: t.label }));
 
 /**
  * Before you go, re-laid out 7 Dec 2026 against the leading sites' FAQ and "know before you go" pages: the four key
@@ -96,7 +94,7 @@ export default function BeforeYouGoPage() {
       </Section>
 
       <Section id="questions" title="Questions" intro={<p>Plain answers about the cabin and the stay, by topic.</p>}>
-        <FaqSearch topics={topics}>
+        <FaqSearch>
           <Faq />
         </FaqSearch>
       </Section>

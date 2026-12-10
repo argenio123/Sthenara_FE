@@ -7,8 +7,9 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
  * you leave the page for; here you type a word ("dog", "typhoon", "deposit") and only the matching questions stay,
  * opened, with their topic headings. The questions are rendered on the server inside `children`; this only shows,
  * hides and opens them, so without JavaScript every question is still there.
+ * The row of topic links under the box was removed at the owner's request (9 Dec 2026); the topic headings stay.
  */
-export function FaqSearch({ topics, children }: { topics: { id: string; label: string }[]; children: ReactNode }) {
+export function FaqSearch({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
   const [count, setCount] = useState<number | null>(null);
@@ -68,17 +69,6 @@ export function FaqSearch({ topics, children }: { topics: { id: string; label: s
           {allOpen ? "Close all" : "Open all"}
         </button>
       </div>
-      <nav aria-label="Question topics" className="mt-4 flex flex-wrap gap-2">
-        {topics.map((t) => (
-          <a
-            key={t.id}
-            href={`#${t.id}`}
-            className="flex min-h-10 items-center rounded-full border border-slate/40 bg-white px-3 text-sm font-semibold hover:border-lagoon"
-          >
-            {t.label}
-          </a>
-        ))}
-      </nav>
       <p aria-live="polite" className="mt-4 min-h-6 text-sm text-slate">
         {count === null ? "" : count === 0 ? "No question matches that. Try another word, or ask us when you book." : `${count} ${count === 1 ? "question matches" : "questions match"}.`}
       </p>
