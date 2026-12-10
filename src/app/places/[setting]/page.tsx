@@ -73,7 +73,7 @@ export default async function SettingPage({ params }: Props) {
       </Section>
 
       {sites.length > 0 && (
-        <Section tone="tide" wide title="Sthenara sites here" intro={<p>One is open for inquiries; the others are planned areas.</p>}>
+        <Section tone="tide" wide title="Sthenara sites here" intro={<p>{openLine(sites.filter((a) => a.status === "open").length, sites.length)}</p>}>
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal="stagger">
             {sites.map((a) => (
               <li key={a.slug}>
@@ -176,4 +176,12 @@ export default async function SettingPage({ params }: Props) {
       </Section>
     </>
   );
+}
+
+/** "One is open for inquiries; the others are planned areas.", counted from the area data (task 48, 10 Dec 2026). */
+function openLine(open: number, all: number): string {
+  if (open === 0) return all === 1 ? "It is a planned area, not open yet." : "All are planned areas, not open yet.";
+  if (open === all) return all === 1 ? "It is open for inquiries." : "All are open for inquiries.";
+  const n = (k: number) => (k === 1 ? "One is" : `${k} are`);
+  return `${n(open)} open for inquiries; ${all - open === 1 ? "the other is a planned area" : "the others are planned areas"}.`;
 }

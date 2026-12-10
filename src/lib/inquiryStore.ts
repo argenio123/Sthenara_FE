@@ -6,6 +6,7 @@
 import { appendFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { site } from "@/content/site";
+import { getCabinType } from "@/content/cabins";
 import {
   FIELD_LIMITS,
   MAX_STAY_GUESTS,
@@ -54,8 +55,11 @@ export function parseInquiry(body: unknown, today: string = todayInManila()): Pa
   const type: InquiryType | null = b.type === "stay" || b.type === "group" ? b.type : null;
   const guests = typeof b.guests === "number" ? b.guests : typeof b.guests === "string" ? Number(b.guests) : NaN;
   const message = str(b.message).trim();
+  const cabinSlug = str(b.cabin).trim();
+  const cabin = cabinSlug ? getCabinType(cabinSlug) : undefined;
   const candidate = {
     site: str(b.site).trim(),
+    ...(cabin ? { cabin: cabin.slug } : {}),
     checkIn: str(b.checkIn).trim(),
     checkOut: str(b.checkOut).trim(),
     guests: Number.isFinite(guests) ? guests : 0,
@@ -68,8 +72,11 @@ export function parseInquiry(body: unknown, today: string = todayInManila()): Pa
     maxGuests:
       type === "group"
         ? { n: MAX_GROUP_GUESTS, error: `For more than ${MAX_GROUP_GUESTS} guests, message us directly.` }
-        : { n: MAX_STAY_GUESTS, error: STAY_GUESTS_ERROR },
+        : cabin
+          ? { n: Math.min(cabin.maxGuests, MAX_STAY_GUESTS), error: `The ${cabin.name} takes up to ${Math.min(cabin.maxGuests, MAX_STAY_GUESTS)} guests.` }
+          : { n: MAX_STAY_GUESTS, error: STAY_GUESTS_ERROR },
   });
+  if (cabinSlug && (!cabin || !cabin.sites.includes(candidate.site))) errors.cabin = "Pick a cabin at this site.";
   if (!type) errors.type = "Say whether this is a stay or a group inquiry.";
   if (candidate.site && !site.locations.some((l) => l.slug === candidate.site)) errors.site = "Pick a site.";
   if (Object.keys(errors).length > 0) return { ok: false, errors };

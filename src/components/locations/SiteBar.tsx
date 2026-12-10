@@ -3,6 +3,7 @@ import { site } from "@/content/site";
 import { isKnown } from "@/content/types";
 import { Button } from "@/components/ui/Button";
 import { FactText } from "@/components/ui/ToConfirm";
+import { formatPeso } from "@/lib/format";
 import { ShortTerms } from "./ShortTerms";
 import { SiteName } from "./SiteName";
 import { ShowAfterHero } from "./ShowAfterHero";
@@ -17,8 +18,10 @@ const link = "inline-flex min-h-11 items-center font-semibold text-lagoon underl
  * rebooking, weather) sit behind a "Terms" button that opens a small panel (TermsMenu). It appears only once the
  * hero is scrolled past (ShowAfterHero), so it never pushes the full-screen hero down.
  * Phones get the BottomBookBar instead.
+ * 10 Dec 2026 (task 41): the from-price sits here too, as it does in the phone bar. The hero stays without it (owner,
+ * 7 Dec 2026, figures strip removed).
  */
-/** `planned`: an area that is not open yet; it gets "Ask about this area" (to /book, no site pre-selected). */
+/** `planned`: an area that is not open yet; it gets "Ask about this area" (to /book?area=, which names the area). */
 export function SiteBar({ location, planned = false }: { location: Location; planned?: boolean }) {
   const phone = site.contact.phone;
   return (
@@ -29,6 +32,9 @@ export function SiteBar({ location, planned = false }: { location: Location; pla
             <SiteName location={location} chipClassName="text-sm" />
           </p>
           <ul className="flex shrink-0 items-center gap-6">
+            <li className="whitespace-nowrap">
+              From <FactText fact={location.fromRate} format={formatPeso} /> per night for 2
+            </li>
             <li>
               <a href="#map" className={link}>
                 View map
@@ -54,7 +60,7 @@ export function SiteBar({ location, planned = false }: { location: Location; pla
                 shows no second Book here (owner, 3 Dec 2026). A planned area keeps its different action. */}
             {planned && (
               <li>
-                <Button href="/book" variant="secondary">
+                <Button href={`/book?area=${location.slug}`} variant="secondary">
                   Ask about this area
                 </Button>
               </li>

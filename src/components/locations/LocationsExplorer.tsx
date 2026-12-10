@@ -315,6 +315,10 @@ function SiteCard({
             {a.province} &middot; {a.region}
           </p>
           <CardHeading className={featured ? "text-4xl sm:text-5xl" : "text-3xl"}>{a.name}</CardHeading>
+          {/* The drive from the nearest city on every card (task 42, 10 Dec 2026), from areas.ts. */}
+          <p className="font-semibold text-basalt">
+            About {a.drive} from {a.from}
+          </p>
           <p className={`text-basalt ${featured ? "text-lg" : ""}`}>{a.sentence}</p>
 {/* Footer (7 Dec 2026, owner: a different design, same function): one full-width outline button that fills with
               Lagoon when the card is hovered or focused; its link still stretches over the whole card. */}

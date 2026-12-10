@@ -1,4 +1,6 @@
 import type { Location } from "@/content/site";
+import { areaBySlug, type Area } from "@/content/areas";
+import { cabinsAt, getCabinType, type CabinType } from "@/content/cabins";
 import { isKnown, isSample } from "@/content/types";
 import { showSampleMarks } from "@/components/ui/ToConfirm";
 import { MAX_STAY_GUESTS, STAY_GUESTS_ERROR, nightsBetween, type Enquiry, type EnquiryErrors } from "@/lib/enquiry";
@@ -13,6 +15,8 @@ export const MAX_GUESTS_ERROR = STAY_GUESTS_ERROR;
 /** What the Book form holds while the guest types (every input is a string). */
 export type FormValues = {
   site: string;
+  /** Cabin type slug, or "" for any cabin at the site (task 46, 10 Dec 2026). */
+  cabin: string;
   checkIn: string;
   checkOut: string;
   guests: string;
@@ -25,13 +29,13 @@ export type FieldKey = keyof FormValues;
 
 
 /** Field order on the page; the first invalid one in this order gets focus. */
-export const FIELD_ORDER: FieldKey[] = ["site", "checkIn", "checkOut", "guests", "name", "contact", "message"];
+export const FIELD_ORDER: FieldKey[] = ["site", "cabin", "checkIn", "checkOut", "guests", "name", "contact", "message"];
 
 /** DOM id of each field's control. */
 export const fieldId = (key: FieldKey) => `book-${key}`;
 
 export function emptyValues(site: string): FormValues {
-  return { site, checkIn: "", checkOut: "", guests: "2", name: "", contact: "", message: "" };
+  return { site, cabin: "", checkIn: "", checkOut: "", guests: "2", name: "", contact: "", message: "" };
 }
 
 export function toEnquiry(v: FormValues): Enquiry {
@@ -39,6 +43,7 @@ export function toEnquiry(v: FormValues): Enquiry {
   const message = v.message.trim();
   return {
     site: v.site,
+    ...(v.cabin ? { cabin: v.cabin } : {}),
     checkIn: v.checkIn,
     checkOut: v.checkOut,
     guests: Number.isNaN(guests) ? 0 : guests,
@@ -94,10 +99,36 @@ export function checkOutMin(checkIn: string, today: string): string {
 }
 
 /** The stay part of the form, which a link to /book can fill in. */
-export type StayValues = Pick<FormValues, "site" | "checkIn" | "checkOut" | "guests">;
+export type StayValues = Pick<FormValues, "site" | "cabin" | "checkIn" | "checkOut" | "guests">;
+
+/** The cabin chosen on the form, if it stands at the chosen site. */
+export function chosenCabin(v: Pick<FormValues, "site" | "cabin">): CabinType | undefined {
+  const c = v.cabin ? getCabinType(v.cabin) : undefined;
+  return c && c.sites.includes(v.site) ? c : undefined;
+}
+
+/** Most guests for the form: the cabin's own limit once one is chosen, else the site-wide limit. */
+export function maxGuestsFor(cabin: CabinType | undefined): number {
+  return cabin ? Math.min(cabin.maxGuests, MAX_GUESTS) : MAX_GUESTS;
+}
+
+export function maxGuestsError(cabin: CabinType | undefined): string {
+  if (!cabin) return MAX_GUESTS_ERROR;
+  return `The ${cabin.name} takes up to ${maxGuestsFor(cabin)} guests. For more, pick another cabin or ask about a group stay.`;
+}
 
 /**
- * Reads a link to /book (the stay bar on /locations, 9 Dec 2026): ?site=&checkIn=&checkOut=&guests=. Anything malformed
+ * ?area= from "Ask about this area" on a planned area's page (task 47, 10 Dec 2026). Only a planned area counts: an
+ * open area is booked with ?site= instead.
+ */
+export function plannedAreaFromQuery(get: (key: string) => string | null): Area | undefined {
+  const a = areaBySlug(get("area") ?? "");
+  return a && a.status === "planned" ? a : undefined;
+}
+
+/**
+ * Reads a link to /book (the stay bar on /locations, 9 Dec 2026): ?site=&checkIn=&checkOut=&guests=, and ?cabin= from a
+ * cabin page's Book button (10 Dec 2026). A cabin with no ?site= picks the first open site it stands at. Anything malformed
  * is dropped: a date that is not a real YYYY-MM-DD day, a check-out not after check-in, guests outside 1 to
  * MAX_GUESTS. Dates in the past are kept and caught by the form's own checks, so the guest sees why.
  */
@@ -110,10 +141,15 @@ export function stayFromQuery(get: (key: string) => string | null, slugs: string
   const out = date("checkOut");
   const checkOut = out && (!checkIn || out > checkIn) ? out : "";
   const g = Number.parseInt(get("guests") ?? "", 10);
+  const wanted = getCabinType(get("cabin") ?? "");
+  const siteParam = get("site") ?? (wanted ? (wanted.sites.find((s) => slugs.includes(s)) ?? null) : null);
+  const site = pickSite(siteParam, slugs);
+  const cabin = wanted && cabinsAt(site).includes(wanted) ? wanted : undefined;
   return {
-    site: pickSite(get("site"), slugs),
+    site,
+    cabin: cabin?.slug ?? "",
     checkIn,
     checkOut,
-    guests: g >= 1 && g <= MAX_GUESTS ? String(g) : "2",
+    guests: g >= 1 && g <= maxGuestsFor(cabin) ? String(g) : "2",
   };
 }

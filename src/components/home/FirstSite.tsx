@@ -19,7 +19,7 @@ export function FirstSite() {
       intro={
         <p>
           One site is open for inquiries. {planned} more areas are planned across Luzon, the Visayas and Mindanao. Each
-          card has a map of the general area, and the locations page shows how far each one is from you.
+          card shows the drive from the nearest city and a map of the general area.
         </p>
       }
     >

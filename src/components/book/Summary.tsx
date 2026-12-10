@@ -3,9 +3,10 @@ import { FactText, SampleTag } from "@/components/ui/ToConfirm";
 import { nightsBetween, type Enquiry } from "@/lib/enquiry";
 import { formatNights, formatPeso } from "@/lib/format";
 import { formatDay } from "./bookForm";
-import { quoteHeadline, quoteStay } from "./stayTotal";
+import type { CabinType } from "@/content/cabins";
+import { cabinRates, quoteHeadline, quoteStay } from "./stayTotal";
 
-type Props = { enquiry: Enquiry; siteName: string; onEdit: () => void; onContinue: () => void };
+type Props = { enquiry: Enquiry; siteName: string; cabin?: CabinType; onEdit: () => void; onContinue: () => void };
 
 export const primaryClass =
   "inline-flex min-h-11 items-center justify-center rounded-md bg-lagoon px-5 py-2 font-semibold text-white transition-colors hover:bg-lagoon-deep";
@@ -13,11 +14,13 @@ export const secondaryClass =
   "inline-flex min-h-11 items-center justify-center rounded-md border border-lagoon px-5 py-2 font-semibold text-lagoon transition-colors hover:bg-tide";
 
 /** Step 2: the guest checks the details and sees the total for the nights and guests chosen. */
-export function Summary({ enquiry: e, siteName, onEdit, onContinue }: Props) {
+export function Summary({ enquiry: e, siteName, cabin, onEdit, onContinue }: Props) {
   const nights = nightsBetween(e.checkIn, e.checkOut);
-  const quote = quoteStay(e.checkIn, e.checkOut, e.guests, site.rates);
+  // A chosen cabin is priced from its own rate (task 46); otherwise the site's rates.
+  const quote = quoteStay(e.checkIn, e.checkOut, e.guests, cabin ? cabinRates(cabin, site.rates) : site.rates);
   const details = [
     { label: "Site", value: siteName },
+    ...(cabin ? [{ label: "Cabin", value: cabin.name }] : []),
     { label: `Dates (${formatNights(nights)})`, value: `${formatDay(e.checkIn)} to ${formatDay(e.checkOut)}` },
     { label: "Guests", value: String(e.guests) },
     { label: "Your name", value: e.name.trim() },

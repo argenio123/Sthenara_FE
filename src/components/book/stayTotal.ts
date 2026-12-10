@@ -1,4 +1,5 @@
-import { isPending, isSample, shownValue, type Fact } from "@/content/types";
+import { isPending, isSample, sample, shownValue, type Fact } from "@/content/types";
+import type { CabinType } from "@/content/cabins";
 import { formatNights, formatPeso } from "@/lib/format";
 import { nightsBetween } from "@/lib/enquiry";
 
@@ -6,6 +7,25 @@ import { nightsBetween } from "@/lib/enquiry";
 export const RATE_COVERS = 2;
 
 export type Rates = { nightlyFor2: Fact<number>; weekend: Fact<number>; extraGuest: Fact<number> };
+
+/**
+ * The rates for one cabin type (task 46, 10 Dec 2026): its own nightly rate for 2 on weeknights, and on Friday and
+ * Saturday nights that rate plus the same weekend step the site rates use. Cabin rates are samples (decision 5), so
+ * the result is always a sample and the total carries the Sample tag.
+ */
+export function cabinRates(cabin: CabinType, siteRates: Rates): Rates {
+  const base = shownValue(siteRates.nightlyFor2);
+  const weekend = shownValue(siteRates.weekend);
+  const step = base !== undefined && weekend !== undefined ? Math.max(0, weekend - base) : undefined;
+  return {
+    nightlyFor2: sample(cabin.rate, `${cabin.name} nightly rate for 2 guests`, 5) as Fact<number>,
+    weekend:
+      step === undefined
+        ? siteRates.weekend
+        : (sample(cabin.rate + step, `${cabin.name} weekend and holiday rate`, 5) as Fact<number>),
+    extraGuest: siteRates.extraGuest,
+  };
+}
 
 export type QuoteLine = { label: string; amount: number };
 export type StayQuote = {
@@ -88,7 +108,10 @@ export function quoteStay(checkIn: string, checkOut: string, guests: number, rat
   };
 }
 
-/** "2 nights, 3 guests: ₱11,000" */
+/**
+ * "₱11,000 for 2 nights, 3 guests" (task 39: the total leads and names the nights it covers). The site charges no
+ * other fee, but holiday nights are confirmed by message, so the line does not claim "all fees included".
+ */
 export function quoteHeadline(q: StayQuote): string {
-  return `${formatNights(q.nights)}, ${plural(q.guests, "guest")}: ${formatPeso(q.total)}`;
+  return `${formatPeso(q.total)} for ${formatNights(q.nights)}, ${plural(q.guests, "guest")}`;
 }

@@ -3,7 +3,7 @@ import { site } from "@/content/site";
 import { isKnown, shownValue } from "@/content/types";
 import { formatPeso } from "@/lib/format";
 import { areaImage, areas } from "@/content/areas";
-import { cabinTypes } from "@/content/cabins";
+import { bookableCabins, cabinTypes } from "@/content/cabins";
 import { cormorant } from "@/lib/displayType";
 
 /** Concept image behind the section: one no other home-page card shows (grassland at sunset, 1600×900). */
@@ -21,7 +21,9 @@ export function AtAGlance() {
   const open = areas.filter((a) => a.status === "open");
   const first = open[0];
   const firstName = shownValue(site.locations[0].name) ?? first?.name;
-  const fromRate = Math.min(...cabinTypes.map((c) => c.rate));
+  // Only cabins at an open site (task 51, 10 Dec 2026): a cheaper cabin at a planned area is not bookable yet.
+  const bookable = bookableCabins(open.map((a) => a.slug));
+  const fromRate = Math.min(...(bookable.length > 0 ? bookable : cabinTypes).map((c) => c.rate));
   const smallest = [...cabinTypes].sort((a, b) => a.areaSqm - b.areaSqm)[0];
   const largest = [...cabinTypes].sort((a, b) => b.areaSqm - a.areaSqm)[0];
 

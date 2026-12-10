@@ -22,6 +22,8 @@ export type CabinType = {
   sleeps: string;
   /** Short form for cards: "2 guests". */
   guests: string;
+  /** Most guests the Book form takes for this type, read from `sleeps` (task 50, 10 Dec 2026). */
+  maxGuests: number;
   beds: string;
   areaSqm: number;
   /** Trailer length × width in metres. */
@@ -93,6 +95,7 @@ export const cabinTypes: CabinType[] = [
     },
     sleeps: "2 guests, up to 4 with floor mattresses",
     guests: "2 guests",
+    maxGuests: 4,
     beds: "1 queen bed",
     areaSqm: 20,
     lengthM: 6.0,
@@ -129,6 +132,7 @@ export const cabinTypes: CabinType[] = [
     },
     sleeps: "2 guests",
     guests: "2 guests",
+    maxGuests: 2,
     beds: "1 queen bed facing the glass wall",
     areaSqm: 22,
     lengthM: 7.2,
@@ -167,6 +171,7 @@ export const cabinTypes: CabinType[] = [
     },
     sleeps: "2 guests",
     guests: "2 guests",
+    maxGuests: 2,
     beds: "1 double bed under the curved roof",
     areaSqm: 16,
     lengthM: 5.4,
@@ -204,6 +209,7 @@ export const cabinTypes: CabinType[] = [
     },
     sleeps: "4 guests",
     guests: "4 guests",
+    maxGuests: 4,
     beds: "1 queen bed below, 1 double bed in the loft",
     areaSqm: 24,
     lengthM: 7.8,
@@ -243,6 +249,7 @@ export const cabinTypes: CabinType[] = [
     },
     sleeps: "2 guests, a third on the daybed",
     guests: "2-3 guests",
+    maxGuests: 3,
     beds: "1 queen bed and 1 daybed",
     areaSqm: 20,
     lengthM: 6.6,
@@ -273,6 +280,13 @@ export const cabinTypes: CabinType[] = [
 ];
 
 export const getCabinType = (slug: string) => cabinTypes.find((c) => c.slug === slug);
+
+/** Cabin types that stand at a site (location slug). */
+export const cabinsAt = (siteSlug: string) => cabinTypes.filter((c) => c.sites.includes(siteSlug));
+
+/** Cabin types a guest can book now: those at a site that is open (site.locations). */
+export const bookableCabins = (openSlugs: string[]) =>
+  cabinTypes.filter((c) => c.sites.some((s) => openSlugs.includes(s)));
 
 /** Per photo: a short caption, the alt text, and (7 Dec 2026, owner) one short line shown over the photo in the gallery. */
 export const cabinImageDetails: Record<string, { caption: string; alt: string; description?: string }> = {

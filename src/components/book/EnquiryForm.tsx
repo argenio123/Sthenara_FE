@@ -8,15 +8,19 @@ import { formatPeso } from "@/lib/format";
 import { Field, inputClass } from "@/components/ui/Field";
 import { FactText } from "@/components/ui/ToConfirm";
 import { FIELD_LIMITS, buildEnquiryMessage, validateEnquiry, type EnquiryErrors } from "@/lib/enquiry";
+import type { Area } from "@/content/areas";
+import { cabinsAt } from "@/content/cabins";
 import {
-  MAX_GUESTS,
-  MAX_GUESTS_ERROR,
   checkOutMin,
+  chosenCabin,
   datesLabel,
   emptyValues,
   fieldId,
   firstInvalid,
+  maxGuestsError,
+  maxGuestsFor,
   pickSite,
+  plannedAreaFromQuery,
   siteLabel,
   stayFromQuery,
   toEnquiry,
@@ -44,18 +48,29 @@ const slugs = site.locations.map((l) => l.slug);
  */
 export function EnquiryFormFromUrl() {
   const params = useSearchParams();
-  const stay = stayFromQuery((key) => params.get(key), slugs);
-  return <EnquiryForm initialSite={stay.site} initial={stay} />;
+  const get = (key: string) => params.get(key);
+  const stay = stayFromQuery(get, slugs);
+  const area = plannedAreaFromQuery(get);
+  return (
+    <EnquiryForm
+      initialSite={stay.site}
+      initial={area ? { ...stay, message: `I'd like to hear when ${area.name} opens.` } : stay}
+      area={area}
+    />
+  );
 }
 
 /** The Book flow: form, then summary, then send. Nothing leaves the page until the guest presses "Send inquiry". */
 export function EnquiryForm({
   initialSite = pickSite(null, slugs),
   initial,
+  area,
 }: {
   initialSite?: string;
   /** Stay details to start from (from the link); the rest starts empty. */
   initial?: Partial<FormValues>;
+  /** A planned area the guest asked about from its page (task 47); it goes into the message. */
+  area?: Area;
 }) {
   const [step, setStep] = useState<Step>("form");
   const [values, setValues] = useState<FormValues>(() => ({ ...emptyValues(initialSite), ...initial }));
@@ -79,7 +94,12 @@ export function EnquiryForm({
   function update(key: FieldKey) {
     return (ev: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
       const v = ev.target.value;
-      setValues((prev) => ({ ...prev, [key]: v }));
+      setValues((prev) => {
+        const next = { ...prev, [key]: v };
+        // A cabin that does not stand at the newly chosen site is dropped.
+        if (key === "site" && next.cabin && !chosenCabin(next)) next.cabin = "";
+        return next;
+      });
       if (key in errors) {
         setErrors((prev) => {
           const rest = { ...prev };
@@ -94,7 +114,7 @@ export function EnquiryForm({
     ev.preventDefault();
     const found = validateEnquiry(toEnquiry(values), {
       today: today || undefined,
-      maxGuests: { n: MAX_GUESTS, error: MAX_GUESTS_ERROR },
+      maxGuests: { n: maxGuestsFor(cabin), error: maxGuestsError(cabin) },
     });
     // Apply aria-invalid and aria-describedby before focus lands, so the field is read out with its error.
     flushSync(() => setErrors(found));
@@ -106,7 +126,12 @@ export function EnquiryForm({
     go("summary");
   }
 
+  const cabin = chosenCabin(values);
+  const cabinsHere = cabinsAt(values.site);
   const enquiry = toEnquiry(values);
+  const opening = area
+    ? `Hi Sthenara, I'd like to ask about ${area.name} (a planned area), and a stay.`
+    : "Hi Sthenara, I'd like to ask about a stay.";
   const location = site.locations.find((l) => l.slug === values.site);
   const siteName = location ? siteLabel(location) : values.site;
   const current = steps.findIndex((s) => s.key === step);
@@ -132,6 +157,13 @@ export function EnquiryForm({
         {steps[current].title}
       </h2>
 
+      {area && step === "form" && (
+        <p className="mt-4 rounded-lg border border-slate/25 bg-white px-4 py-3">
+          You are asking about <strong>{area.name}</strong>, {area.province}. It is a planned area and not open yet, so
+          your message goes with your question about it. To stay now, pick dates at the open site below.
+        </p>
+      )}
+
       <div className="mt-6">
         {step === "form" && (
           <form noValidate onSubmit={submit} className="flex flex-col gap-6">
@@ -145,6 +177,19 @@ export function EnquiryForm({
                 ))}
               </select>
             </Field>
+
+            {cabinsHere.length > 0 && (
+              <Field id={fieldId("cabin")} label="Cabin" error={errors.cabin}>
+                <select value={values.cabin} onChange={update("cabin")} className={inputClass}>
+                  <option value="">Any cabin at this site</option>
+                  {cabinsHere.map((c) => (
+                    <option key={c.slug} value={c.slug}>
+                      {c.name}, sleeps {c.guests}, from {formatPeso(c.rate)} a night
+                    </option>
+                  ))}
+                </select>
+              </Field>
+            )}
 
             <fieldset className="min-w-0">
               <legend className="label-caps mb-3 text-basalt">{datesLabel(values.checkIn, values.checkOut)}</legend>
@@ -180,7 +225,7 @@ export function EnquiryForm({
                 type="number"
                 inputMode="numeric"
                 min={1}
-                max={MAX_GUESTS}
+                max={maxGuestsFor(cabin)}
                 step={1}
                 value={values.guests}
                 onChange={update("guests")}
@@ -189,8 +234,21 @@ export function EnquiryForm({
                 className={`${inputClass} sm:max-w-40`}
               />
               <p id={`${fieldId("guests")}-hint`} className="text-sm text-slate">
-                The rate covers 2 guests. Up to 2 more on floor mattresses,{" "}
-                <FactText fact={site.rates.extraGuest} format={formatPeso} /> each per night.
+                {cabin ? (
+                  maxGuestsFor(cabin) > 2 ? (
+                    <>
+                      The {cabin.name} sleeps {cabin.sleeps}. The rate covers 2 guests; each extra guest is{" "}
+                      <FactText fact={site.rates.extraGuest} format={formatPeso} /> per night.
+                    </>
+                  ) : (
+                    <>The {cabin.name} sleeps 2 guests.</>
+                  )
+                ) : (
+                  <>
+                    The rate covers 2 guests. Some cabins take up to 2 more,{" "}
+                    <FactText fact={site.rates.extraGuest} format={formatPeso} /> each per night.
+                  </>
+                )}
               </p>
               {errors.guests && (
                 <p id={`${fieldId("guests")}-error`} role="alert" className="text-sm font-medium text-red-800">
@@ -248,13 +306,13 @@ export function EnquiryForm({
         )}
 
         {step === "summary" && (
-          <Summary enquiry={enquiry} siteName={siteName} onEdit={() => go("form")} onContinue={() => go("send")} />
+          <Summary enquiry={enquiry} siteName={siteName} cabin={cabin} onEdit={() => go("form")} onContinue={() => go("send")} />
         )}
 
         {step === "send" && (
           <Handoff
             payload={{ ...enquiry, type: "stay" }}
-            message={buildEnquiryMessage(enquiry, siteName)}
+            message={buildEnquiryMessage(enquiry, siteName, opening, cabin?.name)}
             onEdit={() => go("form")}
           />
         )}

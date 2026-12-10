@@ -4,6 +4,8 @@ import { formatNights } from "./format";
 
 export type Enquiry = {
   site: string;
+  /** Cabin type slug, when the guest picked one (task 46, 10 Dec 2026). */
+  cabin?: string;
   checkIn: string;
   checkOut: string;
   guests: number;
@@ -105,10 +107,12 @@ export function buildEnquiryMessage(
   e: Enquiry,
   siteName: string,
   opening = "Hi Sthenara, I'd like to ask about a stay.",
+  cabinName?: string,
 ): string {
   const lines = [
     opening,
     `Site: ${siteName}`,
+    ...(cabinName ? [`Cabin: ${cabinName}`] : []),
     `Dates: ${formatDay(e.checkIn)} to ${formatDay(e.checkOut)} (${formatNights(nightsBetween(e.checkIn, e.checkOut))})`,
     `Guests: ${e.guests}`,
     `Name: ${e.name.trim()}`,

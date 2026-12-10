@@ -5,6 +5,9 @@ import { validateEnquiry } from "@/lib/enquiry";
 import {
   MAX_GUESTS,
   addDays,
+  chosenCabin,
+  maxGuestsFor,
+  plannedAreaFromQuery,
   checkOutMin,
   datesLabel,
   emptyValues,
@@ -82,6 +85,7 @@ describe("stayFromQuery (the /locations stay bar's link to /book)", () => {
   it("fills in the site, dates and guests from the link", () => {
     expect(read("site=first-site&checkIn=2027-01-08&checkOut=2027-01-10&guests=3")).toEqual({
       site: "first-site",
+      cabin: "",
       checkIn: "2027-01-08",
       checkOut: "2027-01-10",
       guests: "3",
@@ -91,6 +95,7 @@ describe("stayFromQuery (the /locations stay bar's link to /book)", () => {
   it("drops what is malformed and keeps the defaults", () => {
     expect(read("site=nowhere&checkIn=2027-02-30&checkOut=soon&guests=9")).toEqual({
       site: "first-site",
+      cabin: "",
       checkIn: "",
       checkOut: "",
       guests: "2",
@@ -98,5 +103,33 @@ describe("stayFromQuery (the /locations stay bar's link to /book)", () => {
     expect(read("checkIn=2027-01-10&checkOut=2027-01-10").checkOut).toBe("");
     expect(read("guests=0").guests).toBe("2");
     expect(read("").guests).toBe("2");
+  });
+
+  it("carries a cabin from its Book button, with the cabin's own guest limit", () => {
+    expect(read("cabin=gable").cabin).toBe("gable");
+    expect(read("cabin=gable").site).toBe("first-site");
+    expect(read("cabin=panorama&guests=4").guests).toBe("2"); // the Panorama sleeps 2
+    expect(read("cabin=gable&guests=4").guests).toBe("4");
+    expect(read("cabin=barrel").cabin).toBe(""); // only at planned areas
+    expect(read("cabin=nothing").cabin).toBe("");
+  });
+});
+
+describe("cabin limits and planned areas", () => {
+  it("uses the cabin's own guest limit once one is chosen", () => {
+    expect(maxGuestsFor(chosenCabin({ site: "first-site", cabin: "panorama" }))).toBe(2);
+    expect(maxGuestsFor(chosenCabin({ site: "first-site", cabin: "gable" }))).toBe(4);
+    expect(maxGuestsFor(chosenCabin({ site: "first-site", cabin: "" }))).toBe(MAX_GUESTS);
+    expect(chosenCabin({ site: "first-site", cabin: "barrel" })).toBeUndefined();
+  });
+
+  it("reads only a planned area from ?area=", () => {
+    const get = (q: string) => {
+      const p = new URLSearchParams(q);
+      return (k: string) => p.get(k);
+    };
+    expect(plannedAreaFromQuery(get("area=itogon-pines"))?.name).toBe("Itogon Pines");
+    expect(plannedAreaFromQuery(get("area=first-site"))).toBeUndefined();
+    expect(plannedAreaFromQuery(get(""))).toBeUndefined();
   });
 });

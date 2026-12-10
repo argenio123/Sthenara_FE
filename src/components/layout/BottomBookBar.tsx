@@ -38,7 +38,7 @@ export function BottomBookBar({
           </p>
         </div>
         <Link
-          href={planned ? "/book" : `/book?site=${slug}`}
+          href={planned ? `/book?area=${slug}` : `/book?site=${slug}`}
           className={`inline-flex min-h-11 shrink-0 items-center rounded-md px-5 font-semibold ${
             planned ? "border border-lagoon text-lagoon" : "bg-lagoon text-white"
           }`}

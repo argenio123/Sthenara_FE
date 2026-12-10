@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { site } from "@/content/site";
 import { known, pending, sample } from "@/content/types";
-import { countWeekendNights, quoteHeadline, quoteStay, type Rates } from "./stayTotal";
+import { getCabinType } from "@/content/cabins";
+import { cabinRates, countWeekendNights, quoteHeadline, quoteStay, type Rates } from "./stayTotal";
 
 const confirmed: Rates = { nightlyFor2: known(5000), weekend: known(6000), extraGuest: known(500) };
 
@@ -16,7 +17,7 @@ describe("quoteStay", () => {
   it("prices 2 weeknights for 3 guests as in the card's example", () => {
     const q = quoteStay("2027-01-11", "2027-01-13", 3, confirmed)!;
     expect(q.total).toBe(11000);
-    expect(quoteHeadline(q)).toBe("2 nights, 3 guests: ₱11,000");
+    expect(quoteHeadline(q)).toBe("₱11,000 for 2 nights, 3 guests");
     expect(q.lines).toEqual([
       { label: "2 weeknights × ₱5,000", amount: 10000 },
       { label: "1 extra guest × ₱500 × 2 nights", amount: 1000 },
@@ -50,5 +51,14 @@ describe("quoteStay", () => {
     const q = quoteStay("2027-01-11", "2027-01-13", 3, site.rates);
     expect(q).not.toBeNull();
     expect(q!.sample).toBe(true);
+  });
+});
+
+describe("cabinRates", () => {
+  it("prices a chosen cabin from its own rate, with the site's weekend step", () => {
+    const panorama = getCabinType("panorama")!;
+    const q = quoteStay("2027-01-07", "2027-01-09", 2, cabinRates(panorama, confirmed))!; // Thu, Fri
+    expect(q.total).toBe(6000 + 7000);
+    expect(q.sample).toBe(true);
   });
 });

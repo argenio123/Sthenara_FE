@@ -3,6 +3,7 @@ import { PageHero, heroPhoto } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { CabinTypeCard } from "@/components/cabin/CabinTypeCard";
 import { CabinMoves } from "@/components/cabin/CabinMoves";
+import { CabinCompare } from "@/components/cabin/CabinCompare";
 import { cabinTypes } from "@/content/cabins";
 
 export const metadata: Metadata = {
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 
 /**
  * The cabins overview (benchmark "Cabin and room pages"): the five cabin types, a table comparing them side by side
- * (9 Dec 2026) and how cabins move. Photos,
+ * (#compare, built 10 Dec 2026, task 44) and how cabins move. Photos,
  * what is inside, the spec, the floor plan and the from-price are on each type's own page (/the-cabin/<type>).
  * Removed here at the owner's request, 3 Dec 2026: the standard cabin's sections, the Rates section and the
  * jump bar (with Rates gone it held one link).
@@ -47,6 +48,16 @@ export default function CabinPage() {
             </li>
           ))}
         </ul>
+      </Section>
+
+      <Section
+        id="compare"
+        tone="tide"
+        wide
+        title="Compare the cabins"
+        intro={<p>Every cabin side by side. These are planned designs, so sizes, beds and prices may still change.</p>}
+      >
+        <CabinCompare cabins={cabinTypes} />
       </Section>
 
       <CabinMoves />

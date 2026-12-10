@@ -34,7 +34,7 @@ export function CabinTeaser() {
       </ul>
       <div className="mt-8">
         <Link
-          href="/the-cabin"
+          href="/the-cabin#compare"
           className="inline-flex min-h-11 items-center gap-2 rounded-full border border-basalt px-5 font-semibold text-basalt transition-colors hover:bg-white"
         >
           Compare all cabins <span aria-hidden="true">&rarr;</span>

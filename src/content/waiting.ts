@@ -55,7 +55,7 @@ const seeds: Seed[] = [
       "We'll come down on a Friday after work.",
       "Planning a small birthday trip for my wife.",
       "Hoping to bring the kids during the summer break.",
-      "Our team wants this for an end-of-year getaway.",
+      "Our team wants this for an end-of-year trip.",
       "We'll check the dates as soon as it opens.",
     ],
     from: ["Manila", "Las Piñas", "Lipa", "Taguig", "Cavite"],

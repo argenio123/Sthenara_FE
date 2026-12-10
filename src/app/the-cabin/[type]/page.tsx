@@ -61,6 +61,7 @@ export default async function CabinTypePage({ params }: Props) {
 
   const others = cabinTypes.filter((c) => c.slug !== cabin.slug);
   const sites = cabin.sites.map((slug) => areas.find((a) => a.slug === slug)).filter((a) => a !== undefined);
+  const bookable = sites.some((a) => a.status === "open");
   const towId = cabin.slug === "loft" ? towImages[1] : towImages[0];
 
 
@@ -98,9 +99,16 @@ export default async function CabinTypePage({ params }: Props) {
           Sleeps {cabin.guests} &middot; {cabin.areaSqm} m² &middot; {cabin.beds}
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-4">
-          <Button href="/book">Book</Button>
+          {/* Book carries the cabin into the form and its total (task 46, 10 Dec 2026). A cabin that stands only at
+              planned areas has nothing to book yet, so it asks about its first area instead (task 47). */}
+          {bookable ? (
+            <Button href={`/book?cabin=${cabin.slug}`}>Book</Button>
+          ) : (
+            <Button href={`/book?area=${cabin.sites[0]}`}>Ask about this cabin</Button>
+          )}
           <p className="text-lg">
             From <span className="font-semibold text-mango">{formatPeso(cabin.rate)}</span> per night for 2
+            {!bookable && <span className="block text-sm text-shell/90">Only at planned areas, not open yet</span>}
           </p>
         </div>
       </PageHero>
